@@ -101,9 +101,9 @@
   }
  ],
  "hits": {
-  "mtn_l": 0.82,
-  "mtn_c": 1.33,
-  "mtn_r": 1.79,
+  "mtn_l": 0.808,
+  "mtn_c": 1.308,
+  "mtn_r": 1.775,
   "land": 2.42,
   "box": 4.07,
   "peak": 4.99,
@@ -136,8 +136,23 @@
   "boa_amt": 0.8,
   "boa_tail": 78,
   "wag_amt": 6.0,
-  "jaw_amt": 40.0
+  "jaw_amt": 26.0,
+  "funk": 1.0,
+  "head_amt": 1.0,
+  "face_amt": 0.5,
+  "tongue_amt": 1.0
  },
+ "groove": {
+  "beat": 0.4801,
+  "beat0": 0.445,
+  "bar0": 0.93,
+  "bars": 4
+ },
+ "peaks_frames": [
+  24.24,
+  39.24,
+  53.25
+ ],
  "vocal": {
   "syllables": [
    0.24,
@@ -219,9 +234,9 @@
   ]
  },
  "F": {
-  "MTN_L": 25,
-  "MTN_C": 40,
-  "MTN_R": 54,
+  "MTN_L": 24,
+  "MTN_C": 39,
+  "MTN_R": 53,
   "DROP": 63,
   "LAND": 73,
   "BOX": 122,

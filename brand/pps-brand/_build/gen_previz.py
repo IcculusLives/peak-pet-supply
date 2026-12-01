@@ -26,13 +26,16 @@ MOUTH25=[-37, -29, -21, -18, -17, -19, -20, -25, -24, -19, -22, -28, -28, -32, -
 MOUTH2=[-48, -48, -47, -47, -44, -40, -35, -25, -18, -18, -17, -18, -23, -27, -21, -19, -27, -29, -28, -34, -26, -17, -16, -18, -20, -21, -24, -34, -37, -35, -37, -36, -37, -29, -24, -25, -29, -36, -36, -27, -21, -18, -18, -18, -18, -18, -19, -18, -17, -16, -17, -18, -18, -17, -18, -18, -19, -19, -20, -21, -22, -22, -22, -23, -24, -23, -24, -24, -24, -23, -22, -22, -23, -23, -22, -22, -21, -21, -20, -21, -21, -22, -23, -21, -23, -23, -22, -22, -20, -21, -22, -22, -21, -21, -22, -23, -23, -23, -22, -24, -24, -23, -24, -25, -25, -26, -27, -26, -22, -19, -19, -20, -25, -28, -25, -26, -28, -29, -25, -20, -19, -19, -19, -22, -26, -27, -29, -30, -30, -28, -24, -19, -19, -19, -20, -24, -25, -27, -25, -26, -28, -30, -27, -22, -20, -20, -21, -28, -29, -31, -31, -31, -28, -25, -25, -27, -25, -25, -28, -36, -33, -27, -26, -28, -28, -30, -28, -29, -31, -33, -32, -34, -37, -32, -30, -37, -38, -42, -43, -45, -44, -45, -46, -45]   # same, inside PPS_2.wav
 VOC_LEVEL=[-34,-49,-39,-20,-23,-21,-31,-22,-22,-34,-39,-35,-29,-34,-20,-21,-20,-20,-20,-22,-24,-25,-26,-26,-25,-24,-23,-24,-25,-25,-25,-23,-26,-26,-26,-30,-26,-22,-29,-32,-22,-22,-31,-31,-21,-25,-29,-34,-23,-28,-33,-29,-28,-37,-29,-32,-33,-36,-32,-43,-46,-49]
 # ---- visual hits (absolute s). v1.2 2026-10-18: land 2.42 (808 hit 2.31), box 4.07 (2.5 hit 4.13), PEAK 4.99 (jj hit 5.05); flash 12.03 now rides the vocal's last note; ticks on the FB pearl. (v1.1 was land 2.60 / box 4.50 / peak 4.71) ----
-HITS={'mtn_l':0.82,'mtn_c':1.33,'mtn_r':1.79,'land':2.42,'box':4.07,'peak':4.99,'pet':5.60,'settle':5.89,'flash':12.03,'still':13.90,
+# v1.6 (2026-11-30): peaks are SUB-FRAME now and sit on the measured guitar attacks in PPS_1pearl.wav (0.821 / 1.326 / 1.796 s): each start is 0.75 frame before the first frame at or after its attack, so that frame already shows ~22 % of the rise (v1.5 rounded to frames 25/40/54 and first showed height one frame later: 46 / 41 / 38 ms late)
+HITS={'mtn_l':0.808,'mtn_c':1.308,'mtn_r':1.775,'land':2.42,'box':4.07,'peak':4.99,'pet':5.60,'settle':5.89,'flash':12.03,'still':13.90,
       'wave_n':2,'wave_amt':0.6,'wave1':6.33,'wave2':7.09,'wave3':8.25,'wave4':8.96,'wave5':9.80,'wave6':10.17,
       'voc_amt':1.0,'voc_from':1.32,'voc_to':6.13,'voc_rate':5,'voc_syl':1.0,'lock_amt':1.0,
       'syl2_off':-0.12,                                   # v1.3: shift (s) applied to the late syllable group (in-file >= 3.5 s) — Casey heard the final bursts late
       'duck_t':2.47,'duck_len':0.14,'duck_amt':1.0,        # v1.3: bed duck — cuts the bed's lone kick at 2.49–2.58 right after the 808 (near-silence either side)
       'boa_off':0.20,'boa_grow':2.13,'boa_size':1.0,'boa_sparkle':1.0,'boa_amt':0.8,'boa_tail':78,   # v1.5: boa grows from the riff's first hit (11.79) to its last (13.92), pulses on every hit; tail 78 px clears the summit
-      'wag_amt':6.0,'jaw_amt':40.0}   # v1.3: pink sparkly boa grows round the neck when the FB pearl starts (boa_off = offset from a_fb)   # voc_from/to = window INSIDE the PPS 2 file (s); voc_rate = frames between howl arcs
+      'wag_amt':6.0,'jaw_amt':26.0,
+      'funk':1.0,'head_amt':1.0,'face_amt':0.5,'tongue_amt':1.0}   # v1.6: the groove (whole body on the beat), head nod / sing tilt, face detail strength (King-style, relaxed 50 %), tongue
+GROOVE={'beat':0.4801,'beat0':0.445,'bar0':0.930,'bars':4}   # v1.6: measured in PPS_1pearl.wav — 125 BPM, a beat at 0.445 s, the strong hit every 4 beats from 0.930 s   # v1.3: pink sparkly boa grows round the neck when the FB pearl starts (boa_off = offset from a_fb)   # voc_from/to = window INSIDE the PPS 2 file (s); voc_rate = frames between howl arcs
 GAIN={a[0]:a[5] for a in AUDIO}; START={a[0]:a[4] for a in AUDIO}
 def table(h,st):   # mirrored line for line by computeF() in the page
     p2=st['p2']; fb=st['fb']
@@ -42,14 +45,85 @@ def table(h,st):   # mirrored line for line by computeF() in the page
             'BOA':fr(fb+h['boa_off']),'DUCK':[fr(h['duck_t']),fr(h['duck_t']+h['duck_len'])],
             'LOCKS':[fr(fb+c) for c in AUDIO[2][3]]}
 F=table(HITS,START)
-json.dump({'fps':FPS,'frames':END,'audio':[{'key':a[0],'file':a[1],'len':a[2],'cues':a[3],'start':a[4],'gain':a[5]} for a in AUDIO],'hits':HITS,'vocal':{'syllables':VOC_SYL,'level_0.1s':VOC_LEVEL},'F':F},open(K+'parts/timeline.json','w'),indent=1)
+json.dump({'fps':FPS,'frames':END,'audio':[{'key':a[0],'file':a[1],'len':a[2],'cues':a[3],'start':a[4],'gain':a[5]} for a in AUDIO],'hits':HITS,'groove':GROOVE,'peaks_frames':[round(HITS[k]*FPS,3) for k in ('mtn_l','mtn_c','mtn_r')],'vocal':{'syllables':VOC_SYL,'level_0.1s':VOC_LEVEL},'F':F},open(K+'parts/timeline.json','w'),indent=1)
 def body(name):
     s=open(K+'parts/'+name).read(); return s[s.index('>',s.index('<svg'))+1:s.rindex('</svg>')]
 lk=reg['lockup']; dg=reg['dog']; bx=reg['box']; pk=reg['peak']; ps=reg['pet-supply']; gy=reg['ground_y']; sm=reg['summit']; sn=reg['snout']
 ml,mc,mr=reg['mountain-left'],reg['mountain-center'],reg['mountain-right']
+# ================= v1.6 rig (2026-11-30) =================
+_dog=body('05-dog.svg')
+_tf=re.search(r'<g transform="([^"]+)">',_dog).group(1); _d=re.search(r' d="([^"]+)"',_dog).group(1)
+def _pts(P): return ' '.join(f'{x:g},{y:g}' for x,y in P)
+# --- tail: three cut lines across it (root, 1/3, 2/3); every corner sits in the navy, never on the thigh ---
+T0=((815,297),(837.4,318.6)); T1=((799,318),(829,342.5)); T2=((783,332),(810.7,363.5)); TTIP=[(800,368),(756,366),(750,348),(766,338)]; NOTCH=(835,331)   # NOTCH = a point in the navy gap between tail and thigh
+TU=[(-0.62,0.785),(-0.75,0.66),(-0.87,0.49)]            # unit direction of the tail at each cut (root -> tip)
+def _mv(L,u,by): return [(L[0][0]+u[0]*by,L[0][1]+u[1]*by),(L[1][0]+u[0]*by,L[1][1]+u[1]*by)]
+cT0=[T0[0],T0[1],NOTCH,T1[1],T1[0]]
+cT1=_mv(T1,TU[1],-2)+[T2[1],T2[0]]
+cT2=_mv(T2,TU[2],-2)+TTIP
+tailCut=[(811.3,301.7),(835.4,324.3),NOTCH,(833,342),(829,352),(820,364)]+TTIP+[T2[0],T1[0]]       # the body keeps a 6 px stub of the tail; slice 0 covers it
+# --- neck + head: three cut lines (base of neck, mid neck, base of skull) ---
+N0=((952,180),(1041,200)); N1=((966,160),(1042,187)); N2=((979,140),(1043,176)); HEADP=[(1050,178),(1076,168),(1076,126),(1040,102),(992,104)]
+NU=[(0.414,-0.911),(0.41,-0.91),(0.49,-0.87)]
+KN=6; NUV=(0.413,-0.911)                                  # six thin slices from the base of the neck (N0) to the base of the skull (N2): each turns 1/6 of the angle, so the outline bends instead of stepping
+NL=[tuple((N0[j][0]+(N2[j][0]-N0[j][0])*i/(KN-1), N0[j][1]+(N2[j][1]-N0[j][1])*i/(KN-1)) for j in (0,1)) for i in range(KN)]
+cN=[(list(NL[i]) if i==0 else _mv(NL[i],NUV,-2))+[NL[i+1][1],NL[i+1][0]] for i in range(KN-1)]
+cHead=_mv(NL[KN-1],NUV,-2)+HEADP
+NPIV=[[round((a[0]+b[0])/2,2),round((a[1]+b[1])/2,2)] for a,b in NL]
+neckCut=_mv(N0,NU[0],6)+[(1050,196),(1080,170),(1080,100),(990,96),(950,150)]
+# --- lower jaw: everything in the muzzle under the mouth line (corner 1041,158 -> front 1067.8,151); the jaw piece overlaps the head by 1.5 px so a shut mouth has no seam ---
+_my=lambda x: 158-0.261*(x-1041)
+cJaw=[(1040.5,_my(1040.5)-1.5),(1072,_my(1072)-1.5),(1074,160),(1062,169),(1050,174),(1040.5,173)]
+jawCut=[(1042,_my(1042)),(1071,_my(1071)),(1074,160),(1062,169),(1050,174),(1042,174)]
+DEFS16=f"""<path id="dogP" d="{_d}"/>
+ <g id="dogS"><use href="#dogP" transform="{_tf}" fill="{OFFWHITE}" stroke="{OFFWHITE}" stroke-width="0.7" stroke-linejoin="round"/></g>
+ <clipPath id="cDog"><use href="#dogP" transform="{_tf}"/></clipPath>
+ <clipPath id="cT0"><polygon points="{_pts(cT0)}"/></clipPath><clipPath id="cT1"><polygon points="{_pts(cT1)}"/></clipPath><clipPath id="cT2"><polygon points="{_pts(cT2)}"/></clipPath>
+ {''.join(f'<clipPath id="cN{i}"><polygon points="{_pts(c)}"/></clipPath>' for i,c in enumerate(cN))}<clipPath id="cHead"><polygon points="{_pts(cHead)}"/></clipPath>
+ <clipPath id="cJaw"><polygon points="{_pts(cJaw)}"/></clipPath>
+ <mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="white"/><polygon points="{_pts(tailCut)}" fill="black"/><polygon points="{_pts(neckCut)}" fill="black"/></mask>
+ <mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><rect width="1920" height="1080" fill="white"/><polygon points="{_pts(jawCut)}" fill="black"/></mask>"""
+# socks: the dog path stops at flat cuts where the paws meet the mountain (hind 397.4 and the slanted 378-390, front 332 and 323); a 6 px patch under each cut keeps the paws closed against the rock when the body moves
+_U='<use href="#dogS"/>'
+HEAD16=f"""<g id="head"><g id="jaw"><path id="tongue" d="M1045,157.8 Q1052,148.5 1064,147.2 Q1068.5,148.2 1066.8,152.6 Q1056,158.5 1045,157.8 Z" fill="#FF6FB5"/><g clip-path="url(#cJaw)">{_U}</g></g>
+     <g mask="url(#mHead)"><g clip-path="url(#cHead)">{_U}</g></g>
+     <g id="face" clip-path="url(#cDog)">
+      <path id="fEar" d="M1004,121.5 Q1013.5,116.5 1021.5,125 Q1025.5,141 1018,157.5 Q1012,163 1007,156 Q1001.5,139 1004,121.5 Z" fill="{NAVY}"/>
+      <path id="fNose" d="M1059.6,131.8 Q1066.6,132.6 1068.4,136.6 L1068.6,142.6 Q1064.4,144.6 1061.2,142.8 Q1058,139.6 1059.6,131.8 Z" fill="{NAVY}"/>
+      <path id="fMouth" d="M1042.6,157.4 Q1054,155.2 1066.6,151.3" fill="none" stroke="{NAVY}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+     </g>
+     <circle id="snoutM" cx="{sn[0]}" cy="{sn[1]}" r="1" opacity="0"/></g>"""
+def _chain(i): return HEAD16 if i==KN-1 else f'<g id="neck{i}"><g clip-path="url(#cN{i})">{_U}</g>{_chain(i+1)}</g>'
+DOG16=f"""<g id="dogG"><g id="boaB"></g><g id="socks" fill="{OFFWHITE}"><rect x="827" y="396.2" width="11.6" height="6.5"/><polygon points="869.5,379 889,388.4 889,394.4 869.5,385"/><rect x="981.2" y="330.8" width="13" height="7"/><rect x="1002.2" y="322" width="13" height="7"/></g>
+   <g id="tail0"><g clip-path="url(#cT0)">{_U}</g><g id="tail1"><g clip-path="url(#cT1)">{_U}</g><g id="tail2"><g clip-path="url(#cT2)">{_U}</g></g></g></g>
+   <g mask="url(#mBody)">{_U}</g>
+   {_chain(0)}
+   <g id="boaF"></g></g>"""
+GROOVE_JS=r"""// ---- v1.6 (2026-11-30): the groove. Everything is a smooth sine off the bed's beat (125 BPM), the way the California & B cougar gets down:
+// the body sinks on each beat (squash about the paws, so the feet stay planted), leans rump-to-shoulder one way per beat, springs up tall on the strong hit every 4 beats;
+// the head nods down on the beat (a 6-joint bend through the neck), tips back when she sings; the tail is a 3-joint whip, an extreme on every beat. Fades to the clean logo over the last half second.
+const BEAT=__BEAT__, BEAT0=__BEAT0__, BAR0=__BAR0__, BARS=__BARS__;
+const TPV=[[826.5,308],[812.5,329],[794.5,344]], NPV=__NPV__, HINGE=[1041,158], PAWS=[930,397.4];
+const rot=(a,p)=>`rotate(${a.toFixed(3)},${p[0]},${p[1]})`;
+function sing(f){ let v=0; for(let k=-3;k<=3;k++) v+=mouth(f+k); return v/7; }
+function groove(f){
+  const t=f/FPS, tb=t-CFG.a_bed, th=Math.PI*(tb-BEAT0)/BEAT;
+  const live=f>=F.LAND?1:0, up=cl((f-F.LAND-6)/10), fade=cl((END-8-f)/15), g=CFG.funk*up*fade;
+  const c=0.5+0.5*Math.cos(2*th), s=Math.sin(th);                     // c = 1 on every beat; s swings one way per beat
+  let pop=0; if(g>0){ const P=BARS*BEAT, tr=(((tb-BAR0)%P)+P)%P; if(tr<0.30) pop=g*Math.sin(Math.PI*tr/0.30); }   // the strong hit every 4 beats: she springs up tall (her feet are part of the mountain, so no hop)
+  const sy=1-0.045*g*c+0.04*pop, sx=1+0.022*g*c-0.018*pop, sway=2.8*g*s, rock=1.1*g*s;
+  $('dogG').setAttribute('transform',`translate(${PAWS[0]},${PAWS[1]}) rotate(${rock.toFixed(3)}) skewX(${sway.toFixed(3)}) scale(${sx.toFixed(4)},${sy.toFixed(4)}) translate(${-PAWS[0]},${-PAWS[1]})`);
+  const W=CFG.wag_amt*live*fade;
+  $('tail0').setAttribute('transform',rot(W*Math.cos(th),TPV[0])); $('tail1').setAttribute('transform',rot(0.75*W*Math.cos(th-0.8),TPV[1])); $('tail2').setAttribute('transform',rot(0.75*W*Math.cos(th-1.6),TPV[2]));
+  const sg=sing(f), hd=CFG.head_amt*(g*(4.2*c-1.6)-9*sg)/NPV.length;           // + = nose down
+  NPV.forEach((pv,i)=>$(i<NPV.length-1?'neck'+i:'head').setAttribute('transform',rot(hd,pv)));
+  $('jaw').setAttribute('transform',rot(CFG.jaw_amt*mouth(f),HINGE));
+  const fa=CFG.face_amt; $('fEar').setAttribute('opacity',(0.26*fa).toFixed(3)); $('fNose').setAttribute('opacity',Math.min(1,1.5*fa).toFixed(3)); $('fMouth').setAttribute('opacity',Math.min(1,0.9*fa).toFixed(3)); $('tongue').setAttribute('opacity',CFG.tongue_amt);
+  try{ const m=$('arcs').getCTM().inverse().multiply($('snoutM').getCTM()); SN=[SN0[0]*m.a+SN0[1]*m.c+m.e, SN0[0]*m.b+SN0[1]*m.d+m.f]; }catch(e){ SN=SN0.slice(); }
+}""".replace('__BEAT__',str(GROOVE['beat'])).replace('__BEAT0__',str(GROOVE['beat0'])).replace('__BAR0__',str(GROOVE['bar0'])).replace('__BARS__',str(GROOVE['bars'])).replace('__NPV__',json.dumps(NPIV))
 aud_el=''.join(f'<audio id="au_{a[0]}" src="../audio/{a[1]}" preload="auto"></audio>' for a in AUDIO)
 AJS=json.dumps([{'k':a[0],'file':a[1],'len':a[2],'cues':a[3],'label':a[6]} for a in AUDIO])
-html=f'''<!doctype html><html><head><meta charset="utf-8"><title>Peak Pet Supply — "Summit" intro previz v1.1</title>
+html=f'''<!doctype html><html><head><meta charset="utf-8"><title>Peak Pet Supply — "Summit" intro previz v1.6</title>
 <style>
 html,body{{margin:0;background:#111;color:#ddd;font:13px/1.4 -apple-system,Helvetica,sans-serif;height:100%}}
 #stage{{position:relative;width:100vw;height:56.25vw;max-height:calc(100vh - 54px);max-width:calc((100vh - 54px)*1.7778);margin:0 auto;background:#000;overflow:hidden}}
@@ -72,8 +146,7 @@ svg{{width:100%;height:100%;display:block}}
  <radialGradient id="auraG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6C808" stop-opacity=".55"/><stop offset=".6" stop-color="#F6C808" stop-opacity=".12"/><stop offset="1" stop-color="#F6C808" stop-opacity="0"/></radialGradient>
  <clipPath id="clipPet"><rect id="cPet" x="{ps[0]-8}" y="{ps[1]-10}" width="0" height="{ps[3]-ps[1]+20}"/></clipPath>
  <clipPath id="clipGround"><rect x="0" y="0" width="1920" height="{gy}"/></clipPath>
- <mask id="mTailCut"><rect x="0" y="0" width="1920" height="1080" fill="white"/><polygon points="812,298 838,322 838,364 760,374 735,345 780,322" fill="black"/></mask>
- <clipPath id="cTail"><polygon points="806,290 844,318 838,364 760,374 735,345 780,322"/></clipPath>
+ {DEFS16}
 </defs>
 <rect width="1920" height="1080" fill="{NAVY}"/>
 <rect id="wash" width="1920" height="1080" fill="url(#wash)" opacity="0"/>
@@ -87,7 +160,7 @@ svg{{width:100%;height:100%;display:block}}
    <g id="mtnR" transform-origin="{mr[4]} {gy}">{body('03-mountain-right.svg')}</g>
   </g>
   <g id="dust"></g>
-  <g id="dog" transform-origin="{dg[4]} {dg[3]}"><g id="boaB"></g><g id="dogTail" clip-path="url(#cTail)" transform-origin="826 308">{body('05-dog.svg')}</g><g mask="url(#mTailCut)">{body('05-dog.svg')}</g><g id="jaw" transform-origin="1042 158"><polygon points="1042,158 1067,150.5 1067,146 1061,143.5 1046,151" fill="{OFFWHITE}"/></g><g id="boaF"></g></g>
+  <g id="dog" transform-origin="{dg[4]} {dg[3]}">{DOG16}</g>
  </g>
  <g id="box" transform-origin="{bx[4]} {bx[5]}">{body('06-box-gold.svg')}</g>
  <g id="peak" transform-origin="{pk[4]} {pk[5]}">{body('07-peak.svg')}</g>
@@ -104,10 +177,10 @@ svg{{width:100%;height:100%;display:block}}
 const FPS={FPS},END={END};
 const AUDIO={AJS};
 const VOC_SYL={json.dumps(VOC_SYL)}, VOC_LEVEL={json.dumps(VOC_LEVEL)}, MOUTH25={json.dumps(MOUTH25)}, MOUTH2={json.dumps(MOUTH2)}, FB_HITS={json.dumps(FB_HITS)}, FB_STR={json.dumps(FB_STR)};   // PPS 2 analysis (file-relative): syllable onsets, level every 0.1 s
-const SN=[{sn[0]},{sn[1]}];   // the dog's snout — where the voice comes from
+const SN0=[{sn[0]},{sn[1]}]; let SN=SN0.slice();   // the dog's snout — where the voice comes from
 // ---- tunables: defaults baked by _build/gen_previz.py (v1.1 = Casey's audio placement); the panel edits them live; 📋 copies CFG back for baking ----
 const DEFAULTS={{{','.join(f'a_{k}:{v}' for k,v in START.items())},{','.join(f'g_{k}:{v}' for k,v in GAIN.items())},{','.join(f'{k}:{v}' for k,v in HITS.items())}}};
-let CFG=Object.assign({{}},DEFAULTS); try{{ Object.assign(CFG,JSON.parse(localStorage.getItem('pps_summit_cfg15')||'{{}}')); }}catch(e){{}}
+let CFG=Object.assign({{}},DEFAULTS); try{{ Object.assign(CFG,JSON.parse(localStorage.getItem('pps_summit_cfg16')||'{{}}')); }}catch(e){{}}
 const $=id=>document.getElementById(id), fr=t=>Math.round(t*FPS), s2=t=>(+t).toFixed(2);
 let F={{}}, CUES=[];
 function computeF(){{ const c=CFG, p2=c.a_p2, fb=c.a_fb;   // mirror of the Python table() — keep the two in sync
@@ -125,15 +198,17 @@ function computeF(){{ const c=CFG, p2=c.a_p2, fb=c.a_fb;   // mirror of the Pyth
   const d=$('derived'); if(d) d.innerHTML=AUDIO.map(a=>`<div class="derived"><b>${{a.label}}</b> hits at ${{a.cues.slice(0,8).map(x=>s2(CFG['a_'+a.k]+x)).join(' · ')}}${{a.cues.length>8?' …':''}}</div>`).join('')+`<div class="derived"><b>vocal effects</b> ${{s2(p2+c.voc_from)}} → ${{s2(p2+c.voc_to)}} s · ${{F.SYL.length}} syllables inside · lock ticks ${{F.LOCKS.map(l=>s2(l/FPS)).join(' · ')}}</div>`; }}
 // ---- tuning panel ----
 const SL_A=AUDIO.map(a=>['a_'+a.k,a.label+' start',0,14.5,0.01,'s']), SL_G=AUDIO.map(a=>['g_'+a.k,a.label.split(' (')[0]+' vol',0,1,0.01,'']);
-const SL_H=[['mtn_l','left peak',0,6,0.01,'s'],['mtn_c','summit',0,6,0.01,'s'],['mtn_r','right peak',0,6,0.01,'s'],['land','dog LANDS',0.5,8,0.01,'s'],['box','box slam',1,10,0.01,'s'],['peak','PEAK pop',1,10,0.01,'s'],['pet','PET SUPPLY',1,10,0.01,'s'],['settle','settle',1,11,0.01,'s'],['flash','final flash',8,14.4,0.01,'s'],['still','dead still',8,14.5,0.01,'s']];
+const SL_H=[['mtn_l','left peak',0,6,0.005,'s'],['mtn_c','summit',0,6,0.005,'s'],['mtn_r','right peak',0,6,0.005,'s'],['land','dog LANDS',0.5,8,0.01,'s'],['box','box slam',1,10,0.01,'s'],['peak','PEAK pop',1,10,0.01,'s'],['pet','PET SUPPLY',1,10,0.01,'s'],['settle','settle',1,11,0.01,'s'],['flash','final flash',8,14.4,0.01,'s'],['still','dead still',8,14.5,0.01,'s']];
 const SL_W=[['wave_n','shockwaves (count)',0,6,1,''],['wave_amt','shockwave strength',0,1.5,0.05,'×'],...[1,2,3,4,5,6].map(i=>['wave'+i,'shockwave '+i,0,14.4,0.01,'s'])];
 const SL_V=[['jaw_amt','jaw opens (deg)',0,60,1,'°'],['wag_amt','tail wag (deg)',0,15,0.5,'°'],['voc_amt','vocal strength',0,2,0.05,'×'],['voc_from','window from (in file)',0,6.13,0.01,'s'],['voc_to','window to (in file)',0,6.13,0.01,'s'],['voc_rate','howl arc every',2,12,1,'f'],['voc_syl','syllable punch',0,2,0.05,'×'],['syl2_off','late syllables shift',-0.5,0.5,0.01,'s'],['lock_amt','end lock ticks',0,2,0.05,'×']];
 const SL_D=[['duck_t','bed duck start',0,14,0.01,'s'],['duck_len','bed duck length',0,1,0.01,'s'],['duck_amt','bed duck depth',0,1,0.05,'×']];
 const SL_B=[['boa_off','boa start (from FB pearl)',-2,2,0.01,'s'],['boa_grow','boa grow time',0.3,3,0.05,'s'],['boa_size','boa size',0.6,1.8,0.05,'×'],['boa_sparkle','boa sparkle',0,2,0.05,'×'],['boa_tail','boa tail length',0,400,5,'px'],['boa_amt','boa presence',0,1,0.05,'×']];
-const ALL=[...SL_A,...SL_G,...SL_H,...SL_W,...SL_V,...SL_D,...SL_B];
-function row([k,l,a,b,st,u]){{ return `<label><span>${{l}}</span><input type="range" data-k="${{k}}" min="${{a}}" max="${{b}}" step="${{st}}" value="${{CFG[k]}}"><output>${{s2(CFG[k])}}${{u}}</output></label>`; }}
+const SL_F=[['funk','groove (whole body)',0,2.5,0.05,'×'],['head_amt','head nod + sing tilt',0,2,0.05,'×'],['face_amt','face detail',0,1,0.05,'×'],['tongue_amt','tongue',0,1,0.05,'×']];
+const ALL=[...SL_A,...SL_G,...SL_H,...SL_W,...SL_V,...SL_D,...SL_B,...SL_F];
+function row([k,l,a,b,st,u]){{ return `<label><span>${{l}}</span><input type="range" data-k="${{k}}" min="${{a}}" max="${{b}}" step="${{st}}" value="${{CFG[k]}}"><output>${{(+CFG[k]).toFixed(st<0.01?3:2)}}${{u}}</output></label>`; }}
 function buildPanel(){{ const pn=$('panel');
   pn.innerHTML='<b>tune</b> <button id="pReset">reset</button> <button id="pCopy">📋 copy settings</button>'
+   +'<h4>v1.6 — groove, head, face</h4>'+SL_F.map(row).join('')
    +'<h4>audio starts</h4>'+SL_A.map(row).join('')+'<div id="derived"></div>'
    +'<h4>bed duck (kick removal)</h4>'+SL_D.map(row).join('')
    +'<h4>vocal effects (ride the PPS 2 start)</h4>'+SL_V.map(row).join('')
@@ -141,9 +216,9 @@ function buildPanel(){{ const pn=$('panel');
    +'<h4>hits</h4>'+SL_H.map(row).join('')+'<h4>extra shockwaves</h4>'+SL_W.map(row).join('')
    +'<h4>gains</h4>'+SL_G.map(row).join('')
    +'<h4>swap a file</h4>'+AUDIO.map(a=>`<label><span>${{a.label.split(' (')[0]}}</span><input type="file" accept="audio/*" data-k="${{a.k}}"></label>`).join('');
-  pn.querySelectorAll('input[type=range]').forEach(r=>{{ r.oninput=()=>{{ CFG[r.dataset.k]=+r.value; r.nextElementSibling.textContent=s2(r.value)+(ALL.find(x=>x[0]===r.dataset.k)[5]); try{{localStorage.setItem('pps_summit_cfg15',JSON.stringify(CFG));}}catch(e){{}} computeF(); setVol(); if(playing) rescheduleCues(); render(+sc.value); }}; }});
+  pn.querySelectorAll('input[type=range]').forEach(r=>{{ r.oninput=()=>{{ CFG[r.dataset.k]=+r.value; const A0=ALL.find(x=>x[0]===r.dataset.k); r.nextElementSibling.textContent=(+r.value).toFixed(A0[4]<0.01?3:2)+A0[5]; try{{localStorage.setItem('pps_summit_cfg16',JSON.stringify(CFG));}}catch(e){{}} computeF(); setVol(); if(playing) rescheduleCues(); render(+sc.value); }}; }});
   pn.querySelectorAll('input[type=file]').forEach(i=>{{ i.onchange=()=>{{ const f=i.files[0]; if(!f) return; const el=$('au_'+i.dataset.k); el.src=URL.createObjectURL(f); el.onloadedmetadata=()=>{{ const a=AUDIO.find(x=>x.k===i.dataset.k); a.len=el.duration; a.file=f.name; }}; }}; }});
-  $('pReset').onclick=()=>{{ CFG=Object.assign({{}},DEFAULTS); try{{localStorage.removeItem('pps_summit_cfg15');}}catch(e){{}} buildPanel(); setVol(); render(+sc.value); }};
+  $('pReset').onclick=()=>{{ CFG=Object.assign({{}},DEFAULTS); try{{localStorage.removeItem('pps_summit_cfg16');}}catch(e){{}} buildPanel(); setVol(); render(+sc.value); }};
   $('pCopy').onclick=()=>{{ const txt=JSON.stringify(CFG); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{{$('pCopy').textContent='✓ copied — paste to Claude';}},()=>{{prompt('copy these settings:',txt);}}); setTimeout(()=>$('pCopy').textContent='📋 copy settings',2500); }};
   computeF(); }}
 // ---- easing ----
@@ -211,7 +286,7 @@ function render(f){{
   let syl=0; for(const sy of F.SYL) if(f>=sy&&f<sy+9) syl=Math.max(syl,1-eo(U(f,sy,sy+9)));   // 0..1 punch envelope of the nearest syllable
   syl*=CFG.voc_syl;
   // peaks rise out of the ground line (scale-Y about ground, tiny overshoot)
-  for(const [id,f0] of [['mtnL',F.MTN_L],['mtnC',F.MTN_C],['mtnR',F.MTN_R]]) $(id).setAttribute('transform',`scale(1,${{Math.max(0.001,rise(f,f0)).toFixed(4)}})`);
+  for(const [id,k] of [['mtnL','mtn_l'],['mtnC','mtn_c'],['mtnR','mtn_r']]) $(id).setAttribute('transform',`scale(1,${{Math.max(0.001,rise(f,CFG[k]*FPS)).toFixed(4)}})`);   /* v1.6: sub-frame — the start is a time, not a frame */
   // the dog drops in (gravity ease-in), lands with a squash, recovers with a small overshoot; while singing it swells with the voice
   let dy=0, sy=1, sx=1, dop=1;
   if(f<F.DROP) dop=0; else if(f<F.LAND){{ dy=-760*(1-ei(U(f,F.DROP,F.LAND))); sy=1.06; sx=0.96; }}
@@ -219,8 +294,7 @@ function render(f){{
   sy*=1+0.045*va*lv+0.03*syl*va; sx*=1+0.015*va*lv;
   $('dog').setAttribute('opacity',dop); $('dog').setAttribute('transform',`translate(0,${{dy.toFixed(1)}}) scale(${{sx.toFixed(4)}},${{sy.toFixed(4)}})`);
   // v1.5: the jaw opens with the voice (lower jaw hinged at the mouth corner, hidden inside the muzzle when shut); the tail wags on the bed's pulse (0.785 s ≈ 76 BPM, hits at 0.575 + k·0.785) from the landing
-  $('jaw').setAttribute('transform',`rotate(${{(CFG.jaw_amt*mouth(f)).toFixed(2)}})`);
-  $('dogTail').setAttribute('transform',`rotate(${{(f>=F.LAND?CFG.wag_amt*Math.sin(2*Math.PI*(f/FPS-0.575)/0.785):0).toFixed(2)}})`);
+  groove(f);   /* v1.6: body groove, tail chain, neck/head chain, jaw, face — and where the snout is now */
   // landing: the whole emblem thuds about the ground line, gold wash blinks; extra shockwaves are smaller siblings
   let ex=pulse(f,F.LAND,14,0.035), ey=pulse(f,F.LAND,14,-0.05), th=f>=F.LAND?0.7*(1-eo(U(f,F.LAND,F.LAND+16))):0;
   for(const w of F.WAVES){{ const a=CFG.wave_amt; ex*=pulse(f,w,12,0.03*a); ey*=pulse(f,w,12,-0.04*a); if(f>=w) th=Math.max(th,0.5*a*(1-eo(U(f,w,w+14)))); }}
@@ -228,7 +302,7 @@ function render(f){{
   $('emblem').setAttribute('transform',`scale(${{ex.toFixed(4)}},${{ey.toFixed(4)}})`);
   $('thud').setAttribute('opacity',th.toFixed(3));
   // vocal aura: gold glow around the snout that follows the real voice level
-  $('aura').setAttribute('opacity',(0.9*va*lv*lv).toFixed(3)); $('aura').setAttribute('rx',(700+400*lv).toFixed(0)); $('aura').setAttribute('ry',(480+280*lv).toFixed(0));
+  $('aura').setAttribute('cx',SN[0].toFixed(1)); $('aura').setAttribute('cy',SN[1].toFixed(1)); $('aura').setAttribute('opacity',(0.9*va*lv*lv).toFixed(3)); $('aura').setAttribute('rx',(700+400*lv).toFixed(0)); $('aura').setAttribute('ry',(480+280*lv).toFixed(0));
   // box slam, PEAK pop, PET SUPPLY wipe (+ syllable bounces and the end lock ticks)
   const la=CFG.lock_amt, L=F.LOCKS;
   const bs=pop(f,F.BOX,9,1.22)*(1+0.02*syl*va)*pulse(f,L[0],10,0.04*la); $('box').setAttribute('transform',`scale(${{bs.toFixed(4)}})`); $('box').setAttribute('opacity',f<F.BOX?0:1);
@@ -242,6 +316,7 @@ function render(f){{
   rings(f); dust(f); arcs(f); boa(f);
   $('t').textContent=`f ${{f}} · ${{(f/FPS).toFixed(2)}} s / ${{(END/FPS).toFixed(2)}}`; let c=''; for(const [cf,tx] of CUES) if(f>=cf) c=tx; $('cue').textContent=c;
 }}
+{GROOVE_JS}
 // ---- transport: wall clock is the master; every track (bed included) is scheduled off its own start slider ----
 const sc=$('scrub'); let playing=false, raf, t0=0, wall=0, timers=[];
 const A={{}}; AUDIO.forEach(a=>A[a.k]=$('au_'+a.k));
@@ -260,6 +335,6 @@ buildPanel(); setVol();
 const q=new URLSearchParams(location.search); if(q.get('tune')) document.body.classList.add('tune'); if(q.get('clean')) document.body.classList.add('clean'); if(q.get('p')) sc.value=Math.round(+q.get('p')*(END-1)); if(q.get('f')) sc.value=+q.get('f'); render(+sc.value);
 </script></body></html>'''
 html=html.replace('</body>',open(HERE+'buddy-paste.html').read()+'</body>')  # 📥 paste-settings button (2026-10-17)
-open(K+'intro-previz.html','w').write(html); print('previz v1.3',len(html)//1024,'KB'); print(json.dumps(F))
+open(K+'intro-previz.html','w').write(html); print('previz v1.6',len(html)//1024,'KB'); print(json.dumps(F))
 js=re.search(r'<script>(.*?)</script>',html,re.S).group(1); t=tempfile.NamedTemporaryFile('w',suffix='.js',delete=False); t.write(js); t.close()
 r=subprocess.run(['node','--check',t.name],capture_output=True,text=True); print('node --check:','OK' if r.returncode==0 else r.stderr[:400])

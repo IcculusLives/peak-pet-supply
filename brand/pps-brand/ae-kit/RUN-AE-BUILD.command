@@ -5,7 +5,7 @@
 # Open After Effects first. If it hangs and dies with "-1712", AE has a modal dialog open: dismiss it and rerun. Progress → ae-kit/build-log.txt.
 # AE must allow scripts to write files: Settings › Scripting & Expressions › "Allow Scripts to Write Files and Access Network" (CSD builds needed it too).
 set -euo pipefail
-AE_APP="Adobe After Effects 2026"
+AE_APP="Adobe After Effects 2027"
 KIT="${0:A:h}"; AEP="${1:-}"
 [[ -f "$KIT/build-comp.jsx" ]] || { echo "✗ no build-comp.jsx in $KIT" >&2; exit 1; }
 TMP=$(mktemp -d); JSX="$TMP/run.jsx"; STATUS="$TMP/status.txt"

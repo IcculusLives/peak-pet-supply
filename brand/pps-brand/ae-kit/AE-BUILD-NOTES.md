@@ -3,7 +3,7 @@
 Built from the **LOCKED previz v1.4** (`PPS-MOTION-SPEC.md` v1.4/v1.4a; `parts/timeline.json` F table). **Not yet run in After Effects** — written and syntax-checked in the cloud session; the first run on pewter is the real test. Expect the usual first-run fixes (a match name, an ease) — `build-log.txt` says how far it got.
 
 ## Run it
-Open After Effects 2026 (new or any project), then in Terminal:
+Open After Effects 2027 (new or any project), then in Terminal:
 ```
 zsh ~/code/peak-pet-supply/brand/pps-brand/ae-kit/RUN-AE-BUILD.command
 ```
