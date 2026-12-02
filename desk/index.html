@@ -27,7 +27,7 @@
   .day #dayLabel{min-width:150px;text-align:center;font-weight:600}
   .status{font-size:12.5px;opacity:.85;min-width:170px;text-align:right}
   .status.err{opacity:1;color:#ffd7d7}
-  .ghost{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:5px 11px;font-size:13px}
+  .ghost{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:5px 11px;font-size:13px;text-decoration:none}
   main{max-width:1040px;margin:0 auto;padding:18px 20px 60px}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.04)}
   #login{max-width:380px;margin:60px auto;padding:26px}
@@ -44,7 +44,7 @@
   #newpw label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
   #newpw input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
   #newpw form button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-weight:700}
-  .linkbtn{display:block;margin:14px auto 0;background:none;border:0;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline}
+  .linkbtn,#login .linkbtn,#newpw .linkbtn{display:block;width:auto;margin:14px auto 0;padding:0;background:none;border:0;color:var(--brand);font-weight:600;font-size:14px;text-decoration:underline}
   .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
   .tile-s{padding:14px 16px}
   .tile-s .n{font-size:28px;font-weight:800;line-height:1.1}
@@ -97,6 +97,7 @@
     <button id="nextDay" aria-label="Day after">&rsaquo;</button>
   </div>
   <div class="status" id="status"></div>
+  <a class="ghost" id="helpLink" href="help/" target="_blank" rel="noopener">How it works</a>
   <button class="ghost" id="signout" hidden>Sign out</button>
 </header>
 
@@ -112,6 +113,7 @@
       <button type="submit">Sign in</button>
     </form>
     <button type="button" class="linkbtn" id="sendLink">Email me a sign-in link instead</button>
+    <a class="linkbtn" href="help/" target="_blank" rel="noopener" style="text-align:center">New here? See the picture guide</a>
     <div class="msg" id="loginMsg"></div>
   </section>
 
