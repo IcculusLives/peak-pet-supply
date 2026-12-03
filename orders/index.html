@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Order Desk · Peak Pet Supply</title>
+<style>
+  :root{
+    --brand:#0C3D22; --brand-2:#14532f; --accent:#F2C014; --ink:#1f2421; --muted:#6b6a63;
+    --paper:#FBF8F3; --panel:#fff; --line:rgba(31,36,33,.12); --chip:#f1ece3;
+    --good:#15803d; --good-bg:#e7f5ec; --warn:#b45309; --warn-bg:#fff4e0; --bad:#b91c1c; --bad-bg:#fdecec;
+    --r:12px; --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  [hidden]{display:none !important}
+  .top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+  .brandmark{display:flex;align-items:center;gap:10px;margin-right:auto}
+  .brandmark .tile{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--brand);display:grid;place-items:center}
+  .brandmark .tile svg{width:22px;height:22px}
+  .brandmark b{display:block;font-size:17px;letter-spacing:.01em}
+  .brandmark small{display:block;font-size:12px;opacity:.8}
+  .status{font-size:12.5px;opacity:.85;text-align:right}
+  .status.err{opacity:1;color:#ffd7d7}
+  .ghost{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:5px 11px;font-size:13px;text-decoration:none}
+  main{max-width:1080px;margin:0 auto;padding:18px 20px 70px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  #login{max-width:380px;margin:60px auto;padding:26px}
+  #login h1{font-size:20px;margin-bottom:6px}
+  #login p{color:var(--muted);font-size:14px;margin-bottom:16px}
+  #login label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  #login input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  #login button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-weight:700}
+  .msg{margin-top:12px;font-size:13.5px;color:var(--bad)}
+  .tabs{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .tabs .n{background:var(--accent);color:var(--brand);border-radius:999px;padding:0 8px;font-size:12.5px;min-width:22px;text-align:center}
+  .tabs .n.zero{background:var(--chip);color:var(--muted)}
+  .note{padding:11px 14px;border-radius:10px;background:var(--warn-bg);color:#7a3e05;font-size:14px;margin-bottom:12px;border:1px solid #f3d6a4}
+  .note.bad{background:var(--bad-bg);color:var(--bad);border-color:#f5c2c2}
+  .note.good{background:var(--good-bg);color:#14532d;border-color:#b7e0c4}
+  .sheet{margin-bottom:16px;overflow:hidden}
+  .sheet > header{padding:14px 18px 12px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .sheet h2{font-size:18px;line-height:1.2}
+  .sheet .sub{font-size:13px;color:var(--muted)}
+  .sheet header .grow{flex:1;min-width:220px}
+  .linkbtn{background:none;border:0;color:var(--brand);font-weight:600;font-size:13px;text-decoration:underline;padding:0}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;background:#faf7f1;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  td.no{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  td .small{display:block;font-size:12px;color:var(--muted)}
+  tr.zero td{color:var(--muted)}
+  tr.zero td.no{font-weight:400}
+  tr.dropped td{text-decoration:line-through;color:var(--muted)}
+  .qty{width:64px;padding:6px 8px;border:1px solid rgba(31,36,33,.3);border-radius:8px;text-align:right;font-weight:700;background:#fff}
+  .qty.changed{border-color:var(--warn);background:#fffaf0}
+  .x{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:2px 4px}
+  .why{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .why b{color:var(--ink)}
+  .rowhead td{background:#faf7f1;font-size:12.5px;font-weight:700;color:var(--muted);padding:7px 10px}
+  .foot{padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);background:#fffdf8}
+  .foot .total{margin-right:auto;font-size:14px}
+  .foot .total b{font-size:16px}
+  .btn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:9px;padding:9px 14px;font-weight:700;font-size:14px}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.gold{background:var(--accent);border-color:var(--accent);color:var(--brand)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .steps{padding:12px 18px;font-size:13.5px;color:#3d3b34;background:#fffbea;border-bottom:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
+  .steps span b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--brand);font-size:12px;margin-right:6px}
+  .empty{padding:30px 18px;text-align:center;color:var(--muted)}
+  .adds{padding:10px 18px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  .adds div{padding:3px 0}
+  .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+  .toast.show{opacity:1}
+  .pagefoot{max-width:1080px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .pagefoot .tile{width:20px;height:20px;border-radius:5px;background:var(--accent);color:var(--brand);display:grid;place-items:center}
+  .pagefoot .tile svg{width:13px;height:13px}
+  @media (max-width:640px){ .steps{gap:8px;flex-direction:column} th,td{padding:8px 7px} main{padding:14px 12px 60px} }
+  @media print{ .top,.tabs,.steps,.foot .btn,.x,.pagefoot,.linkbtn{display:none !important} body{background:#fff} .card{box-shadow:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandmark">
+    <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>
+    <span><b>Order Desk</b><small>Peak Pet Supply · Fetch</small></span>
+  </div>
+  <span class="status" id="status"></span>
+  <button class="ghost" id="refresh" hidden>Refresh</button>
+  <button class="ghost" id="signout" hidden>Sign out</button>
+</header>
+
+<main>
+  <section id="login" class="card" hidden>
+    <h1>Sign in to the Order Desk</h1>
+    <p>Use the store email and password, the same ones as the Astro Desk. This computer remembers it after the first time.</p>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+    </form>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <section id="desk" hidden>
+    <div class="note bad" id="errNote" hidden></div>
+    <div class="tabs" role="group" aria-label="Distributor" id="tabs"></div>
+    <div id="body"></div>
+  </section>
+</main>
+<div class="pagefoot"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>Fetch for Peak Pet Supply. This page only makes lists. It never places, changes or submits an order.</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==BAKED:START== written by build-order-page.py from ../astro-desk/desk-config.json */
+const CFG = {"supabaseUrl": "https://vhxxplrppbwlyenlacdx.supabase.co", "anonKey": "sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa"};
+/* ==BAKED:END== */
+
+const FN = CFG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/order-desk';
+const SKEY = 'astro-desk-session-v1';   // the same sign-in as the Astro Desk: signed in there means signed in here
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const usd = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/* What each distributor's own order sheet looks like, so the list reads the way their site does. */
+const SHEET = {
+  PFX: {
+    title: 'PFX order', site: 'Pet Food Experts', cols: ['Item #', 'Description', 'UOM', 'Qty', 'Price', 'Total'],
+    file: (rows) => 'Item #,Quantity,UOM\n' + rows.map((r) => [r.item_no, r.qty, r.uom].join(',')).join('\n') + '\n',
+    fileName: (d) => 'PFX-order-' + d + '.csv',
+    how: 'At PFX: Quick Order, then Upload Order, choose the file, Upload File.',
+  },
+  Phillips: {
+    title: 'Phillips order', site: 'Phillips Pet', cols: ['Item #', 'Item name', 'UOM', 'Quantity', 'Price / unit', 'Total'],
+    file: (rows) => 'Item Number,UOM,Quantity\n' + rows.map((r) => [r.item_no, r.uom, r.qty].join(',')).join('\n') + '\n',
+    fileName: (d) => 'Phillips-cart-' + d + '.csv',
+    how: 'At Phillips: open the Cart, click Upload Cart and choose the file.',
+  },
+};
+
+/* ---------- session (browser storage can fail; fall back to memory) ---------- */
+let memSession = null;
+function loadSession() { try { const s = localStorage.getItem(SKEY); return s ? JSON.parse(s) : memSession; } catch (e) { return memSession; } }
+function saveSession(s) { memSession = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} }
+async function authCall(grant, body) {
+  const r = await fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/token?grant_type=' + grant, {
+    method: 'POST', headers: { apikey: CFG.anonKey, 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.access_token) throw new Error(j.error_description || j.msg || 'Sign-in did not work');
+  const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email: j.user && j.user.email };
+  saveSession(s);
+  return s;
+}
+async function token() {
+  let s = loadSession();
+  if (!s) return null;
+  if (s.expires_at - Date.now() / 1000 < 90) {
+    try { s = await authCall('refresh_token', { refresh_token: s.refresh_token }); }
+    catch (e) { saveSession(null); return null; }
+  }
+  return s.access_token;
+}
+async function api(method, body) {
+  const t = await token();
+  if (!t) { showLogin(); throw new Error('signed out'); }
+  const r = await fetch(FN, { method, headers: { Authorization: 'Bearer ' + t, apikey: CFG.anonKey, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { saveSession(null); showLogin(); throw new Error('signed out'); }
+  if (!r.ok) { const e = new Error(j.error || ('HTTP ' + r.status)); e.code = j.error; e.email = j.email; throw e; }
+  return j;
+}
+
+/* ---------- state ---------- */
+const S = { data: null, tab: 'PFX', edits: { PFX: {}, Phillips: {} }, busy: false, confirm: null, showStart: null, loadedAt: 0 };
+const TZ = () => (S.data && S.data.tz) || 'America/Denver';
+const when = (ms) => new Date(ms).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: TZ() });
+const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ() });
+function today() { const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ(), year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return p; }
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 3200); }
+function status(t, err) { const el = $('status'); el.textContent = t; el.classList.toggle('err', !!err); }
+function showLogin() { $('login').hidden = false; $('desk').hidden = true; $('signout').hidden = true; $('refresh').hidden = true; status(''); }
+
+const ERR = {
+  not_on_desk: (e) => 'This sign-in (' + (e.email || 'your email') + ') is not on the store list. Ask Casey to add it.',
+  clover_token_rejected: () => 'Clover did not accept Fetch’s key. Tell Casey: the Clover token needs replacing.',
+  clover_not_set: () => 'Fetch has no Clover key on the server yet. Tell Casey.',
+  clover_error: () => 'Clover did not answer just now. Wait a minute and click Refresh.',
+  stale: () => 'Someone else just updated this list. It has been reloaded: check it and try again.',
+};
+const say = (e) => (ERR[e.code] ? ERR[e.code](e) : 'Something went wrong (' + (e.message || 'unknown') + '). Click Refresh. If it keeps happening, tell Casey.');
+
+/* ---------- the numbers on screen ---------- */
+function rowsOf(dist) {
+  const d = S.data.dists[dist], ed = S.edits[dist] || {};
+  return d.lines.map((l) => {
+    const e = ed[l.key] || {};
+    const qty = e.drop ? 0 : (e.qty != null ? e.qty : l.qty);
+    return Object.assign({}, l, { qty, fetchQty: l.qty, changed: !e.drop && e.qty != null && e.qty !== l.qty, drop: !!e.drop });
+  });
+}
+const toAdd = (dist) => rowsOf(dist).filter((r) => r.qty > 0);
+function why(r) {
+  const parts = ['<b>' + r.sold + '</b> sold'];
+  if (r.units > 1) {
+    parts.push(r.units + ' per ' + esc(r.uom));
+    if (r.carry > 0) parts.push(r.carry + ' waiting from before');
+    if (r.carry < 0) parts.push((-r.carry) + ' ahead from the last order');
+    const left = r.owed - r.qty * r.units;
+    if (left > 0) parts.push(left + ' will wait');
+  } else if (r.carry > 0) parts.push(r.carry + ' waiting from before');
+  return parts.join(' · ');
+}
+
+function render() {
+  const D = S.data; if (!D) return;
+  const counts = { PFX: toAdd('PFX').length, Phillips: toAdd('Phillips').length, Other: D.dists.Other.lines.length };
+  $('tabs').innerHTML = [['PFX', 'PFX'], ['Phillips', 'Phillips'], ['Other', 'Not on a list']].map(([k, label]) =>
+    '<button data-tab="' + k + '" aria-pressed="' + (S.tab === k) + '">' + label + ' <span class="n' + (counts[k] ? '' : ' zero') + '">' + counts[k] + '</span></button>').join('');
+  $('body').innerHTML = S.tab === 'Other' ? renderOther() : renderDist(S.tab);
+  status('Clover read at ' + clock(D.to_ms) + ' store time');
+}
+
+function renderDist(dist) {
+  const d = S.data.dists[dist], sh = SHEET[dist], rows = rowsOf(dist);
+  const add = rows.filter((r) => r.qty > 0 || r.drop || r.fetchQty > 0), wait = rows.filter((r) => !(r.qty > 0 || r.drop || r.fetchQty > 0));
+  const live = rows.filter((r) => r.qty > 0);
+  const total = live.reduce((a, r) => a + (r.price || 0) * r.qty, 0), units = live.reduce((a, r) => a + r.qty, 0);
+  const tr = (r) => '<tr class="' + (r.drop ? 'dropped' : r.qty > 0 ? '' : 'zero') + '" data-key="' + esc(r.key) + '">'
+    + '<td class="no">' + esc(r.item_no || '') + '</td>'
+    + '<td>' + esc(r.dname || r.name) + (r.dname && r.dname.toUpperCase() !== String(r.name).toUpperCase() ? '<span class="small">Clover: ' + esc(r.name) + '</span>' : '') + '</td>'
+    + '<td>' + esc(r.uom) + '</td>'
+    + '<td class="num"><input class="qty' + (r.changed ? ' changed' : '') + '" type="number" min="0" max="999" step="1" inputmode="numeric" value="' + r.qty + '" aria-label="Quantity for ' + esc(r.dname || r.name) + '"' + (r.drop ? ' disabled' : '') + '></td>'
+    + '<td class="num">' + (r.price != null ? usd(r.price) : '') + '</td>'
+    + '<td class="num">' + (r.price != null && r.qty > 0 ? usd(r.price * r.qty) : '') + '</td>'
+    + '<td class="why">' + why(r) + '</td>'
+    + '<td><button class="x" data-act="' + (r.drop ? 'undrop' : 'drop') + '">' + (r.drop ? 'put back' : 'skip') + '</button></td></tr>';
+  const head = '<tr>' + sh.cols.map((c, i) => '<th' + (i >= 3 ? ' class="num"' : '') + '>' + c + '</th>').join('') + '<th>Why</th><th></th></tr>';
+  let h = '<section class="card sheet"><header><div class="grow"><h2>' + sh.title + ': to add now</h2>'
+    + '<div class="sub">What sold from ' + when(d.from_ms) + ' to ' + clock(S.data.to_ms) + ' today, store time. '
+    + '<button class="linkbtn" data-act="showstart">Change the start</button></div></div></header>';
+  if (S.showStart === dist) h += '<div class="steps"><span>Count sales starting from <input type="datetime-local" id="startAt" value="' + localInput(d.from_ms) + '"> store time</span><span><button class="btn" data-act="setstart">Use this start</button> <button class="linkbtn" data-act="hidestart">Cancel</button></span></div>';
+  if (!rows.length) h += '<div class="empty">Nothing on the ' + dist + ' list has sold since ' + when(d.from_ms) + '.</div>';
+  else {
+    h += '<div class="steps"><span><b>1</b>Check the quantities. Change any you like.</span><span><b>2</b>Get the file. ' + sh.how + '</span><span><b>3</b>Click Added to cart.</span></div>';
+    h += '<div class="scroll"><table><thead>' + head + '</thead><tbody>' + add.map(tr).join('')
+      + (wait.length ? '<tr class="rowhead"><td colspan="8">Sold, but not enough for a full ' + (dist === 'PFX' ? 'case or pack' : 'case') + ' yet. These wait for next time unless you type a quantity.</td></tr>' + wait.map(tr).join('') : '')
+      + '</tbody></table></div>';
+    h += '<div class="foot"><span class="total"><b>' + live.length + '</b> lines · <b>' + units + '</b> units' + (total ? ' · about <b>' + usd(total) + '</b>' : '') + '</span>'
+      + '<button class="btn" data-act="copy"' + (live.length ? '' : ' disabled') + '>Copy</button>'
+      + '<button class="btn gold" data-act="file"' + (live.length ? '' : ' disabled') + '>Get the ' + dist + ' file</button>'
+      + (S.confirm === 'added:' + dist
+        ? '<span class="confirm">Are these ' + live.length + ' lines in the ' + dist + ' cart now? <button class="btn primary" data-act="added-yes">Yes, added</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
+        : '<button class="btn primary" data-act="added"' + (S.busy ? ' disabled' : '') + '>Added to cart</button>')
+      + '</div>';
+  }
+  h += '</section>';
+
+  const c = d.cart, ct = c.lines.reduce((a, r) => a + (r.price || 0) * r.qty, 0);
+  h += '<section class="card sheet"><header><div class="grow"><h2>In the ' + dist + ' cart this week</h2><div class="sub">'
+    + (c.lines.length ? 'Everything marked Added since ' + (c.lastSubmitted ? 'the order of ' + when(Date.parse(c.lastSubmitted.at)) : 'this list began') + '. On Monday, check it against the ' + sh.site + ' cart before you submit.'
+      : 'Nothing has been marked Added ' + (c.lastSubmitted ? 'since the order of ' + when(Date.parse(c.lastSubmitted.at)) + '.' : 'yet.')) + '</div></div></header>';
+  if (c.lines.length) {
+    h += '<div class="scroll"><table><thead><tr>' + sh.cols.map((x, i) => '<th' + (i >= 3 ? ' class="num"' : '') + '>' + x + '</th>').join('') + '</tr></thead><tbody>'
+      + c.lines.map((r) => '<tr><td class="no">' + esc(r.item_no || '') + '</td><td>' + esc(r.dname || r.name) + '</td><td>' + esc(r.uom) + '</td><td class="num"><b>' + r.qty + '</b></td><td class="num">' + (r.price != null ? usd(r.price) : '') + '</td><td class="num">' + (r.price != null ? usd(r.price * r.qty) : '') + '</td></tr>').join('')
+      + '</tbody></table></div>';
+    h += '<div class="foot"><span class="total"><b>' + c.lines.length + '</b> lines · <b>' + c.lines.reduce((a, r) => a + r.qty, 0) + '</b> units' + (ct ? ' · about <b>' + usd(ct) + '</b>' : '') + '</span>'
+      + '<button class="btn" data-act="print">Print</button>'
+      + (S.confirm === 'submitted:' + dist
+        ? '<span class="confirm">Did the ' + dist + ' order go in on their site? <button class="btn primary" data-act="submitted-yes">Yes, it is submitted</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
+        : '<button class="btn primary" data-act="submitted"' + (S.busy ? ' disabled' : '') + '>Order submitted</button>')
+      + '</div>';
+  }
+  const lastId = d.last ? d.last.id : 0;
+  const hist = c.adds.slice().reverse().map((a) => '<div>Added ' + when(Date.parse(a.at)) + ' · ' + a.lines + ' lines'
+    + (a.id === lastId ? ' · <button class="linkbtn" data-act="undo" data-id="' + a.id + '">Undo this</button>' : '') + '</div>').join('');
+  const lastOther = d.last && d.last.kind !== 'added' ? '<div>' + (d.last.kind === 'submitted' ? 'Order submitted ' : 'Start changed ') + when(Date.parse(d.last.at))
+    + ' · <button class="linkbtn" data-act="undo" data-id="' + d.last.id + '">Undo this</button></div>' : '';
+  if (hist || lastOther) h += '<div class="adds">' + lastOther + hist + '</div>';
+  return h + '</section>';
+}
+
+function renderOther() {
+  const d = S.data.dists.Other;
+  let h = '<section class="card sheet"><header><div class="grow"><h2>Sold, but not on the PFX or Phillips list</h2>'
+    + '<div class="sub">Sold from ' + when(d.from_ms) + ' to ' + clock(S.data.to_ms) + ' today. Fetch has never seen these on a PFX or Phillips order, so it cannot say where to buy them. Order them the way you do now.</div></div></header>';
+  if (!d.lines.length) return h + '<div class="empty">Nothing here. Everything that sold is on a distributor list.</div></section>';
+  h += '<div class="scroll"><table><thead><tr><th>Item in Clover</th><th>UPC</th><th class="num">Sold</th></tr></thead><tbody>'
+    + d.lines.map((r) => '<tr><td>' + esc(r.name) + '</td><td class="no" style="font-weight:400">' + esc(r.upc || '') + '</td><td class="num"><b>' + r.sold + '</b></td></tr>').join('') + '</tbody></table></div>';
+  h += '<div class="foot"><span class="total"><b>' + d.lines.length + '</b> items · <b>' + d.lines.reduce((a, r) => a + r.sold, 0) + '</b> units</span>'
+    + '<button class="btn" data-act="print">Print</button>'
+    + (S.confirm === 'added:Other'
+      ? '<span class="confirm">Clear this list? It starts again from now. <button class="btn primary" data-act="added-yes">Yes, handled</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
+      : '<button class="btn primary" data-act="added"' + (S.busy ? ' disabled' : '') + '>These are handled</button>') + '</div>';
+  return h + '</section>';
+}
+
+/* store-time helpers for the "change the start" box */
+function tzOffset(ms) {
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: TZ(), hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ms));
+  const g = (t) => +(p.find((x) => x.type === t) || {}).value;
+  return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'), g('second')) - Math.floor(ms / 1000) * 1000;
+}
+function localInput(ms) { return new Date(ms + tzOffset(ms)).toISOString().slice(0, 16); }
+function fromLocalInput(v) { const wall = Date.parse(v + ':00Z'); let g = wall; for (let i = 0; i < 3; i++) g = wall - tzOffset(g); return g; }
+
+/* ---------- actions ---------- */
+async function load(quiet) {
+  if (S.busy) return;
+  S.busy = true; if (!quiet) status('Reading Clover…');
+  try {
+    const d = await api('GET');
+    S.data = d; S.loadedAt = Date.now();
+    for (const dist of ['PFX', 'Phillips']) {   // keep edits only for lines that are still there
+      const keys = new Set(d.dists[dist].lines.map((l) => l.key)), ed = S.edits[dist];
+      for (const k of Object.keys(ed)) if (!keys.has(k)) delete ed[k];
+    }
+    $('login').hidden = true; $('desk').hidden = false; $('signout').hidden = false; $('refresh').hidden = false; $('errNote').hidden = true;
+    S.busy = false; render();
+  } catch (e) {
+    S.busy = false;
+    if (e.message === 'signed out') return;
+    $('login').hidden = true; $('desk').hidden = false; $('signout').hidden = false; $('refresh').hidden = false;
+    $('errNote').hidden = false; $('errNote').textContent = say(e); status('Not updated', true);
+  }
+}
+async function post(body, okText) {
+  if (S.busy) return;
+  S.busy = true; S.confirm = null; render();
+  try { await api('POST', body); S.busy = false; if (body.action === 'added' || body.action === 'start') S.edits[body.dist] = {}; toast(okText); await load(true); }
+  catch (e) {
+    S.busy = false;
+    if (e.message === 'signed out') return;
+    if (e.code === 'stale') { await load(true); }
+    $('errNote').hidden = false; $('errNote').textContent = say(e); render();
+  }
+}
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8;' })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok;
+  }
+}
+
+$('tabs').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-tab]'); if (!b) return; S.tab = b.dataset.tab; S.confirm = null; S.showStart = null; render(); });
+$('body').addEventListener('input', (ev) => {
+  const inp = ev.target.closest('input.qty'); if (!inp) return;
+  const key = inp.closest('tr').dataset.key, v = Math.max(0, Math.min(999, Math.round(Number(inp.value) || 0)));
+  (S.edits[S.tab][key] = S.edits[S.tab][key] || {}).qty = v;
+});
+$('body').addEventListener('change', (ev) => { if (ev.target.closest('input.qty')) render(); });
+$('body').addEventListener('click', async (ev) => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, dist = S.tab, d = S.data.dists[dist];
+  const key = b.closest('tr') && b.closest('tr').dataset.key;
+  if (act === 'drop') { (S.edits[dist][key] = S.edits[dist][key] || {}).drop = true; return render(); }
+  if (act === 'undrop') { delete S.edits[dist][key].drop; return render(); }
+  if (act === 'showstart') { S.showStart = dist; return render(); }
+  if (act === 'hidestart') { S.showStart = null; return render(); }
+  if (act === 'setstart') {
+    const ms = fromLocalInput($('startAt').value);
+    if (!Number.isFinite(ms) || ms > Date.now()) return toast('Pick a time in the past.');
+    S.showStart = null; return post({ action: 'start', dist, from_ms: ms }, 'Start changed. Counting from ' + when(ms) + '.');
+  }
+  if (act === 'cancel') { S.confirm = null; return render(); }
+  if (act === 'print') return window.print();
+  if (act === 'file') { const rows = toAdd(dist); download(SHEET[dist].fileName(today()), SHEET[dist].file(rows)); return toast(rows.length + ' lines saved to your Downloads. ' + SHEET[dist].how); }
+  if (act === 'copy') { const rows = toAdd(dist); const ok = await copyText(rows.map((r) => [r.item_no, r.qty, r.uom, r.dname || r.name].join('\t')).join('\n')); return toast(ok ? rows.length + ' lines copied.' : 'Could not copy. Use the file instead.'); }
+  if (act === 'added') { S.confirm = 'added:' + dist; return render(); }
+  if (act === 'submitted') { S.confirm = 'submitted:' + dist; return render(); }
+  if (act === 'added-yes') {
+    const picks = dist === 'Other' ? [] : rowsOf(dist).map((r) => ({ key: r.key, qty: r.qty, drop: r.drop || undefined }));
+    return post({ action: 'added', dist, base_id: d.base_id, through_ms: S.data.to_ms, picks }, dist === 'Other' ? 'Cleared. The list starts again from now.' : 'Saved. Tomorrow starts from here.');
+  }
+  if (act === 'submitted-yes') return post({ action: 'submitted', dist }, dist + ' order marked as submitted.');
+  if (act === 'undo') return post({ action: 'undo', dist, id: Number(b.dataset.id) }, 'Taken back.');
+});
+$('refresh').onclick = () => load();
+$('signout').onclick = () => { saveSession(null); S.data = null; showLogin(); };
+$('loginForm').onsubmit = async (ev) => {
+  ev.preventDefault(); $('loginMsg').textContent = '';
+  try { await authCall('password', { email: $('email').value.trim(), password: $('pw').value }); $('pw').value = ''; await load(); }
+  catch (e) { $('loginMsg').textContent = /invalid/i.test(e.message) ? 'That email and password did not match. Try again.' : e.message; }
+};
+document.addEventListener('visibilitychange', () => {   // back on this tab after a while with nothing typed: read Clover again
+  const dirty = Object.keys(S.edits.PFX).length + Object.keys(S.edits.Phillips).length;
+  if (!document.hidden && S.data && !dirty && !S.confirm && Date.now() - S.loadedAt > 5 * 60 * 1000) load(true);
+});
+window.addEventListener('error', (e) => { const n = $('errNote'); n.hidden = false; n.textContent = 'This page hit a problem (' + (e.message || 'script error') + '). Click Refresh, and tell Casey if it stays.'; });
+
+(async () => { if (loadSession()) await load(); else showLogin(); })();
+</script>
+</body>
+</html>

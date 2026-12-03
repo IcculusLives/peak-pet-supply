@@ -33,6 +33,11 @@
   .gold{background:var(--accent);color:var(--brand);border-radius:999px;padding:1px 9px;font-size:14px;font-weight:700}
   footer{max-width:860px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:14px;text-align:center}
   footer a{color:var(--brand);font-weight:700}
+  /* Fetch mark: same paw tile as Matt's sales report */
+  .fx-sign{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px;font-size:13px}
+  .fx-mark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
+  .fx-tile{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .fx-tile svg{width:19px;height:19px;display:block}
   @media print{body{background:#fff}header{background:#fff;color:var(--ink);border-bottom:2px solid var(--brand)}.card{box-shadow:none}}
   @media (max-width:560px){body{font-size:16px}h1{font-size:23px}.card{padding:16px}h2{font-size:19px}}
 </style>
@@ -52,6 +57,7 @@
   <section class="intro">
     <p>The Astro Desk shows every Clover sale with the items that count toward Astro, so none get missed. Keep it open on the Chromebook next to the register all day. It updates itself every 30 seconds.</p>
     <p>Open it here: <a href="../">peakpetsupply.com/desk</a></p>
+    <figure style="margin-top:16px"><img src="img/01b-whole-desk.jpg" alt="The whole Astro Desk screen: the four boxes across the top, the To enter tab, and sales from Emmett Brown and Biff Tannen" loading="lazy"><figcaption>The whole screen. Each step below zooms in on one part of it.</figcaption></figure>
   </section>
 
   <article class="card">
@@ -74,6 +80,7 @@
     <div class="head"><div class="num">3</div><div>
       <h2>Read a sale</h2>
       <p>Each card is one sale from Clover: the time and total on the left, the customer on the right, and the items in between.</p>
+      <p>In this picture, Doc Brown is stocking up for his dog, Einstein.</p>
     </div></div>
     <figure><img src="img/03-a-sale.jpg" alt="One sale card: 4:20 PM, $48.88, customer Emmett Brown with phone and email, and two items" loading="lazy"></figure>
   </article>
@@ -157,6 +164,7 @@
 <footer>
   <p>Questions or something looks off? Text Casey.</p>
   <p style="margin-top:6px">Pictures use sample sales, not real customers. <a href="../">Open the Astro Desk</a></p>
+  <div class="fx-sign"><span class="fx-mark"><span class="fx-tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>Fetch</span><span>Made with Fetch for Peak Pet Supply.</span></div>
 </footer>
 </body>
 </html>
