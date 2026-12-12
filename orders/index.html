@@ -65,6 +65,12 @@
   .x{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:2px 4px}
   .why{font-size:12.5px;color:var(--muted);white-space:nowrap}
   .why b{color:var(--ink)}
+  td .also{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  td .also b{color:var(--ink)}
+  td .also.cheaper{color:#7a3e05}
+  td .also.cheaper b{color:#7a3e05}
+  td .also .linkbtn{font-size:12.5px;margin-left:6px}
+  .old{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap}
   .rowhead td{background:#faf7f1;font-size:12.5px;font-weight:700;color:var(--muted);padding:7px 10px}
   .foot{padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);background:#fffdf8}
   .foot .total{margin-right:auto;font-size:14px}
@@ -199,6 +205,7 @@ const ERR = {
   clover_not_set: () => 'Fetch has no Clover key on the server yet. Tell Casey.',
   clover_error: () => 'Clover did not answer just now. Wait a minute and click Refresh.',
   stale: () => 'Someone else just updated this list. It has been reloaded: check it and try again.',
+  not_both: () => 'Fetch only has this item at one distributor, so it cannot be moved.',
 };
 const say = (e) => (ERR[e.code] ? ERR[e.code](e) : 'Something went wrong (' + (e.message || 'unknown') + '). Click Refresh. If it keeps happening, tell Casey.');
 
@@ -212,6 +219,19 @@ function rowsOf(dist) {
   });
 }
 const toAdd = (dist) => rowsOf(dist).filter((r) => r.qty > 0);
+/* price dates: "Nov 23". A price is called old once it is more than 45 days behind today. */
+const dayOf = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; };
+const shortDay = (d) => { const t = dayOf(d); return t == null ? '' : new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+const isOld = (d) => { const t = dayOf(d); return t != null && Date.now() - t > 45 * 86400000; };
+const per = (price, units, uom) => usd(price) + (units > 1 ? ' per ' + esc(uom) + ' of ' + units : '');
+/* the line under an item that both distributors carry */
+function also(r) {
+  const a = r.alt; if (!a) return '';
+  const theirs = a.price != null ? '<b>' + per(a.price, a.units, a.uom) + '</b>' + (a.price_on ? ' (' + shortDay(a.price_on) + ')' : '') : 'no price on file';
+  const btn = '<button class="linkbtn" data-act="route" data-to="' + esc(a.dist) + '">' + (r.switched ? 'Move back to ' : 'Buy from ') + esc(a.dist) + '</button>';
+  const lead = a.cheaper ? esc(a.dist) + ' was cheaper last time: ' : (r.switched ? 'You moved this here. ' : 'Also at ') + esc(a.dist) + ': ';
+  return '<span class="also' + (a.cheaper ? ' cheaper' : '') + '">' + lead + theirs + btn + '</span>';
+}
 function why(r) {
   const parts = ['<b>' + r.sold + '</b> sold'];
   if (r.units > 1) {
@@ -240,17 +260,18 @@ function renderDist(dist) {
   const total = live.reduce((a, r) => a + (r.price || 0) * r.qty, 0), units = live.reduce((a, r) => a + r.qty, 0);
   const tr = (r) => '<tr class="' + (r.drop ? 'dropped' : r.qty > 0 ? '' : 'zero') + '" data-key="' + esc(r.key) + '">'
     + '<td class="no">' + esc(r.item_no || '') + '</td>'
-    + '<td>' + esc(r.dname || r.name) + (r.dname && r.dname.toUpperCase() !== String(r.name).toUpperCase() ? '<span class="small">Clover: ' + esc(r.name) + '</span>' : '') + '</td>'
+    + '<td>' + esc(r.dname || r.name) + (r.dname && r.dname.toUpperCase() !== String(r.name).toUpperCase() ? '<span class="small">Clover: ' + esc(r.name) + '</span>' : '') + also(r) + '</td>'
     + '<td>' + esc(r.uom) + '</td>'
     + '<td class="num"><input class="qty' + (r.changed ? ' changed' : '') + '" type="number" min="0" max="999" step="1" inputmode="numeric" value="' + r.qty + '" aria-label="Quantity for ' + esc(r.dname || r.name) + '"' + (r.drop ? ' disabled' : '') + '></td>'
-    + '<td class="num">' + (r.price != null ? usd(r.price) : '') + '</td>'
+    + '<td class="num">' + (r.price != null ? usd(r.price) + (isOld(r.price_on) ? '<span class="old">from ' + shortDay(r.price_on) + '</span>' : '') : '') + '</td>'
     + '<td class="num">' + (r.price != null && r.qty > 0 ? usd(r.price * r.qty) : '') + '</td>'
     + '<td class="why">' + why(r) + '</td>'
     + '<td><button class="x" data-act="' + (r.drop ? 'undrop' : 'drop') + '">' + (r.drop ? 'put back' : 'skip') + '</button></td></tr>';
   const head = '<tr>' + sh.cols.map((c, i) => '<th' + (i >= 3 ? ' class="num"' : '') + '>' + c + '</th>').join('') + '<th>Why</th><th></th></tr>';
   let h = '<section class="card sheet"><header><div class="grow"><h2>' + sh.title + ': to add now</h2>'
     + '<div class="sub">What sold from ' + when(d.from_ms) + ' to ' + clock(S.data.to_ms) + ' today, store time. '
-    + '<button class="linkbtn" data-act="showstart">Change the start</button></div></div></header>';
+    + '<button class="linkbtn" data-act="showstart">Change the start</button>'
+    + (S.data.priced && S.data.priced[dist] ? '<br>Prices are the last ones Peak paid. Newest ' + dist + ' price on file: ' + shortDay(S.data.priced[dist]) + '.' : '') + '</div></div></header>';
   if (S.showStart === dist) h += '<div class="steps"><span>Count sales starting from <input type="datetime-local" id="startAt" value="' + localInput(d.from_ms) + '"> store time</span><span><button class="btn" data-act="setstart">Use this start</button> <button class="linkbtn" data-act="hidestart">Cancel</button></span></div>';
   if (!rows.length) h += '<div class="empty">Nothing on the ' + dist + ' list has sold since ' + when(d.from_ms) + '.</div>';
   else {
@@ -379,6 +400,10 @@ $('body').addEventListener('click', async (ev) => {
     const ms = fromLocalInput($('startAt').value);
     if (!Number.isFinite(ms) || ms > Date.now()) return toast('Pick a time in the past.');
     S.showStart = null; return post({ action: 'start', dist, from_ms: ms }, 'Start changed. Counting from ' + when(ms) + '.');
+  }
+  if (act === 'route') {
+    const to = b.dataset.to; delete S.edits[dist][key];
+    return post({ action: 'route', dist: to, key }, 'Moved to the ' + to + ' list. You can move it back any time.');
   }
   if (act === 'cancel') { S.confirm = null; return render(); }
   if (act === 'print') return window.print();
