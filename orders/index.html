@@ -236,11 +236,13 @@ function also(r) {
 function why(r) {
   const parts = ['<b>' + r.sold + '</b> sold'];
   if (r.units > 1) {
+    if (r.rule === 'shelf' && r.stock != null) parts.unshift(r.stock > 6 ? '<b>' + r.stock + '</b> on the shelf: waits until 6 are left' : '<b>' + r.stock + '</b> left on the shelf');
+    else if (r.stock != null && r.stock < 0) parts.push('Clover’s shelf count is off (' + r.stock + ')');
     parts.push(r.units + ' per ' + esc(r.uom));
     if (r.carry > 0) parts.push(r.carry + ' waiting from before');
     if (r.carry < 0) parts.push((-r.carry) + ' ahead from the last order');
     const left = r.owed - r.qty * r.units;
-    if (left > 0) parts.push(left + ' will wait');
+    if (left > 0 && r.rule !== 'shelf') parts.push(left + ' will wait');
   } else if (r.carry > 0) parts.push(r.carry + ' waiting from before');
   return parts.join(' · ');
 }
@@ -278,7 +280,7 @@ function renderDist(dist) {
   else {
     h += '<div class="steps"><span><b>1</b>Check the quantities. Change any you like.</span><span><b>2</b>Get the file. ' + sh.how + '</span><span><b>3</b>Click Added to cart.</span></div>';
     h += '<div class="scroll"><table><thead>' + head + '</thead><tbody>' + add.map(tr).join('')
-      + (wait.length ? '<tr class="rowhead"><td colspan="8">Sold, but not enough for a full ' + (dist === 'PFX' ? 'case or pack' : 'case') + ' yet. These wait for next time unless you type a quantity.</td></tr>' + wait.map(tr).join('') : '')
+      + (wait.length ? '<tr class="rowhead"><td colspan="8">Sold, but not due yet. A case is suggested once 6 or fewer are left on the shelf. These wait unless you type a quantity.</td></tr>' + wait.map(tr).join('') : '')
       + '</tbody></table></div>';
     h += '<div class="foot"><span class="total"><b>' + live.length + '</b> lines · <b>' + units + '</b> units' + (total ? ' · about <b>' + usd(total) + '</b>' : '') + '</span>'
       + '<button class="btn" data-act="copy"' + (live.length ? '' : ' disabled') + '>Copy</button>'
