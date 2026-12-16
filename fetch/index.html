@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Fetch | Peak Pet Supply</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/fetch-180.png">
+<meta name="theme-color" content="#0C3D22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fetch">
+<meta name="application-name" content="Fetch">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F2C014'/%3E%3Cg transform='translate(4 4)' fill='%230C3D22'%3E%3Ccircle cx='6.5' cy='11' r='2.2'/%3E%3Ccircle cx='11' cy='7.5' r='2.2'/%3E%3Ccircle cx='16' cy='8.5' r='2.2'/%3E%3Ccircle cx='18.5' cy='12.5' r='2'/%3E%3Cpath d='M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  @font-face{font-family:"Fredoka";src:url("fonts/fredoka-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Fredoka";src:url("fonts/fredoka-600.woff2") format("woff2");font-weight:600;font-display:swap}
+
+  :root{
+    --pine:#0C3D22; --pine-2:#14532f; --pine-ink:#0a3119;
+    --gold:#F2C014; --gold-soft:#FBEDB0; --gold-wash:#FFF8DC;
+    --paper:#FBF8F3; --panel:#fff; --ink:#1f2421; --muted:#5d5c55; --line:rgba(31,36,33,.14);
+    --display:"Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--text);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--pine-2)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--pine);margin:0}
+  h2{font-size:clamp(30px,3.6vw,40px);line-height:1.08;letter-spacing:-.2px}
+  h3{font-size:22px;line-height:1.2}
+  p{margin:0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* buttons */
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--text);text-decoration:none;padding:15px 22px;border-radius:12px;border:2px solid transparent}
+  .btn-gold{background:var(--gold);color:var(--pine-ink)}
+  .btn-gold:hover{background:#ffd23a}
+  .btn-line{border-color:rgba(255,255,255,.55);color:#fff}
+  .btn-line:hover{background:rgba(255,255,255,.08);border-color:#fff}
+  .btn-pine{background:var(--pine);color:#fff}
+  .btn-pine:hover{background:var(--pine-2)}
+  .btn-ghost{border-color:var(--pine);color:var(--pine)}
+  .btn-ghost:hover{background:rgba(12,61,34,.06)}
+
+  /* the paw tile */
+  .tile{display:inline-grid;place-items:center;background:var(--gold);color:var(--pine);border-radius:12px;flex:none}
+  .tile svg{width:62%;height:62%}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(242,192,20,.10),transparent 60%);pointer-events:none}
+  .lockup{display:flex;align-items:center;gap:12px;padding-top:26px}
+  .lockup .tile{width:46px;height:46px}
+  .lockup b{font:600 28px/1 var(--display);letter-spacing:.2px}
+  .lockup span{font-size:15px;opacity:.78;margin-left:2px;padding-top:6px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;padding:52px 0 110px;position:relative}
+  .hero h1{color:#fff;font-size:clamp(46px,6.6vw,84px);line-height:.98;letter-spacing:-.8px}
+  .hero .lede{font-size:20px;line-height:1.5;color:rgba(255,255,255,.9);max-width:30ch;margin:22px 0 30px}
+  .hero .lede strong{color:#fff;font-weight:600}
+  .ridge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:78px;display:block}
+
+  /* receipt -> order sheet */
+  .flow{display:grid;grid-template-columns:minmax(0,.86fr) 40px minmax(0,1.3fr);align-items:center;gap:8px}
+  .cap{font-size:14px;color:rgba(255,255,255,.75);margin:0 0 8px 2px}
+  .receipt{background:#fff;color:var(--ink);font:12.5px/1.55 var(--mono);padding:16px 14px 26px;border-radius:6px 6px 0 0;
+    --zig:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;-webkit-mask:var(--zig);mask:var(--zig);
+    box-shadow:0 1px 0 rgba(0,0,0,.05)}
+  .receipt .rh{text-align:center;font-weight:700;letter-spacing:.5px}
+  .receipt .rs{text-align:center;color:#77756d;font-size:12px;margin-bottom:10px}
+  .receipt hr{border:0;border-top:1px dashed #c9c5bb;margin:8px 0}
+  .rl{display:flex;justify-content:space-between;gap:10px;white-space:nowrap}
+  .rl span:first-child{overflow:hidden;text-overflow:ellipsis}
+  .rt{display:flex;justify-content:space-between;color:#77756d;font-size:12px}
+  .arrow{display:grid;justify-items:center;gap:6px;color:var(--gold)}
+  .arrow > svg{width:40px;height:40px}
+  .arrow .tile{width:34px;height:34px;border-radius:9px}
+  .sheet{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+  .sheet-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sheet-h b{font-size:15px}
+  .pill{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--gold);color:var(--pine-ink);font:700 13px/1 var(--text)}
+  .row{display:grid;grid-template-columns:70px minmax(0,1fr) 36px;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #efebe3;font-size:12.5px;line-height:1.3}
+  .row .n{font-weight:700;font-variant-numeric:tabular-nums}
+  .row .d{overflow-wrap:anywhere}
+  .row .d small{display:block;color:#8a6a00;font-size:11.5px;margin-top:1px}
+  .row .q{justify-self:end;width:34px;height:28px;border:1.5px solid #cfcabf;border-radius:7px;display:grid;place-items:center;font-weight:700}
+  .sheet-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#faf7f0;font-size:13.5px}
+  .fakebtn{background:var(--gold);color:var(--pine-ink);font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:8px;white-space:nowrap}
+  .replay{margin-top:14px;text-align:right}
+  .replay button{font:500 14px var(--text);color:rgba(255,255,255,.8);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+  .replay button:hover{color:#fff}
+
+  /* the one moment: lines print, then land on the list */
+  @media (prefers-reduced-motion:no-preference){
+    .flow.anim .rl,.flow.anim .rt{opacity:0}
+    .flow.anim .row{opacity:0}
+    .flow.anim .sheet-f > *{opacity:0}
+    .flow.anim .arrow{opacity:.25}
+    .flow.anim.play .rl{animation:print .32s ease-out forwards;animation-delay:calc(.25s + var(--i) * .26s)}
+    .flow.anim.play .rt{animation:print .32s ease-out forwards;animation-delay:1.65s}
+    .flow.anim.play .arrow{animation:nudge .5s ease-out 1.9s forwards}
+    .flow.anim.play .row{animation:land .55s ease-out forwards;animation-delay:calc(2.25s + var(--i) * .3s)}
+    .flow.anim.play .sheet-f > *{animation:print .4s ease-out 3.9s forwards}
+    @keyframes print{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+    @keyframes nudge{0%{opacity:.25;transform:translateX(-6px)}60%{opacity:1;transform:translateX(4px)}100%{opacity:1;transform:none}}
+    @keyframes land{0%{opacity:0;transform:translateX(-14px);background:var(--gold-soft)}55%{opacity:1;transform:none;background:var(--gold-soft)}100%{opacity:1;background:#fff}}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:84px 0}
+  section + section{border-top:1px solid var(--line)}
+  .sub{font-size:19px;color:var(--muted);max-width:60ch;margin-top:12px}
+
+  /* what it does */
+  .does{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:start}
+  .does .intro{font-size:19px;margin:16px 0 26px;max-width:46ch}
+  .thing{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+  .thing:last-child{border-bottom:1px solid var(--line)}
+  .thing .ic{width:52px;height:52px;border-radius:14px;background:var(--gold-wash);border:1px solid #f0dd8f;display:grid;place-items:center;color:var(--pine)}
+  .thing .ic svg{width:26px;height:26px}
+  .thing h3{font-size:21px;margin-bottom:4px}
+  .thing p{color:var(--muted)}
+  .tag{position:relative;background:var(--pine);color:#fff;border-radius:10px 22px 22px 10px;padding:30px 30px 30px 54px;margin-top:14px}
+  .tag::before{content:"";position:absolute;left:20px;top:34px;width:16px;height:16px;border-radius:50%;background:var(--paper);box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+  .tag::after{content:"";position:absolute;left:27px;top:-28px;width:2px;height:66px;background:#b8b2a4;transform:rotate(-18deg);transform-origin:bottom}
+  .tag h3{color:var(--gold);font-size:22px;margin-bottom:10px}
+  .tag p{color:rgba(255,255,255,.92)}
+  .tag p + p{margin-top:12px}
+
+  /* who */
+  .who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:38px}
+  .person{padding:6px 30px 8px}
+  .person:first-child{padding-left:0}
+  .person + .person{border-left:1px solid var(--line)}
+  .person .name{font:600 clamp(40px,4.6vw,54px)/1 var(--display);color:var(--pine);letter-spacing:-.4px}
+  .person .role{font-size:19px;font-weight:600;margin:12px 0 14px}
+  .person ul{list-style:none;padding:0;margin:0}
+  .person li{position:relative;padding-left:22px;margin:9px 0;color:#3d3f3a}
+  .person li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #f6e3a0}
+
+  /* week */
+  .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1.5px solid var(--pine);border-radius:16px;overflow:hidden;margin-top:34px;background:#fff}
+  .day{padding:14px 12px 16px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+  .day + .day{border-left:1px solid var(--line)}
+  .day b{font:500 22px/1 var(--display);color:var(--pine)}
+  .mk{display:flex;align-items:center;gap:7px;font-size:13.5px;line-height:1.25}
+  .mk i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal}
+  .mk i svg{width:14px;height:14px}
+  .mk.add i{background:#eef3ef;color:var(--pine)}
+  .mk.sub i{background:var(--pine);color:var(--gold)}
+  .mk.rep i{background:var(--gold);color:var(--pine)}
+  .day.mon{background:var(--gold-wash)}
+  .day.sun{background:#f5f2ea}
+  .key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:30px}
+  .key div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+  .key i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal}
+  .key i svg{width:17px;height:17px}
+  .key .add i{background:#eef3ef;color:var(--pine)}
+  .key .sub i{background:var(--pine);color:var(--gold)}
+  .key .rep i{background:var(--gold);color:var(--pine)}
+  .key b{display:block;color:var(--pine);font-size:18px}
+  .key p{color:var(--muted);font-size:16px}
+
+  /* order desk */
+  .desk{margin-top:34px}
+  .shot{position:relative;border-radius:14px;overflow:visible}
+  .shot img{border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(12,61,34,.16)}
+  .pin{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:var(--pine);color:var(--gold);font:600 17px/32px var(--display);text-align:center;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.25)}
+  .shot figcaption{font-size:14px;color:var(--muted);margin-top:14px}
+  .steps{list-style:none;padding:0;margin:34px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+  .steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--pine);color:var(--gold);font:600 17px/32px var(--display);text-align:center}
+  .steps b{display:block;font-size:18px;color:var(--pine)}
+  .steps span{color:#3d3f3a}
+  .extras{margin-top:30px;padding:20px 24px;background:var(--gold-wash);border:1px solid #f0dd8f;border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 36px}
+  .extras h3{grid-column:1/-1}
+  .extras h3{font-size:19px;margin-bottom:8px}
+  .extras p{font-size:16px;color:#3d3f3a}
+  .desk-btns{margin-top:26px}
+
+  /* report */
+  .report{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:34px}
+  .mail{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(12,61,34,.12);overflow:hidden}
+  .mail-top{padding:16px 20px;border-bottom:1px solid var(--line);font-size:14.5px;display:grid;gap:3px}
+  .mail-top .lbl{color:#8b8980;display:inline-block;width:62px}
+  .mail-top .subj{font-weight:700;font-size:16px;margin-top:6px}
+  .mail-body{padding:20px}
+  .mail-body .big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid #efebe3}
+  .mail-body .big span{color:var(--muted);font-size:14px}
+  .blur{filter:blur(6px);user-select:none;font-weight:700;color:var(--ink)}
+  .big .blur{font-size:30px}
+  .mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #efebe3}
+  .mini div{background:#faf7f0;border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
+  .mini .blur{display:block;font-size:19px;margin-top:2px}
+  .lines{padding:8px 0}
+  .lines div{display:flex;justify-content:space-between;padding:7px 0;font-size:14.5px}
+  .attach{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:14px}
+  .attach .pdf{flex:none;width:38px;height:46px;border-radius:6px;background:#c0392b;color:#fff;font:700 11px/46px var(--text);text-align:center}
+  .attach small{display:block;color:#8b8980}
+  .mail-note{font-size:14px;color:var(--muted);margin-top:12px}
+  .inside{list-style:none;padding:0;margin:16px 0 0}
+  .inside li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
+  .inside li:last-child{border-bottom:1px solid var(--line)}
+  .inside svg{width:20px;height:20px;color:var(--pine);margin-top:3px}
+  .matt{margin-top:22px;font-size:17px;padding-left:16px;border-left:4px solid var(--gold)}
+
+  /* good to know */
+  .know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:30px}
+  .know div{padding:18px 0;border-top:1px solid var(--line)}
+  .know b{display:block;font-size:18px;color:var(--pine);margin-bottom:3px}
+  .know p{color:#3d3f3a}
+
+  /* footer */
+  footer{background:var(--pine);color:#fff;padding:48px 0 56px}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  .foot .lockup{padding:0}
+  .foot .lockup .tile{width:40px;height:40px}
+  .foot .lockup b{font-size:24px}
+  .foot .say{font:500 26px/1.1 var(--display);color:var(--gold)}
+  .foot small{display:block;width:100%;color:rgba(255,255,255,.7);font-size:14px;margin-top:4px}
+
+
+  /* ---------- home dashboard ---------- */
+  .dash{background:var(--pine);color:#fff;position:relative;overflow:hidden;padding-bottom:100px}
+  .dash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 88% 0%,rgba(242,192,20,.11),transparent 60%);pointer-events:none}
+  .dash .wrap{position:relative}
+  .dash-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px}
+  .dash-top .lockup{padding-top:0}
+  .today{font-size:15px;color:rgba(255,255,255,.8);text-align:right}
+  .greet{margin:40px 0 28px}
+  .greet h1{color:#fff;font-size:clamp(40px,5.4vw,66px);line-height:1;letter-spacing:-.6px}
+  .greet p{font-size:19px;color:rgba(255,255,255,.85);margin-top:10px}
+  .tiles{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .panel{background:#fff;color:var(--ink);border-radius:20px;padding:22px 22px 22px;display:flex;flex-direction:column;gap:10px;min-height:250px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+  .panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .panel h2{font-size:25px;line-height:1.1}
+  .panel .meta{font-size:14px;color:var(--muted)}
+  .panel .say{color:#3d3f3a;font-size:16px}
+  .panel .btn{margin-top:auto;align-self:flex-start;padding:13px 18px;font-size:16px}
+  .panel .big{font:600 30px/1.1 var(--display);color:var(--pine);margin-top:-6px}
+  .nums{display:flex;gap:26px;flex-wrap:wrap;margin:2px 0 4px}
+  .num b{display:block;font:600 48px/1 var(--display);color:var(--pine)}
+  .num span{font-size:14px;color:var(--muted)}
+  .num.zero b{color:#9aa49c}
+  .od .note{font-size:14px;color:var(--muted)}
+  .wx-now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .wx .temp{font:600 54px/1 var(--display);color:var(--pine)}
+  .wx .cond{font-size:17px;color:#3d3f3a}
+  .wx .say{margin-top:auto;padding:12px 14px;background:var(--gold-wash);border:1px solid #f0dd8f;border-radius:12px;font-size:15px}
+  .wx .say:empty{display:none}
+  .links-h{color:#fff;font-size:22px;margin:38px 0 12px}
+  .links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .lk{display:block;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;line-height:1.3}
+  .lk:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+  .lk b{display:block;font-size:16px;font-weight:600}
+  .lk span{font-size:13px;color:rgba(255,255,255,.7)}
+  .tour-link{margin-top:26px;font-size:17px}
+  .tour-link a{color:var(--gold);font-weight:600;text-underline-offset:4px}
+  .demo{background:var(--pine);border-radius:24px;padding:34px 40px 26px;margin-top:32px}
+  .sub strong{color:var(--pine);font-weight:600}
+
+  /* coming */
+  .soon{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:28px}
+  .soon div{padding:20px 0;border-top:1px solid var(--line)}
+  .soon b{display:block;font:600 22px/1.2 var(--display);color:var(--pine);margin:8px 0 4px}
+  .soon p{color:#3d3f3a}
+  .pill-soon{display:inline-block;font-size:13px;font-weight:600;color:var(--pine);background:var(--gold-wash);border:1px solid #f0dd8f;border-radius:999px;padding:3px 10px}
+
+  @media (max-width:980px){
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .panel.od{grid-column:1/-1;min-height:0}
+    .links{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:720px){
+    .dash-top{flex-wrap:wrap}
+    .today{text-align:left;width:100%}
+    .greet{margin:26px 0 22px}
+    .tiles{grid-template-columns:1fr}
+    .panel{min-height:0}
+    .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .demo{padding:22px 18px 18px;border-radius:18px}
+    .soon{grid-template-columns:1fr}
+  }
+
+  /* ---------- smaller screens ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:40px;padding:40px 0 104px}
+    .hero .lede{max-width:40ch}
+    .report,.does{grid-template-columns:1fr;gap:36px}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .week{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .day:nth-child(5){border-left:0}
+    .day:nth-child(n+5){border-top:1px solid var(--line)}
+    .key{grid-template-columns:1fr;gap:18px}
+  }
+  @media (max-width:720px){
+    body{font-size:16.5px}
+    section{padding:60px 0}
+    .flow{grid-template-columns:1fr;gap:6px}
+    .arrow{grid-auto-flow:column;justify-content:center;align-items:center;padding:4px 0}
+    .arrow > svg{transform:rotate(90deg)}
+    .receipt{max-width:300px}
+    .who{grid-template-columns:1fr}
+    .person,.person:first-child{padding:22px 0}
+    .person + .person{border-left:0;border-top:1px solid var(--line)}
+    .week{grid-template-columns:1fr}
+    .day{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px}
+    .day + .day,.day:nth-child(n+5){border-left:0;border-top:1px solid var(--line)}
+    .day b{width:48px}
+    .know{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr;gap:18px}
+    .extras{grid-template-columns:1fr;gap:8px}
+    .pin{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:14px;line-height:26px}
+    .tag{padding:26px 22px 26px 50px}
+  }
+  @media print{
+    .hero{background:#fff;color:var(--ink)} .hero h1{color:var(--pine)} .hero .lede{color:var(--ink)}
+    .btns,.replay,.ridge{display:none} section{padding:36px 0;break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="dash">
+  <div class="wrap">
+    <div class="dash-top">
+      <div class="lockup">
+        <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>
+        <b>Fetch</b><span>for Peak Pet Supply</span>
+      </div>
+      <div class="today" id="today"></div>
+    </div>
+
+    <div class="greet">
+      <h1 id="greet">Hello, Peak</h1>
+      <p>Everything for the store in one place.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="panel od">
+        <div class="panel-h"><h2>Order Desk</h2><span class="meta" id="od-when"></span></div>
+        <div id="od-body"><p class="say">Today's PFX and Phillips lists, counted from Clover so nobody types them in.</p></div>
+        <a class="btn btn-gold" href="/orders/">Open the Order Desk</a>
+      </div>
+
+      <div class="panel rep">
+        <div class="panel-h"><h2>Sales report</h2></div>
+        <p class="meta">Next one</p>
+        <p class="big" id="rep-next">Sunday morning</p>
+        <p class="say">Lands in the store inbox around 8 AM, with the full report attached.</p>
+        <a class="btn btn-ghost" href="https://mail.google.com/" target="_blank" rel="noopener">Open the store inbox</a>
+      </div>
+
+      <div class="panel wx" id="wx">
+        <div class="panel-h"><h2>Black Hawk</h2><span class="meta" id="wx-hl"></span></div>
+        <div class="wx-now"><span class="temp" id="wx-temp">&nbsp;</span><span class="cond" id="wx-cond">Checking the weather…</span></div>
+        <p class="say" id="wx-tip"></p>
+      </div>
+    </div>
+
+    <h2 class="links-h">One tap away</h2>
+    <nav class="links" aria-label="Store links">
+        <a class="lk" href="https://orders.petfoodexperts.com/SignIn" target="_blank" rel="noopener"><b>PFX</b><span>Distributor orders</span></a>
+        <a class="lk" href="https://shop.phillipspet.com/" target="_blank" rel="noopener"><b>Phillips</b><span>Distributor orders</span></a>
+        <a class="lk" href="https://tuesdaysnaturaldogcompany.com/account/login" target="_blank" rel="noopener"><b>Tuesday's</b><span>Wholesale chews</span></a>
+        <a class="lk" href="https://secure.astroloyalty.com/" target="_blank" rel="noopener"><b>Astro</b><span>Frequent-buyer rewards</span></a>
+        <a class="lk" href="https://www.clover.com/dashboard/login" target="_blank" rel="noopener"><b>Clover</b><span>Register, sales and stock</span></a>
+        <a class="lk" href="https://mail.google.com/" target="_blank" rel="noopener"><b>Store inbox</b><span>Gmail</span></a>
+        <a class="lk" href="https://docs.google.com/spreadsheets/d/1-iuvudWO584Ct7E6ysWq_V5h0P6u-rkRbtfSnHtTfmY/edit" target="_blank" rel="noopener"><b>Feeder inventory</b><span>Crickets, worms and roaches</span></a>
+        <a class="lk" href="https://peak-pet-supply.cloveronline.com/" target="_blank" rel="noopener"><b>Clover web shop</b><span>Peak's online store</span></a>
+        <a class="lk" href="https://www.peakpetsupply.com/" target="_blank" rel="noopener"><b>Peak website</b><span>peakpetsupply.com</span></a>
+        <a class="lk" href="https://business.google.com/" target="_blank" rel="noopener"><b>Google Business</b><span>Maps, hours and reviews</span></a>
+    </nav>
+
+    <p class="tour-link"><a href="#tour">New to Fetch? Take the tour</a></p>
+  </div>
+  <svg class="ridge" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF8F3" d="M0 78V56l96-22 70 16 112-38 84 30 64-14 120 36 98-44 86 24 60-12 118 40 102-30 80 14 126-46 92 28 66-10 66 18v38z"/><path fill="none" stroke="#F2C014" stroke-opacity=".35" stroke-width="2" d="M0 56l96-22 70 16 112-38 84 30 64-14 120 36 98-44 86 24 60-12 118 40 102-30 80 14 126-46 92 28 66-10 66 18"/></svg>
+</header>
+
+<main>
+
+<section id="tour">
+  <div class="wrap">
+    <h2>Welcome to Fetch</h2>
+    <p class="sub"><strong>Jaime, Amber and Matt:</strong> this is the helper Casey built for Peak. It reads what sold in Clover and does the counting, so nobody has to copy numbers out of Clover by hand again.</p>
+    <div class="demo">
+      <div class="flow anim" id="flow" aria-label="Example: five items sold in Clover become five lines on the PFX order list">
+          <div>
+            <p class="cap">Sold in Clover today</p>
+            <div class="receipt" aria-hidden="true">
+              <div class="rh">PEAK PET SUPPLY</div>
+              <div class="rs">sample sales</div>
+              <hr>
+              <div class="rl" style="--i:0"><span>Kong D Classic Lg</span><span>x3</span></div>
+              <div class="rl" style="--i:1"><span>Kong D Wubba Lg</span><span>x2</span></div>
+              <div class="rl" style="--i:2"><span>Nsourc C GF Can 5.5o</span><span>x7</span></div>
+              <div class="rl" style="--i:3"><span>Nsourc D Adlt Ckn 26#</span><span>x2</span></div>
+              <div class="rl" style="--i:4"><span>Totw D GF High Prar 28#</span><span>x1</span></div>
+              <hr>
+              <div class="rt"><span>5 items</span><span>15 sold</span></div>
+            </div>
+          </div>
+
+          <div class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h26M24 11l9 9-9 9"/></svg>
+            <span class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>
+          </div>
+
+          <div>
+            <p class="cap">Ready for the PFX cart</p>
+            <div class="sheet" aria-hidden="true">
+              <div class="sheet-h"><b>PFX order: to add now</b><span class="pill">5</span></div>
+              <div class="row" style="--i:0"><span class="n">56011111</span><span class="d">KONG D CLASSIC LG</span><span class="q">3</span></div>
+              <div class="row" style="--i:1"><span class="n">56050539</span><span class="d">KONG D WUBBA LG<small>Also at Phillips</small></span><span class="q">2</span></div>
+              <div class="row" style="--i:2"><span class="n">68606912</span><span class="d">NSOURC C GF ELM CLAS CTCH<small>4 left on the shelf: 1 case</small></span><span class="q">1</span></div>
+              <div class="row" style="--i:3"><span class="n">68600126</span><span class="d">NSOURC D ADLT CKN RC 26#</span><span class="q">2</span></div>
+              <div class="row" style="--i:4"><span class="n">28560128</span><span class="d">TOTW D GF HIGH PRAR 28#</span><span class="q">1</span></div>
+              <div class="sheet-f"><span><b>5 lines</b> ready</span><span class="fakebtn">Get the PFX file</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="replay"><button type="button" id="replay">Watch that again</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap does">
+    <div>
+      <h2>What Fetch does</h2>
+      <p class="intro">Clover rings up the sale. Fetch reads it and turns it into two things you can use:</p>
+      <div class="thing">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M9 4a2 2 0 0 0-2 2v0H5v15h14V6h-2a2 2 0 0 0-2-2M9 4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/><path d="M8.5 11.5l1.5 1.5 3-3M8.5 17h7"/></svg></span>
+        <div><h3>A daily order list</h3><p>For PFX and Phillips, laid out like their own order sheets, with a file you upload to fill the cart.</p></div>
+      </div>
+      <div class="thing">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <div><h3>A Sunday sales report</h3><p>Last week's numbers in the store inbox every Sunday morning, with the full report attached.</p></div>
+      </div>
+    </div>
+
+    <div class="tag">
+      <h3>What Fetch never does</h3>
+      <p>Fetch only reads from Clover. It never changes a sale, a price or a shelf count.</p>
+      <p>It never places an order, either. Fetch makes the list. You still click submit on PFX and Phillips.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Who uses what</h2>
+    <div class="who">
+      <div class="person">
+        <div class="name">Matt</div>
+        <p class="role">You get the numbers. You can order too.</p>
+        <ul>
+          <li>The Sunday report, with the full PDF</li>
+          <li><a href="#order-desk">The Order Desk</a>, whenever you're the one ordering</li>
+          <li>Any number the report doesn't show yet: ask Casey</li>
+        </ul>
+      </div>
+      <div class="person">
+        <div class="name">Jaime</div>
+        <p class="role">You run the ordering.</p>
+        <ul>
+          <li><a href="#order-desk">The Order Desk</a>, any day you order</li>
+          <li>Monday's submit on PFX and Phillips</li>
+          <li>The Sunday report in the store inbox</li>
+        </ul>
+      </div>
+      <div class="person">
+        <div class="name">Amber</div>
+        <p class="role">You help fill the carts.</p>
+        <ul>
+          <li><a href="#order-desk">The Order Desk</a>, with the same login as Jaime</li>
+          <li>One shared list, so you can see what's already been added</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order-desk">
+  <div class="wrap">
+    <h2>The Order Desk</h2>
+    <p class="sub">It lives at <a href="/orders/">peakpetsupply.com/orders</a>. Sign in with the store email and its password, the same login as the Astro Desk. The Chromebook remembers you after that.</p>
+
+    <div class="desk">
+      <figure class="shot" style="margin:0">
+        <img src="img/order-desk.jpg" width="1520" height="1185" alt="The Order Desk showing the PFX tab with six items to add, their quantities, prices and a Get the PFX file button" loading="lazy">
+        <span class="pin" style="left:3.6%;top:9.9%" aria-hidden="true">1</span>
+        <span class="pin" style="left:41.1%;top:40.7%" aria-hidden="true">2</span>
+        <span class="pin" style="left:70.8%;top:93.2%" aria-hidden="true">3</span>
+        <span class="pin" style="left:83.75%;top:93.2%" aria-hidden="true">4</span>
+        <figcaption>A sample day with made-up prices. Yours shows what really sold.</figcaption>
+      </figure>
+
+      <div>
+        <ol class="steps">
+          <li><span><b>Pick PFX or Phillips</b>The gold number says how many lines are waiting for that cart.</span></li>
+          <li><span><b>Check the numbers</b>Change any you know better. Click skip to leave a line off.</span></li>
+          <li><span><b>Get the file and upload it</b>At PFX: Quick Order, then Upload Order. At Phillips: Cart, then Upload Cart.</span></li>
+          <li><span><b>Click Added to cart</b>Fetch remembers. The next list starts from there.</span></li>
+        </ol>
+        <div class="extras">
+          <h3>Two things it handles for you</h3>
+          <p><b>Cases wait until 6 are left.</b> That's Jaime's rule. Fetch checks Clover's shelf count and suggests a case once 6 or fewer are left.</p>
+          <p><b>Both prices, one click.</b> When PFX and Phillips both carry an item, you see both prices. Click Buy from Phillips to move it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="btns desk-btns">
+      <a class="btn btn-pine" href="/orders/">Open the Order Desk</a>
+      <a class="btn btn-ghost" href="/orders/help/">See the picture guide</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>A week with Fetch</h2>
+    <p class="sub">The carts fill a little every day. The order goes in on Monday.</p>
+
+    <div class="week" role="list">
+      <div class="day mon" role="listitem"><b>Mon</b>
+        <span class="mk sub"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></i>Submit the order</span>
+        <span class="mk add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i>Add to cart</span>
+      </div>
+      <div class="day" role="listitem"><b>Tue</b><span class="mk add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i>Add to cart</span></div>
+      <div class="day" role="listitem"><b>Wed</b><span class="mk add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i>Add to cart</span></div>
+      <div class="day" role="listitem"><b>Thu</b><span class="mk add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i>Add to cart</span></div>
+      <div class="day" role="listitem"><b>Fri</b><span class="mk add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i>Add to cart</span></div>
+      <div class="day" role="listitem"><b>Sat</b><span class="mk add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i>Add to cart</span></div>
+      <div class="day sun" role="listitem"><b>Sun</b>
+        <span class="mk rep"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg></i>Sales report, about 8 AM</span>
+        <span class="mk add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i>Add to cart</span>
+      </div>
+    </div>
+
+    <div class="key">
+      <div class="add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i><span><b>Any day you order</b><p>Open the Order Desk, check the list, get the file, upload it on their site, then click Added to cart.</p></span></div>
+      <div class="sub"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></i><span><b>Monday</b><p>Submit the order on PFX and Phillips, then click Order submitted in Fetch so the next week starts fresh.</p></span></div>
+      <div class="rep"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg></i><span><b>Sunday morning</b><p>Last week's sales report lands in the store inbox, around 8 AM store time.</p></span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The Sunday sales report</h2>
+    <p class="sub">Every Sunday morning, last week's sales arrive in the store inbox, with the full report attached as a PDF. It comes from Casey Conn, with "Peak Pet Supply sales" in the subject.</p>
+
+    <div class="report">
+      <div>
+        <div class="mail" aria-label="Sample of the Sunday email, with the numbers hidden">
+          <div class="mail-top">
+            <div><span class="lbl">From</span>Casey Conn</div>
+            <div><span class="lbl">To</span>Peak Pet Supply store inbox</div>
+            <div class="subj">Peak Pet Supply sales: Dec 13 to Dec 19</div>
+          </div>
+          <div class="mail-body" aria-hidden="true">
+            <div class="big"><span>Net sales last week</span><span class="blur">$8,888.88</span></div>
+            <div class="mini">
+              <div>Orders<span class="blur">88</span></div>
+              <div>Average order<span class="blur">$88.88</span></div>
+            </div>
+            <div class="lines">
+              <div><span>Last 4 weeks</span><span class="blur">$88,888.88</span></div>
+              <div><span>Last 13 weeks</span><span class="blur">$88,888.88</span></div>
+            </div>
+            <div class="attach"><span class="pdf">PDF</span><span>Peak-Pet-Supply-Sales-Report.pdf<small>The full report</small></span></div>
+          </div>
+        </div>
+        <p class="mail-note">A sample, with the numbers blurred. The real email has Peak's numbers.</p>
+      </div>
+
+      <div>
+        <h3>What's in the PDF</h3>
+        <ul class="inside">
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Last week's headline numbers, each against the week before</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Week by week and month by month, back to opening day</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Best sellers, categories and slow stock</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Margin, worked out from what Peak pays PFX and Phillips</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Busiest weekdays and hours</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>How people pay</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>New and returning customers, month by month</span></li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg><span>Store records, like the best day, week and month</span></li>
+        </ul>
+        <p class="matt"><b>Matt,</b> if you'd like it another way, such as a spreadsheet or more detail on one category, tell Casey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="know">
+      <div><b>One login for everyone</b><p>The store email and its password. It's the same login as the Astro Desk.</p></div>
+      <div><b>One shared list</b><p>Whatever someone marks Added to cart, everyone sees, so nothing gets ordered twice.</p></div>
+      <div><b>Keep Clover's shelf counts right</b><p>The 6-left rule reads them, so the closer they are, the better Fetch's case suggestions get.</p></div>
+      <div><b>Newest sales, any time</b><p>Fetch reads Clover each time you open the page. Click Refresh to read it again.</p></div>
+      <div><b>Prices are the last ones Peak paid</b><p>Each one shows the date it's from, so you can tell when it might be out of date.</p></div>
+      <div><b>Something look wrong?</b><p>Text Casey. Tell him which item and what you expected to see.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="coming">
+  <div class="wrap">
+    <h2>Coming to Fetch</h2>
+    <p class="sub">Fetch is just getting started at Peak. These are on the way.</p>
+    <div class="soon">
+      <div><span class="pill-soon">Coming</span><b>Astro Desk</b><p>Every Clover sale with its Astro items flagged, so no punch gets missed.</p></div>
+      <div><span class="pill-soon">Coming</span><b>Front Desk</b><p>When a regular calls, their pets and what they usually buy show up on screen.</p></div>
+      <div><span class="pill-soon">Coming</span><b>Customers and pets</b><p>Every customer and their pets in one place, photos included.</p></div>
+      <div><span class="pill-soon">Coming</span><b>Refill reminders</b><p>A heads-up when a customer's food is about to run out.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="lockup">
+      <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>
+      <b>Fetch</b>
+    </div>
+    <div class="say">Time, brought back.</div>
+    <small>Fetch is a CSD Labs product, made for Peak Pet Supply.</small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var flow=document.getElementById('flow'), btn=document.getElementById('replay');
+  var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){ flow.classList.remove('anim'); if(btn) btn.parentNode.style.display='none'; return; }
+  function play(){ flow.classList.remove('play'); void flow.offsetWidth; flow.classList.add('play'); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ play(); io.disconnect(); } },{threshold:.35});
+    io.observe(flow);
+  } else { play(); }
+  if(btn) btn.addEventListener('click',play);
+})();
+
+/* ---------- home: greeting, next report, weather, Order Desk numbers ---------- */
+(function(){
+  var TZ='America/Denver';
+  function parts(d){var o={};new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',hour12:false}).formatToParts(d).forEach(function(p){o[p.type]=p.value});return o;}
+  var now=new Date(), P=parts(now), hr=parseInt(P.hour,10)%24;
+  var g=document.getElementById('greet'); if(g) g.textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+', Peak';
+  var t=document.getElementById('today'); if(t) t.textContent=P.weekday+', '+P.month+' '+P.day;
+
+  // next Sunday report (about 8 AM store time)
+  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].indexOf(P.weekday);
+  var add=(7-days)%7; if(add===0 && hr>=9) add=7;
+  var next=new Date(now.getTime()+add*864e5);
+  var rn=document.getElementById('rep-next');
+  if(rn) rn.textContent=add===0?'This morning':(add===1?'Tomorrow, ':'')+new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'short',day:'numeric'}).format(next);
+
+  // Black Hawk weather (Open-Meteo, no key)
+  var W={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
+  function tip(code,hi,snow,wind){
+    if(snow>0 || [71,73,75,77,85,86].indexOf(code)>=0) return 'Snow today. Paw balm and boots move on days like this.';
+    if(hi<=25) return 'A cold one. Good day to put coats and sweaters up front.';
+    if(wind>=30) return 'Big wind today. Expect a quieter counter and phone orders.';
+    if(hi>=80) return 'Warm day. Cooling mats and water bowls by the register.';
+    if([61,63,65,80,81,82].indexOf(code)>=0) return 'Wet out there. Towels and paw wipes by the door.';
+    return '';
+  }
+  var url='https://api.open-meteo.com/v1/forecast?latitude=39.797&longitude=-105.494&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&forecast_days=1';
+  function wxFail(){ var c=document.getElementById('wx-cond'); if(c) c.textContent='Weather is not loading right now.'; }
+  try{
+    fetch(url).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){
+      var c=j.current||{}, d=j.daily||{}, hi=Math.round((d.temperature_2m_max||[])[0]), lo=Math.round((d.temperature_2m_min||[])[0]);
+      document.getElementById('wx-temp').textContent=Math.round(c.temperature_2m)+'°';
+      document.getElementById('wx-cond').textContent=W[c.weather_code]||'';
+      if(!isNaN(hi)) document.getElementById('wx-hl').textContent='High '+hi+'°, low '+lo+'°';
+      document.getElementById('wx-tip').textContent=tip(c.weather_code,hi,(d.snowfall_sum||[0])[0]||0,c.wind_speed_10m||0);
+    }).catch(wxFail);
+  }catch(e){ wxFail(); }
+
+  // Order Desk numbers, when this computer is signed in to the Order Desk
+  var SB='https://vhxxplrppbwlyenlacdx.supabase.co', ANON='sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa', SKEY='astro-desk-session-v1';
+  var body=document.getElementById('od-body'), when=document.getElementById('od-when');
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+  function load(){ try{ var v=localStorage.getItem(SKEY); return v?JSON.parse(v):null; }catch(e){ return null; } }
+  function save(v){ try{ localStorage.setItem(SKEY,JSON.stringify(v)); }catch(e){} }
+  function signedOut(){ body.innerHTML='<p class="say">Today\u2019s PFX and Phillips lists, counted from Clover so nobody types them in.</p><p class="note">Sign in on the Order Desk once and today\u2019s numbers show up here too.</p>'; }
+  function token(){
+    var s=load(); if(!s||!s.access_token) return Promise.resolve(null);
+    if(s.expires_at && s.expires_at-Date.now()/1000>90) return Promise.resolve(s.access_token);
+    if(!s.refresh_token) return Promise.resolve(null);
+    return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:ANON,'content-type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){ if(!x.ok||!x.j.access_token) return null;
+        var n={access_token:x.j.access_token,refresh_token:x.j.refresh_token,expires_at:x.j.expires_at||Math.floor(Date.now()/1000)+(x.j.expires_in||3600),email:(x.j.user&&x.j.user.email)||s.email};
+        save(n); return n.access_token; });
+  }
+  if(!body) return;
+  token().then(function(tk){
+    if(!tk){ signedOut(); return; }
+    body.innerHTML='<p class="say">Counting today\u2019s sales from Clover\u2026</p>';
+    return fetch(SB+'/functions/v1/order-desk',{headers:{Authorization:'Bearer '+tk,apikey:ANON}})
+      .then(function(r){ if(r.status===401){ signedOut(); return null; } return r.ok?r.json():Promise.reject(r.status); })
+      .then(function(d){
+        if(!d||!d.dists) return;
+        function n(k){ var x=d.dists[k]; return x&&x.lines?x.lines.filter(function(l){return (l.qty||0)>0}).length:0; }
+        var pfx=n('PFX'), ph=n('Phillips'), other=(d.dists.Other&&d.dists.Other.lines)?d.dists.Other.lines.length:0;
+        function block(v,label){ return '<div class="num'+(v?'':' zero')+'"><b>'+v+'</b><span>'+label+'</span></div>'; }
+        var marks=['PFX','Phillips'].map(function(k){return d.dists[k]&&d.dists[k].last}).filter(Boolean).sort(function(a,b){return Date.parse(b.at)-Date.parse(a.at)});
+        var last='';
+        if(marks.length){ var m=marks[0]; last=(m.kind==='submitted'?'Last order submitted ':m.kind==='start'?'Count restarted ':'Last added to cart ')+new Date(Date.parse(m.at)).toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.'; }
+        body.innerHTML='<div class="nums">'+block(pfx,pfx===1?'PFX line to add':'PFX lines to add')+block(ph,ph===1?'Phillips line to add':'Phillips lines to add')+'</div>'
+          +'<p class="note">'+(other?esc(other)+' sold item'+(other===1?' is':'s are')+' on neither list. ':'')+esc(last)+'</p>';
+        if(when) when.textContent='Clover read at '+new Date(d.to_ms||Date.now()).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
+      })
+      .catch(function(){ body.innerHTML='<p class="say">The Order Desk did not answer just now. Open it to see today\u2019s lists.</p>'; });
+  }).catch(signedOut);
+})();
+</script>
+</body>
+</html>
