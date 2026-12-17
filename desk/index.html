@@ -172,36 +172,73 @@ let memSession = null;
 function loadSession() { try { const s = localStorage.getItem(SKEY); return s ? JSON.parse(s) : memSession; } catch (e) { return memSession; } }
 function saveSession(s) { memSession = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} }
 
+/* ---------- staying signed in ----------
+   Only a real "no" from the sign-in server signs this computer out. No internet, a busy server or two desk tabs
+   renewing at the same moment keep the sign-in. Renewals take turns across tabs (one at a time), and each tab
+   re-reads the saved sign-in first, so a tab never renews with a code another tab has already used. */
+class AuthRefused extends Error {}
+function offline() { const e = new Error('offline'); e.code = 'offline'; return e; }
 async function authCall(grant, body) {
-  const r = await fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/token?grant_type=' + grant, {
-    method: 'POST', headers: { apikey: CFG.anonKey, 'content-type': 'application/json' }, body: JSON.stringify(body),
-  });
+  let r;
+  try {
+    r = await fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/token?grant_type=' + grant, {
+      method: 'POST', headers: { apikey: CFG.anonKey, 'content-type': 'application/json' }, body: JSON.stringify(body),
+    });
+  } catch (e) { throw offline(); }
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.access_token) throw new Error(j.error_description || j.msg || 'Sign-in did not work');
-  const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email: j.user && j.user.email };
-  saveSession(s);
-  return s;
+  if (r.ok && j.access_token) {
+    const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email: j.user && j.user.email };
+    saveSession(s);
+    return s;
+  }
+  if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) throw new AuthRefused(j.error_description || j.msg || 'Sign-in did not work');
+  throw offline();
+}
+const dueForRenewal = (s) => s.expires_at - Date.now() / 1000 < 300;
+async function renew() {
+  const run = async () => {
+    const s = loadSession();                       // another tab may have renewed while this one waited its turn
+    if (!s || !dueForRenewal(s)) return s;
+    return authCall('refresh_token', { refresh_token: s.refresh_token });
+  };
+  try { if (navigator.locks && navigator.locks.request) return await navigator.locks.request('fetch-desk-renew', run); } catch (e) { if (e instanceof AuthRefused || e.code === 'offline') throw e; }
+  return run();
 }
 async function token() {
-  let s = loadSession();
+  const s = loadSession();
   if (!s) return null;
-  if (s.expires_at - Date.now() / 1000 < 90) {
-    try { s = await authCall('refresh_token', { refresh_token: s.refresh_token }); }
-    catch (e) { saveSession(null); return null; }
+  if (!dueForRenewal(s)) return s.access_token;
+  try { const n = await renew(); return n ? n.access_token : null; }
+  catch (e) {
+    if (e instanceof AuthRefused) {
+      const now = loadSession();                   // a newer sign-in saved by another tab still counts
+      if (now && now.refresh_token !== s.refresh_token && !dueForRenewal(now)) return now.access_token;
+      saveSession(null); return null;
+    }
+    if (s.expires_at - Date.now() / 1000 > 5) return s.access_token;   // still good for a moment: carry on
+    throw e;                                       // offline: keep the sign-in, try again later
   }
-  return s.access_token;
 }
 async function api(method, query, body) {
-  const t = await token();
-  if (!t) { showLogin(); throw new Error('signed out'); }
-  const r = await fetch(FN + (query ? '?' + query : ''), {
-    method, headers: { Authorization: 'Bearer ' + t, apikey: CFG.anonKey, 'content-type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const j = await r.json().catch(() => ({}));
-  if (r.status === 401) { saveSession(null); showLogin(); throw new Error('signed out'); }
-  if (!r.ok) { const e = new Error(j.error || ('HTTP ' + r.status)); e.code = j.error; e.email = j.email; throw e; }
-  return j;
+  for (let tries = 0; ; tries++) {
+    const t = await token();
+    if (!t) { showLogin(); throw new Error('signed out'); }
+    let r;
+    try {
+      r = await fetch(FN + (query ? '?' + query : ''), {
+        method, headers: { Authorization: 'Bearer ' + t, apikey: CFG.anonKey, 'content-type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    } catch (e) { throw offline(); }
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) {
+      const s = loadSession();
+      if (tries === 0 && s) { if (s.access_token === t) { s.expires_at = 0; saveSession(s); } continue; }   // renew once, then try again
+      saveSession(null); showLogin(); throw new Error('signed out');
+    }
+    if (!r.ok) { const e = new Error(j.error || ('HTTP ' + r.status)); e.code = j.error; e.email = j.email; throw e; }
+    return j;
+  }
 }
 
 /* ---------- store-time dates (Black Hawk runs on Denver time wherever this page is opened) ---------- */
