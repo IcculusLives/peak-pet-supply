@@ -249,7 +249,18 @@
   .num span{font-size:14px;color:var(--muted)}
   .num.zero b{color:#9aa49c}
   .od .note{font-size:14px;color:var(--muted)}
-  .wx-now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .od-total{display:flex;align-items:baseline;gap:10px;margin:2px 0 0}
+  .od-total b{font:600 52px/1 var(--display);color:var(--pine)}
+  .od-total span{font-size:16px;color:#3d3f3a}
+  .sups{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .sups li{display:flex;align-items:baseline;gap:7px;padding:7px 10px;border-radius:10px;background:var(--gold-wash);border:1px solid #f0dd8f;font-size:14px;color:#3d3f3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sups li b{font:600 18px/1 var(--display);color:var(--pine)}
+  .sups li.zero{background:#f6f5f1;border-color:var(--line);color:#8a8b84}
+  .sups li.zero b{color:#9aa49c}
+  .wx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .wx-left{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .wx .seal{flex:none;width:118px;height:118px;margin:-6px -6px 0 0;filter:drop-shadow(0 6px 10px rgba(12,61,34,.22))}
+  .wx-now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
   .wx .temp{font:600 54px/1 var(--display);color:var(--pine)}
   .wx .cond{font-size:17px;color:#3d3f3a}
   .wx .say{margin-top:auto;padding:12px 14px;background:var(--gold-wash);border:1px solid #f0dd8f;border-radius:12px;font-size:15px}
@@ -283,6 +294,8 @@
     .greet{margin:26px 0 22px}
     .tiles{grid-template-columns:1fr}
     .panel{min-height:0}
+    .wx .seal{width:96px;height:96px}
+    .sups{grid-template-columns:repeat(2,minmax(0,1fr))}
     .links{grid-template-columns:repeat(2,minmax(0,1fr))}
     .demo{padding:22px 18px 18px;border-radius:18px}
     .soon{grid-template-columns:1fr}
@@ -345,7 +358,7 @@
     <div class="tiles">
       <div class="panel od">
         <div class="panel-h"><h2>Order Desk</h2><span class="meta" id="od-when"></span></div>
-        <div id="od-body"><p class="say">Today's PFX and Phillips lists, counted from Clover so nobody types them in.</p></div>
+        <div id="od-body"><p class="say">Today's order lists for all six suppliers, counted from Clover so nobody types them in.</p></div>
         <a class="btn btn-gold" href="/orders/">Open the Order Desk</a>
       </div>
 
@@ -358,8 +371,14 @@
       </div>
 
       <div class="panel wx" id="wx">
-        <div class="panel-h"><h2>Black Hawk</h2><span class="meta" id="wx-hl"></span></div>
-        <div class="wx-now"><span class="temp" id="wx-temp">&nbsp;</span><span class="cond" id="wx-cond">Checking the weather…</span></div>
+        <div class="wx-head">
+          <div class="wx-left">
+            <h2>Black Hawk</h2>
+            <span class="meta" id="wx-hl"></span>
+            <div class="wx-now"><span class="temp" id="wx-temp">&nbsp;</span><span class="cond" id="wx-cond">Checking the weather…</span></div>
+          </div>
+          <img class="seal" src="img/peak-elevation-navy.svg" width="118" height="118" alt="Peak Pet Supply elevation mark: 9,217 feet, 39.8382° N, 105.4755° W" title="Peak Pet Supply · 9,217 ft · 39.8382° N, 105.4755° W">
+        </div>
         <p class="say" id="wx-tip"></p>
       </div>
     </div>
@@ -441,7 +460,7 @@
       <p class="intro">Clover rings up the sale. Fetch reads it and turns it into two things you can use:</p>
       <div class="thing">
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M9 4a2 2 0 0 0-2 2v0H5v15h14V6h-2a2 2 0 0 0-2-2M9 4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2"/><path d="M8.5 11.5l1.5 1.5 3-3M8.5 17h7"/></svg></span>
-        <div><h3>A daily order list</h3><p>For PFX and Phillips, laid out like their own order sheets, with a file you upload to fill the cart.</p></div>
+        <div><h3>A daily order list</h3><p>For PFX, Phillips, Tuesday's, Coastal, Preen and Gold Crest, each in the form that supplier takes: an upload file, a list, a cart link or a ready email.</p></div>
       </div>
       <div class="thing">
         <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
@@ -452,7 +471,7 @@
     <div class="tag">
       <h3>What Fetch never does</h3>
       <p>Fetch only reads from Clover. It never changes a sale, a price or a shelf count.</p>
-      <p>It never places an order, either. Fetch makes the list. You still click submit on PFX and Phillips.</p>
+      <p>It never places an order, either. Fetch makes the list. You still check out on each supplier's own site.</p>
     </div>
   </div>
 </section>
@@ -475,7 +494,7 @@
         <p class="role">You run the ordering.</p>
         <ul>
           <li><a href="#order-desk">The Order Desk</a>, any day you order</li>
-          <li>Monday's submit on PFX and Phillips</li>
+          <li>Monday's submit on each supplier's site</li>
           <li>The Sunday report in the store inbox</li>
         </ul>
       </div>
@@ -508,9 +527,9 @@
 
       <div>
         <ol class="steps">
-          <li><span><b>Pick PFX or Phillips</b>The gold number says how many lines are waiting for that cart.</span></li>
+          <li><span><b>Pick a supplier</b>The gold number says how many lines are waiting for that cart.</span></li>
           <li><span><b>Check the numbers</b>Change any you know better. Click skip to leave a line off.</span></li>
-          <li><span><b>Get the file and upload it</b>At PFX: Quick Order, then Upload Order. At Phillips: Cart, then Upload Cart.</span></li>
+          <li><span><b>Get the file and upload it</b>At PFX: Quick Order, then Upload Order. At Phillips: Cart, then Upload Cart. The others get a list, a cart link or an email.</span></li>
           <li><span><b>Click Added to cart</b>Fetch remembers. The next list starts from there.</span></li>
         </ol>
         <div class="extras">
@@ -551,7 +570,7 @@
 
     <div class="key">
       <div class="add"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></i><span><b>Any day you order</b><p>Open the Order Desk, check the list, get the file, upload it on their site, then click Added to cart.</p></span></div>
-      <div class="sub"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></i><span><b>Monday</b><p>Submit the order on PFX and Phillips, then click Order submitted in Fetch so the next week starts fresh.</p></span></div>
+      <div class="sub"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></i><span><b>Monday</b><p>Submit the order on each supplier's site, then click Order submitted in Fetch so the next week starts fresh.</p></span></div>
       <div class="rep"><i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 9l5.5-4.5"/></svg></i><span><b>Sunday morning</b><p>Last week's sales report lands in the store inbox, around 8 AM store time.</p></span></div>
     </div>
   </div>
@@ -608,7 +627,7 @@
   <div class="wrap">
     <h2>Good to know</h2>
     <div class="know">
-      <div><b>One login for everyone</b><p>The store email and its password. It's the same login as the Astro Desk.</p></div>
+      <div><b>One login for everyone</b><p>The store email and its password, the same login as the Astro Desk. This computer stays signed in, and if the wifi drops, Fetch waits and tries again.</p></div>
       <div><b>One shared list</b><p>Whatever someone marks Added to cart, everyone sees, so nothing gets ordered twice.</p></div>
       <div><b>Keep Clover's shelf counts right</b><p>The 6-left rule reads them, so the closer they are, the better Fetch's case suggestions get.</p></div>
       <div><b>Newest sales, any time</b><p>Fetch reads Clover each time you open the page. Click Refresh to read it again.</p></div>
@@ -623,7 +642,7 @@
     <h2>Coming to Fetch</h2>
     <p class="sub">Fetch is just getting started at Peak. These are on the way.</p>
     <div class="soon">
-      <div><span class="pill-soon">Coming</span><b>Astro Desk</b><p>Every Clover sale with its Astro items flagged, so no punch gets missed.</p></div>
+      <div><span class="pill-soon">Coming</span><b>Send to Astro</b><p>One tap on the Astro Desk sends a sale's Astro items straight to Astro, so no punch gets missed and nothing is typed twice.</p></div>
       <div><span class="pill-soon">Coming</span><b>Front Desk</b><p>When a regular calls, their pets and what they usually buy show up on screen.</p></div>
       <div><span class="pill-soon">Coming</span><b>Customers and pets</b><p>Every customer and their pets in one place, photos included.</p></div>
       <div><span class="pill-soon">Coming</span><b>Refill reminders</b><p>A heads-up when a customer's food is about to run out.</p></div>
@@ -682,7 +701,7 @@
     if([61,63,65,80,81,82].indexOf(code)>=0) return 'Wet out there. Towels and paw wipes by the door.';
     return '';
   }
-  var url='https://api.open-meteo.com/v1/forecast?latitude=39.797&longitude=-105.494&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&forecast_days=1';
+  var url='https://api.open-meteo.com/v1/forecast?latitude=39.8382&longitude=-105.4755&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&forecast_days=1';
   function wxFail(){ var c=document.getElementById('wx-cond'); if(c) c.textContent='Weather is not loading right now.'; }
   try{
     fetch(url).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){
@@ -700,16 +719,21 @@
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
   function load(){ try{ var v=localStorage.getItem(SKEY); return v?JSON.parse(v):null; }catch(e){ return null; } }
   function save(v){ try{ localStorage.setItem(SKEY,JSON.stringify(v)); }catch(e){} }
-  function signedOut(){ body.innerHTML='<p class="say">Today\u2019s PFX and Phillips lists, counted from Clover so nobody types them in.</p><p class="note">Sign in on the Order Desk once and today\u2019s numbers show up here too.</p>'; }
-  function token(){
+  function signedOut(){ body.innerHTML='<p class="say">Today\u2019s order lists for all six suppliers, counted from Clover so nobody types them in.</p><p class="note">Sign in on the Order Desk once and today\u2019s numbers show up here too.</p>'; }
+  function renew(){
     var s=load(); if(!s||!s.access_token) return Promise.resolve(null);
-    if(s.expires_at && s.expires_at-Date.now()/1000>90) return Promise.resolve(s.access_token);
+    if(s.expires_at && s.expires_at-Date.now()/1000>300) return Promise.resolve(s.access_token);
     if(!s.refresh_token) return Promise.resolve(null);
     return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:ANON,'content-type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})})
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
       .then(function(x){ if(!x.ok||!x.j.access_token) return null;
         var n={access_token:x.j.access_token,refresh_token:x.j.refresh_token,expires_at:x.j.expires_at||Math.floor(Date.now()/1000)+(x.j.expires_in||3600),email:(x.j.user&&x.j.user.email)||s.email};
-        save(n); return n.access_token; });
+        save(n); return n.access_token; })
+      .catch(function(){ return s.expires_at-Date.now()/1000>5 ? s.access_token : null; });
+  }
+  function token(){   // renewals take turns with the Order Desk and Astro Desk tabs, so none reuses a spent code
+    try{ if(navigator.locks&&navigator.locks.request) return navigator.locks.request('fetch-desk-renew',renew); }catch(e){}
+    return renew();
   }
   if(!body) return;
   token().then(function(tk){
@@ -720,13 +744,15 @@
       .then(function(d){
         if(!d||!d.dists) return;
         function n(k){ var x=d.dists[k]; return x&&x.lines?x.lines.filter(function(l){return (l.qty||0)>0}).length:0; }
-        var pfx=n('PFX'), ph=n('Phillips'), other=(d.dists.Other&&d.dists.Other.lines)?d.dists.Other.lines.length:0;
-        function block(v,label){ return '<div class="num'+(v?'':' zero')+'"><b>'+v+'</b><span>'+label+'</span></div>'; }
-        var marks=['PFX','Phillips'].map(function(k){return d.dists[k]&&d.dists[k].last}).filter(Boolean).sort(function(a,b){return Date.parse(b.at)-Date.parse(a.at)});
+        var SUP=[['PFX','PFX'],['Phillips','Phillips'],['Tuesdays','Tuesday\u2019s'],['Coastal','Coastal'],['Preen','Preen'],['GoldCrest','Gold Crest']].filter(function(x){return d.dists[x[0]]});
+        var counts=SUP.map(function(x){return [x[1],n(x[0])]}), total=counts.reduce(function(a,c){return a+c[1]},0);
+        var other=(d.dists.Other&&d.dists.Other.lines)?d.dists.Other.lines.length:0;
+        var marks=SUP.map(function(x){return d.dists[x[0]].last}).filter(Boolean).sort(function(a,b){return Date.parse(b.at)-Date.parse(a.at)});
         var last='';
         if(marks.length){ var m=marks[0]; last=(m.kind==='submitted'?'Last order submitted ':m.kind==='start'?'Count restarted ':'Last added to cart ')+new Date(Date.parse(m.at)).toLocaleString('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.'; }
-        body.innerHTML='<div class="nums">'+block(pfx,pfx===1?'PFX line to add':'PFX lines to add')+block(ph,ph===1?'Phillips line to add':'Phillips lines to add')+'</div>'
-          +'<p class="note">'+(other?esc(other)+' sold item'+(other===1?' is':'s are')+' on neither list. ':'')+esc(last)+'</p>';
+        body.innerHTML='<div class="od-total"><b>'+total+'</b><span>'+(total===1?'line to add':'lines to add')+' today</span></div>'
+          +'<ul class="sups">'+counts.map(function(c){return '<li'+(c[1]?'':' class="zero"')+'><b>'+c[1]+'</b>'+esc(c[0])+'</li>'}).join('')+'</ul>'
+          +'<p class="note">'+(other?esc(other)+' sold item'+(other===1?' is':'s are')+' on no supplier list. ':'')+esc(last)+'</p>';
         if(when) when.textContent='Clover read at '+new Date(d.to_ms||Date.now()).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
       })
       .catch(function(){ body.innerHTML='<p class="say">The Order Desk did not answer just now. Open it to see today\u2019s lists.</p>'; });
