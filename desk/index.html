@@ -316,7 +316,8 @@ function saleHTML(s, c) {
     acts = '<span class="mark ' + (c.mark.status === 'skip' ? 'skip' : '') + '">' + (c.mark.status === 'done' ? 'Entered in Astro' : 'Skipped') + ' · ' + esc(who) + ' ' + clock(Date.parse(c.mark.at)) + '</span>'
       + '<button class="undo" data-unmark="' + esc(s.id) + '">Undo</button>';
   } else if (c.qualifies) {
-    acts = '<button class="primary" data-mark="' + esc(s.id) + '" data-status="done">Done in Astro</button>'
+    acts = '<button class="primary" data-send="' + esc(s.id) + '" title="Opens Astro with this customer and these items already filled in">Send to Astro</button>'
+      + '<button data-mark="' + esc(s.id) + '" data-status="done">Done in Astro</button>'
       + '<button data-copy="' + esc(s.id) + '">Copy for Astro</button>'
       + '<button data-mark="' + esc(s.id) + '" data-status="skip" title="Not an Astro customer, or they declined">Skip</button>';
   } else if (s.state !== 'locked') {
@@ -380,6 +381,20 @@ async function mark(id, status) {
   try { const j = await api('POST', '', { action: 'mark', order_id: id, status }); S.marks[id] = j.mark; render(); toast(status === 'done' ? 'Marked as entered in Astro' : 'Skipped'); }
   catch (e) { if (prev) S.marks[id] = prev; else delete S.marks[id]; render(); toast('Could not save. Try again.'); }
 }
+/* Send to Astro: Fetch asks the server for Astro's checkout link (it holds Peak's Astro API login),
+   then opens it. The tab opens first, on the tap itself, so the browser doesn't block it as a pop-up. */
+async function sendToAstro(id) {
+  const w = window.open('about:blank', '_blank');
+  try {
+    const j = await api('POST', '', { action: 'astro_link', order_id: id });
+    if (w) { w.opener = null; w.location.href = j.url; } else location.href = j.url;
+    toast(j.customer ? 'Opened in Astro. Check out there, then tap Done in Astro.' : 'Opened in Astro. Pick the customer there, check out, then tap Done in Astro.');
+  } catch (e) {
+    if (w) w.close();
+    const why = { astro_not_set: 'Astro\'s login isn\'t in Fetch yet. Ask Casey.', no_barcodes: 'None of these items has a barcode Astro can use.', not_paid: 'This sale isn\'t paid in Clover yet.' }[e.code];
+    toast(why || 'Could not reach Astro. Try again, or use Copy for Astro.');
+  }
+}
 async function unmark(id) {
   const prev = S.marks[id]; delete S.marks[id]; render();
   try { await api('POST', '', { action: 'unmark', order_id: id }); toast('Back on the to-enter list'); }
@@ -428,6 +443,7 @@ $('list').addEventListener('click', async (ev) => {
   if (t.dataset.mark) mark(t.dataset.mark, t.dataset.status);
   else if (t.dataset.unmark) unmark(t.dataset.unmark);
   else if (t.dataset.open) { S.open[t.dataset.open] = !S.open[t.dataset.open]; render(); }
+  else if (t.dataset.send) sendToAstro(t.dataset.send);
   else if (t.dataset.copy) { const s = S.sales.find((x) => x.id === t.dataset.copy); if (s) toast((await copy(copyText(s))) ? 'Copied. Paste it into Astro.' : 'Copy did not work on this browser'); }
 });
 $('list').addEventListener('change', (ev) => { const sel = ev.target.closest('select.fix'); if (sel && sel.value) fixItem(sel.dataset.item, sel.value); });
