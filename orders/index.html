@@ -154,7 +154,47 @@ const SHEET = {
     fileName: (d) => 'Phillips-cart-' + d + '.csv',
     how: 'At Phillips: open the Cart, click Upload Cart and choose the file.',
   },
+  /* Added Dec 16, 2026. Each one gets the list the way that supplier takes it (see SUPPLIERS.md). */
+  Tuesdays: {
+    title: "Tuesday's order", short: "Tuesday's", site: "Tuesday's", kind: 'copy', cols: ['', "Tuesday's item", 'Comes in', 'Qty', 'Price', 'Total'],
+    list: (rows) => rows.map((r) => (r.dname || r.name) + ': ' + r.qty * (r.units || 1) + (r.units > 1 ? '  (' + r.qty + ' x ' + r.units + ')' : '')).join('\n'),
+    action: 'Copy the list', how: "At Tuesday's: sign in, open the wholesale order form and type in each count.",
+  },
+  Coastal: {
+    title: 'Coastal order', short: 'Coastal', site: 'Coastal Pet', kind: 'file', cols: ['UPC', 'Item', 'Unit', 'Qty', 'Price', 'Total'],
+    file: (rows) => '"UPC","Quantity"\n' + rows.map((r) => '"' + r.item_no + '","' + r.qty + '"').join('\n') + '\n',
+    fileName: (d) => 'Coastal-quick-order-' + d + '.csv',
+    how: 'At Coastal: My Account, then Quick Order, then CSV Upload, and choose the file. Orders under $300 get a $25 small-order fee.',
+  },
+  Preen: {
+    title: 'Preen Pets order', short: 'Preen', site: 'Preen Pets', kind: 'link', cols: ['Variant', 'Preen item', 'Unit', 'Qty', 'Price', 'Total'],
+    /* Preen is a Shopify wholesale store: a cart link fills the cart in one go (the same kind of link as its own "Buy again") */
+    link: (rows) => 'https://preenpets.com/company_location/update?location_id=gid://shopify/CompanyLocation/12257198361&return_to='
+      + encodeURIComponent('https://preenpets.com/cart/' + rows.map((r) => r.item_no + ':' + r.qty).join(',') + '?attributes%5Bfrom%5D=new-customer-accounts&storefront=true'),
+    action: 'Open the Preen cart', how: 'Opens Preen with these in the cart. Sign in if it asks (the code goes to the store email), check the cart, then check out there.',
+  },
+  GoldCrest: {
+    title: 'Gold Crest bird seed', short: 'Gold Crest', site: 'Gold Crest', kind: 'email', cols: ['', 'Bag', 'Unit', 'Bags', 'Price', 'Total'],
+    /* Matt asks Kevin for a quote by email, one product per line with its bag sizes (his own format) */
+    email: (rows) => {
+      const groups = new Map();
+      for (const r of rows) {
+        const nm = r.dname || r.name, m = /^(.*?)\s+(\d+\s*(?:lbs?|#))$/i.exec(nm);
+        const prod = m ? m[1] : nm, size = m ? m[2].replace('#', 'lb') : '';
+        if (!groups.has(prod)) groups.set(prod, []);
+        groups.get(prod).push(size ? size + ' x ' + r.qty : 'x ' + r.qty);
+      }
+      const lines = []; for (const [prod, sizes] of groups) sizes.forEach((x, i) => lines.push((i ? '' : prod + ': ') + x));
+      const body = 'Hi Kevin,\n\nLooking for a quote with shipping on the following:\n\n' + lines.join('\n') + '\n\nThank you!';
+      return 'https://mail.google.com/mail/?authuser=peakpetsupply@gmail.com&view=cm&fs=1&to=' + encodeURIComponent('kevin@goldcrestdistributing.com')
+        + '&su=' + encodeURIComponent('Bird seed quote') + '&body=' + encodeURIComponent(body);
+    },
+    action: 'Write the email to Kevin', how: 'Opens a new email to Kevin in the store Gmail asking for a quote with shipping. Look it over and send it.',
+    addedLabel: 'Email sent', addedQ: (n) => 'Did the email to Kevin go out with these ' + n + ' lines?',
+  },
 };
+const TABS = [['PFX', 'PFX'], ['Phillips', 'Phillips'], ['Tuesdays', "Tuesday's"], ['Coastal', 'Coastal'], ['Preen', 'Preen'], ['GoldCrest', 'Gold Crest'], ['Other', 'Not on a list']];
+const nameOf = (dist) => (SHEET[dist] && SHEET[dist].short) || dist;
 
 /* ---------- session (browser storage can fail; fall back to memory) ---------- */
 let memSession = null;
@@ -190,7 +230,7 @@ async function api(method, body) {
 }
 
 /* ---------- state ---------- */
-const S = { data: null, tab: 'PFX', edits: { PFX: {}, Phillips: {} }, busy: false, confirm: null, showStart: null, loadedAt: 0 };
+const S = { data: null, tab: 'PFX', edits: Object.fromEntries(Object.keys(SHEET).map((k) => [k, {}])), busy: false, confirm: null, showStart: null, loadedAt: 0 };
 const TZ = () => (S.data && S.data.tz) || 'America/Denver';
 const when = (ms) => new Date(ms).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: TZ() });
 const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ() });
@@ -249,15 +289,17 @@ function why(r) {
 
 function render() {
   const D = S.data; if (!D) return;
-  const counts = { PFX: toAdd('PFX').length, Phillips: toAdd('Phillips').length, Other: D.dists.Other.lines.length };
-  $('tabs').innerHTML = [['PFX', 'PFX'], ['Phillips', 'Phillips'], ['Other', 'Not on a list']].map(([k, label]) =>
+  const tabs = TABS.filter(([k]) => D.dists[k]);   // an older server only sends PFX, Phillips and Other
+  const counts = {}; for (const [k] of tabs) counts[k] = k === 'Other' ? D.dists.Other.lines.length : toAdd(k).length;
+  if (!D.dists[S.tab]) S.tab = 'PFX';
+  $('tabs').innerHTML = tabs.map(([k, label]) =>
     '<button data-tab="' + k + '" aria-pressed="' + (S.tab === k) + '">' + label + ' <span class="n' + (counts[k] ? '' : ' zero') + '">' + counts[k] + '</span></button>').join('');
   $('body').innerHTML = S.tab === 'Other' ? renderOther() : renderDist(S.tab);
   status('Clover read at ' + clock(D.to_ms) + ' store time');
 }
 
 function renderDist(dist) {
-  const d = S.data.dists[dist], sh = SHEET[dist], rows = rowsOf(dist);
+  const d = S.data.dists[dist], sh = SHEET[dist], rows = rowsOf(dist), nm = nameOf(dist), kind = sh.kind || 'file';
   const add = rows.filter((r) => r.qty > 0 || r.drop || r.fetchQty > 0), wait = rows.filter((r) => !(r.qty > 0 || r.drop || r.fetchQty > 0));
   const live = rows.filter((r) => r.qty > 0);
   const total = live.reduce((a, r) => a + (r.price || 0) * r.qty, 0), units = live.reduce((a, r) => a + r.qty, 0);
@@ -274,28 +316,30 @@ function renderDist(dist) {
   let h = '<section class="card sheet"><header><div class="grow"><h2>' + sh.title + ': to add now</h2>'
     + '<div class="sub">What sold from ' + when(d.from_ms) + ' to ' + clock(S.data.to_ms) + ' today, store time. '
     + '<button class="linkbtn" data-act="showstart">Change the start</button>'
-    + (S.data.priced && S.data.priced[dist] ? '<br>Prices are the last ones Peak paid. Newest ' + dist + ' price on file: ' + shortDay(S.data.priced[dist]) + '.' : '') + '</div></div></header>';
+    + (S.data.priced && S.data.priced[dist] ? '<br>Prices are the last ones Peak paid. Newest ' + nm + ' price on file: ' + shortDay(S.data.priced[dist]) + '.' : '') + '</div></div></header>';
   if (S.showStart === dist) h += '<div class="steps"><span>Count sales starting from <input type="datetime-local" id="startAt" value="' + localInput(d.from_ms) + '"> store time</span><span><button class="btn" data-act="setstart">Use this start</button> <button class="linkbtn" data-act="hidestart">Cancel</button></span></div>';
-  if (!rows.length) h += '<div class="empty">Nothing on the ' + dist + ' list has sold since ' + when(d.from_ms) + '.</div>';
+  if (!rows.length) h += '<div class="empty">Nothing on the ' + nm + ' list has sold since ' + when(d.from_ms) + '.</div>';
   else {
-    h += '<div class="steps"><span><b>1</b>Check the quantities. Change any you like.</span><span><b>2</b>Get the file. ' + sh.how + '</span><span><b>3</b>Click Added to cart.</span></div>';
+    const step2 = { file: 'Get the file. ', copy: 'Copy the list. ', link: 'Open the cart. ', email: 'Write the email. ' }[kind];
+    h += '<div class="steps"><span><b>1</b>Check the quantities. Change any you like.</span><span><b>2</b>' + step2 + sh.how + '</span><span><b>3</b>Click ' + (sh.addedLabel || 'Added to cart') + '.</span></div>';
     h += '<div class="scroll"><table><thead>' + head + '</thead><tbody>' + add.map(tr).join('')
       + (wait.length ? '<tr class="rowhead"><td colspan="8">Sold, but not due yet. A case is suggested once 6 or fewer are left on the shelf. These wait unless you type a quantity.</td></tr>' + wait.map(tr).join('') : '')
       + '</tbody></table></div>';
     h += '<div class="foot"><span class="total"><b>' + live.length + '</b> lines · <b>' + units + '</b> units' + (total ? ' · about <b>' + usd(total) + '</b>' : '') + '</span>'
       + '<button class="btn" data-act="copy"' + (live.length ? '' : ' disabled') + '>Copy</button>'
-      + '<button class="btn gold" data-act="file"' + (live.length ? '' : ' disabled') + '>Get the ' + dist + ' file</button>'
+      + '<button class="btn gold" data-act="' + ({ file: 'file', copy: 'copylist', link: 'link', email: 'email' }[kind]) + '"' + (live.length ? '' : ' disabled') + '>' + (kind === 'file' ? 'Get the ' + nm + ' file' : esc(sh.action)) + '</button>'
       + (S.confirm === 'added:' + dist
-        ? '<span class="confirm">Are these ' + live.length + ' lines in the ' + dist + ' cart now? <button class="btn primary" data-act="added-yes">Yes, added</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
-        : '<button class="btn primary" data-act="added"' + (S.busy ? ' disabled' : '') + '>Added to cart</button>')
+        ? '<span class="confirm">' + (sh.addedQ ? esc(sh.addedQ(live.length)) : 'Are these ' + live.length + ' lines in the ' + esc(nm) + ' cart now?') + ' <button class="btn primary" data-act="added-yes">Yes, ' + (sh.addedLabel ? 'sent' : 'added') + '</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
+        : '<button class="btn primary" data-act="added"' + (S.busy ? ' disabled' : '') + '>' + (sh.addedLabel || 'Added to cart') + '</button>')
       + '</div>';
   }
   h += '</section>';
 
   const c = d.cart, ct = c.lines.reduce((a, r) => a + (r.price || 0) * r.qty, 0);
-  h += '<section class="card sheet"><header><div class="grow"><h2>In the ' + dist + ' cart this week</h2><div class="sub">'
-    + (c.lines.length ? 'Everything marked Added since ' + (c.lastSubmitted ? 'the order of ' + when(Date.parse(c.lastSubmitted.at)) : 'this list began') + '. On Monday, check it against the ' + sh.site + ' cart before you submit.'
-      : 'Nothing has been marked Added ' + (c.lastSubmitted ? 'since the order of ' + when(Date.parse(c.lastSubmitted.at)) + '.' : 'yet.')) + '</div></div></header>';
+  h += '<section class="card sheet"><header><div class="grow"><h2>' + (kind === 'email' ? 'Asked ' + esc(nm) + ' for' : 'In the ' + esc(nm) + ' cart') + ' this week</h2><div class="sub">'
+    + (c.lines.length ? 'Everything marked ' + (kind === 'email' ? 'sent' : 'Added') + ' since ' + (c.lastSubmitted ? 'the order of ' + when(Date.parse(c.lastSubmitted.at)) : 'this list began') + '. '
+        + (kind === 'email' ? 'When the quote comes back and the order is placed, click Order submitted.' : 'On Monday, check it against the ' + sh.site + ' cart before you submit.')
+      : 'Nothing has been marked ' + (kind === 'email' ? 'sent ' : 'Added ') + (c.lastSubmitted ? 'since the order of ' + when(Date.parse(c.lastSubmitted.at)) + '.' : 'yet.')) + '</div></div></header>';
   if (c.lines.length) {
     h += '<div class="scroll"><table><thead><tr>' + sh.cols.map((x, i) => '<th' + (i >= 3 ? ' class="num"' : '') + '>' + x + '</th>').join('') + '</tr></thead><tbody>'
       + c.lines.map((r) => '<tr><td class="no">' + esc(r.item_no || '') + '</td><td>' + esc(r.dname || r.name) + '</td><td>' + esc(r.uom) + '</td><td class="num"><b>' + r.qty + '</b></td><td class="num">' + (r.price != null ? usd(r.price) : '') + '</td><td class="num">' + (r.price != null ? usd(r.price * r.qty) : '') + '</td></tr>').join('')
@@ -303,7 +347,7 @@ function renderDist(dist) {
     h += '<div class="foot"><span class="total"><b>' + c.lines.length + '</b> lines · <b>' + c.lines.reduce((a, r) => a + r.qty, 0) + '</b> units' + (ct ? ' · about <b>' + usd(ct) + '</b>' : '') + '</span>'
       + '<button class="btn" data-act="print">Print</button>'
       + (S.confirm === 'submitted:' + dist
-        ? '<span class="confirm">Did the ' + dist + ' order go in on their site? <button class="btn primary" data-act="submitted-yes">Yes, it is submitted</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
+        ? '<span class="confirm">Did the ' + esc(nm) + ' order go in' + (kind === 'email' ? '' : ' on their site') + '? <button class="btn primary" data-act="submitted-yes">Yes, it is submitted</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
         : '<button class="btn primary" data-act="submitted"' + (S.busy ? ' disabled' : '') + '>Order submitted</button>')
       + '</div>';
   }
@@ -318,8 +362,8 @@ function renderDist(dist) {
 
 function renderOther() {
   const d = S.data.dists.Other;
-  let h = '<section class="card sheet"><header><div class="grow"><h2>Sold, but not on the PFX or Phillips list</h2>'
-    + '<div class="sub">Sold from ' + when(d.from_ms) + ' to ' + clock(S.data.to_ms) + ' today. Fetch has never seen these on a PFX or Phillips order, so it cannot say where to buy them. Order them the way you do now.</div></div></header>';
+  let h = '<section class="card sheet"><header><div class="grow"><h2>Sold, but not on any supplier list</h2>'
+    + '<div class="sub">Sold from ' + when(d.from_ms) + ' to ' + clock(S.data.to_ms) + ' today. Fetch does not know a supplier for these yet, so it cannot say where to buy them. Order them the way you do now.</div></div></header>';
   if (!d.lines.length) return h + '<div class="empty">Nothing here. Everything that sold is on a distributor list.</div></section>';
   h += '<div class="scroll"><table><thead><tr><th>Item in Clover</th><th>UPC</th><th class="num">Sold</th></tr></thead><tbody>'
     + d.lines.map((r) => '<tr><td>' + esc(r.name) + '</td><td class="no" style="font-weight:400">' + esc(r.upc || '') + '</td><td class="num"><b>' + r.sold + '</b></td></tr>').join('') + '</tbody></table></div>';
@@ -347,7 +391,7 @@ async function load(quiet) {
   try {
     const d = await api('GET');
     S.data = d; S.loadedAt = Date.now();
-    for (const dist of ['PFX', 'Phillips']) {   // keep edits only for lines that are still there
+    for (const dist of Object.keys(SHEET).filter((k) => d.dists[k])) {   // keep edits only for lines that are still there
       const keys = new Set(d.dists[dist].lines.map((l) => l.key)), ed = S.edits[dist];
       for (const k of Object.keys(ed)) if (!keys.has(k)) delete ed[k];
     }
@@ -411,6 +455,9 @@ $('body').addEventListener('click', async (ev) => {
   if (act === 'cancel') { S.confirm = null; return render(); }
   if (act === 'print') return window.print();
   if (act === 'file') { const rows = toAdd(dist); download(SHEET[dist].fileName(today()), SHEET[dist].file(rows)); return toast(rows.length + ' lines saved to your Downloads. ' + SHEET[dist].how); }
+  if (act === 'link') { const rows = toAdd(dist); window.open(SHEET[dist].link(rows), '_blank', 'noopener'); return toast(rows.length + ' lines sent to the ' + nameOf(dist) + ' cart in a new tab. Check it there.'); }
+  if (act === 'email') { const rows = toAdd(dist); window.open(SHEET[dist].email(rows), '_blank', 'noopener'); return toast('The email to Kevin is open in a new tab. Look it over and send it.'); }
+  if (act === 'copylist') { const rows = toAdd(dist); const ok = await copyText(SHEET[dist].list(rows)); return toast(ok ? rows.length + ' lines copied. ' + SHEET[dist].how : 'Could not copy. Print the list instead.'); }
   if (act === 'copy') { const rows = toAdd(dist); const ok = await copyText(rows.map((r) => [r.item_no, r.qty, r.uom, r.dname || r.name].join('\t')).join('\n')); return toast(ok ? rows.length + ' lines copied.' : 'Could not copy. Use the file instead.'); }
   if (act === 'added') { S.confirm = 'added:' + dist; return render(); }
   if (act === 'submitted') { S.confirm = 'submitted:' + dist; return render(); }
@@ -418,7 +465,7 @@ $('body').addEventListener('click', async (ev) => {
     const picks = dist === 'Other' ? [] : rowsOf(dist).map((r) => ({ key: r.key, qty: r.qty, drop: r.drop || undefined }));
     return post({ action: 'added', dist, base_id: d.base_id, through_ms: S.data.to_ms, picks }, dist === 'Other' ? 'Cleared. The list starts again from now.' : 'Saved. Tomorrow starts from here.');
   }
-  if (act === 'submitted-yes') return post({ action: 'submitted', dist }, dist + ' order marked as submitted.');
+  if (act === 'submitted-yes') return post({ action: 'submitted', dist }, nameOf(dist) + ' order marked as submitted.');
   if (act === 'undo') return post({ action: 'undo', dist, id: Number(b.dataset.id) }, 'Taken back.');
 });
 $('refresh').onclick = () => load();
@@ -429,7 +476,7 @@ $('loginForm').onsubmit = async (ev) => {
   catch (e) { $('loginMsg').textContent = /invalid/i.test(e.message) ? 'That email and password did not match. Try again.' : e.message; }
 };
 document.addEventListener('visibilitychange', () => {   // back on this tab after a while with nothing typed: read Clover again
-  const dirty = Object.keys(S.edits.PFX).length + Object.keys(S.edits.Phillips).length;
+  const dirty = Object.values(S.edits).reduce((n, ed) => n + Object.keys(ed).length, 0);
   if (!document.hidden && S.data && !dirty && !S.confirm && Date.now() - S.loadedAt > 5 * 60 * 1000) load(true);
 });
 window.addEventListener('error', (e) => { const n = $('errNote'); n.hidden = false; n.textContent = 'This page hit a problem (' + (e.message || 'script error') + '). Click Refresh, and tell Casey if it stays.'; });
