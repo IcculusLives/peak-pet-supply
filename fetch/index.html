@@ -336,9 +336,37 @@
     .hero{background:#fff;color:var(--ink)} .hero h1{color:var(--pine)} .hero .lede{color:var(--ink)}
     .btns,.replay,.ridge{display:none} section{padding:36px 0;break-inside:avoid}
   }
+
+  /* ---------- the Fetch intro: plays the first time Fetch opens on each device ---------- */
+  .fxi{position:fixed;inset:0;z-index:100;background:#23302C;display:grid;place-items:center;transition:opacity .35s ease}
+  .fxi[hidden]{display:none}
+  .fxi.out{opacity:0}
+  .fxi video{width:100vw;height:100vh;object-fit:contain;display:block;background:#23302C}
+  .fxi-play{position:absolute;inset:0;border:0;margin:0;padding:24px;background:rgba(35,48,44,.72);cursor:pointer;display:grid;place-content:center;justify-items:center;gap:12px;color:#F4E7D1;font:600 22px/1.2 var(--display)}
+  .fxi-play[hidden]{display:none}
+  .fxi-play .ring{width:84px;height:84px;border-radius:50%;background:#F4E7D1;color:#23302C;display:grid;place-items:center;box-shadow:0 12px 32px rgba(0,0,0,.35);transition:transform .15s ease}
+  .fxi-play .ring svg{margin-left:5px}
+  .fxi-play small{font:500 14px/1 var(--text);color:rgba(244,231,209,.75)}
+  .fxi-play:hover .ring{transform:scale(1.05)}
+  .fxi-play:focus-visible{outline:none}
+  .fxi-play:focus-visible .ring{outline:3px solid #B9532E;outline-offset:6px}
+  .fxi-skip{position:absolute;top:18px;right:18px;border:1.5px solid rgba(244,231,209,.55);background:rgba(35,48,44,.65);color:#F4E7D1;border-radius:999px;padding:10px 20px;font:600 15px/1 var(--text);cursor:pointer}
+  .fxi-skip:hover{background:rgba(244,231,209,.14)}
+  .fxi-skip:focus-visible{outline:3px solid #B9532E;outline-offset:3px}
+  .fxi-skip[hidden]{display:none}
+  .tour-link{display:flex;flex-wrap:wrap;gap:10px 30px}
+  @media (prefers-reduced-motion: reduce){ .fxi{transition:none} .fxi-play .ring{transition:none} }
 </style>
 </head>
 <body>
+
+<div class="fxi" id="fxi" hidden role="dialog" aria-modal="true" aria-label="The Fetch intro">
+  <video id="fxi-video" playsinline preload="metadata" poster="media/fetch-ident-poster.jpg" aria-label="The Fetch intro: a hang tag swings in on its string, its clock rewinds and becomes the C in Fetch">
+    <source src="media/fetch-ident.mp4" type="video/mp4">
+  </video>
+  <button type="button" class="fxi-play" id="fxi-play"><span class="ring"><svg width="28" height="32" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z" fill="currentColor"/></svg></span><span>Play the Fetch intro</span><small>15 seconds, sound on</small></button>
+  <button type="button" class="fxi-skip" id="fxi-skip" hidden>Skip</button>
+</div>
 
 <header class="dash">
   <div class="wrap">
@@ -401,7 +429,7 @@
         <a class="lk" href="https://business.google.com/" target="_blank" rel="noopener"><b>Google Business</b><span>Maps, hours and reviews</span></a>
     </nav>
 
-    <p class="tour-link"><a href="#tour">New to Fetch? Take the tour</a></p>
+    <p class="tour-link"><a href="#tour">New to Fetch? Take the tour</a><a href="#watch-intro" data-intro>Watch the Fetch intro</a></p>
   </div>
   <svg class="ridge" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF8F3" d="M0 78V56l96-22 70 16 112-38 84 30 64-14 120 36 98-44 86 24 60-12 118 40 102-30 80 14 126-46 92 28 66-10 66 18v38z"/><path fill="none" stroke="#F2C014" stroke-opacity=".35" stroke-width="2" d="M0 56l96-22 70 16 112-38 84 30 64-14 120 36 98-44 86 24 60-12 118 40 102-30 80 14 126-46 92 28 66-10 66 18"/></svg>
 </header>
@@ -757,6 +785,51 @@
       })
       .catch(function(){ body.innerHTML='<p class="say">The Order Desk did not answer just now. Open it to see today\u2019s lists.</p>'; });
   }).catch(signedOut);
+})();
+
+/* ---------- the Fetch intro: the first time Fetch opens on a device it plays, with no Skip that once; after that, on request ---------- */
+(function(){
+  var KEY='fetch-intro-seen', VER='v2';
+  var box=document.getElementById('fxi'), vid=document.getElementById('fxi-video'), play=document.getElementById('fxi-play'), skip=document.getElementById('fxi-skip');
+  if(!box||!vid||!play||!skip) return;
+  var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function seen(){ try{ return localStorage.getItem(KEY)===VER; }catch(e){ return true; } }   // no storage here: never force it
+  function mark(){ try{ localStorage.setItem(KEY,VER); }catch(e){} }
+  var back=null, broken=false;
+  function open(must){
+    back=document.activeElement;
+    box.hidden=false; box.classList.remove('out'); document.documentElement.style.overflow='hidden';
+    play.hidden=false; skip.hidden=!!must && !still;           // first time: no Skip (unless reduced motion is on)
+    if(broken){ play.hidden=true; skip.hidden=false; skip.textContent='Continue to Fetch'; }
+    try{ vid.pause(); vid.currentTime=0; }catch(e){}
+    (play.hidden?skip:play).focus();
+  }
+  function close(){
+    if(box.hidden) return;
+    try{ vid.pause(); }catch(e){}
+    box.classList.add('out'); document.documentElement.style.overflow='';
+    setTimeout(function(){ box.hidden=true; box.classList.remove('out'); }, still?0:360);
+    if(back&&back.focus){ try{ back.focus(); }catch(e){} }
+  }
+  function cantPlay(){ broken=true; play.hidden=true; skip.hidden=false; skip.textContent='Continue to Fetch'; if(!box.hidden) skip.focus(); }   // never trap anyone behind a video that won't load
+  play.addEventListener('click',function(){
+    play.hidden=true;
+    var p; try{ p=vid.play(); }catch(e){ p=null; }
+    if(p&&p.catch) p.catch(function(){ play.hidden=false; skip.hidden=false; });
+  });
+  vid.addEventListener('ended',function(){ mark(); close(); });
+  var src=vid.querySelector('source'); if(src) src.addEventListener('error',cantPlay);
+  vid.addEventListener('error',cantPlay);
+  skip.addEventListener('click',function(){ mark(); close(); });
+  document.addEventListener('keydown',function(e){
+    if(box.hidden) return;
+    if(e.key==='Escape' && !skip.hidden){ mark(); close(); return; }
+    if(e.key==='Tab'){ e.preventDefault(); var t=[play,skip].filter(function(b){return !b.hidden}); if(t.length){ var i=t.indexOf(document.activeElement); t[(i+1)%t.length].focus(); } }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-intro]'),function(a){ a.addEventListener('click',function(e){ e.preventDefault(); if(!broken) skip.textContent='Skip'; open(false); }); });
+  function fromHash(){ if(location.hash==='#watch-intro'){ if(!broken) skip.textContent='Skip'; open(false); } }
+  addEventListener('hashchange',fromHash);
+  if(!seen()) open(true); else fromHash();
 })();
 </script>
 </body>
