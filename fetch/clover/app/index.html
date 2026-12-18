@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHJ4PSIyMjgiIGZpbGw9IiNCOTUzMkUiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjAsMTIwKSBzY2FsZSgzLjkyMDApIj48cGF0aCBkPSJNMTY0LjYyLDQ5LjUyIEE4Miw4MiAwIDEgMCAxNjQuNjIsMTUwLjQ4IiBzdHJva2U9IiNGNEU3RDEiIHN0cm9rZS13aWR0aD0iMTUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwMC4wMCIgY3k9IjM1LjM0IiByPSI0LjUxIiBmaWxsPSIjRjRFN0QxIi8+PGNpcmNsZSBjeD0iMTMyLjMzIiBjeT0iNDQuMDAiIHI9IjIuODciIGZpbGw9IiNGNEU3RDEiLz48Y2lyY2xlIGN4PSIxMzIuMzMiIGN5PSIxNTYuMDAiIHI9IjIuODciIGZpbGw9IiNGNEU3RDEiLz48Y2lyY2xlIGN4PSIxMDAuMDAiIGN5PSIxNjQuNjYiIHI9IjQuNTEiIGZpbGw9IiNGNEU3RDEiLz48Y2lyY2xlIGN4PSI2Ny42NyIgY3k9IjE1Ni4wMCIgcj0iMi44NyIgZmlsbD0iI0Y0RTdEMSIvPjxjaXJjbGUgY3g9IjQ0LjAwIiBjeT0iMTMyLjMzIiByPSIyLjg3IiBmaWxsPSIjRjRFN0QxIi8+PGNpcmNsZSBjeD0iMzUuMzQiIGN5PSIxMDAuMDAiIHI9IjQuNTEiIGZpbGw9IiNGNEU3RDEiLz48Y2lyY2xlIGN4PSI0NC4wMCIgY3k9IjY3LjY3IiByPSIyLjg3IiBmaWxsPSIjRjRFN0QxIi8+PGNpcmNsZSBjeD0iNjcuNjciIGN5PSI0NC4wMCIgcj0iMi44NyIgZmlsbD0iI0Y0RTdEMSIvPjxwYXRoIGQ9Ik03Ni4wMiwxMDAuMDAgTDEwMS40Myw4My42MCBMMTAxLjQzLDExNi40MCBaIiBmaWxsPSIjRjRFN0QxIiBzdHJva2U9IiNGNEU3RDEiIHN0cm9rZS13aWR0aD0iNC45MiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05OC41NywxMDAuMDAgTDEyMy45OCw4My42MCBMMTIzLjk4LDExNi40MCBaIiBmaWxsPSIjRjRFN0QxIiBzdHJva2U9IiNGNEU3RDEiIHN0cm9rZS13aWR0aD0iNC45MiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=" type="image/svg+xml">
+<meta name="theme-color" content="#23302C">
+<title>Order Desk · Fetch for Stores</title>
+<style>
+  :root{
+    --brand:#23302C; --brand-2:#33443E; --accent:#B9532E; --ink:#1f2421; --muted:#6b6a63;
+    --paper:#F8F2E9; --panel:#fff; --line:rgba(31,36,33,.12); --chip:#f1ece3;
+    --good:#15803d; --good-bg:#e7f5ec; --warn:#b45309; --warn-bg:#fff4e0; --bad:#b91c1c; --bad-bg:#fdecec;
+    --r:12px; --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  [hidden]{display:none !important}
+  .top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+  .brandmark{display:flex;align-items:center;gap:10px;margin-right:auto}
+  .brandmark .fx-wm{display:block;width:auto;height:27px}
+  .sample{background:#B9532E;color:#fff;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;margin-left:8px;vertical-align:2px}
+  .brandmark .sep{width:1px;align-self:stretch;margin:2px 2px;background:rgba(244,231,209,.28)}
+  .brandmark b{display:block;font-size:17px;letter-spacing:.01em}
+  .brandmark small{display:block;font-size:12px;opacity:.8}
+  .status{font-size:12.5px;opacity:.85;text-align:right}
+  .status.err{opacity:1;color:#ffd7d7}
+  .ghost{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:5px 11px;font-size:13px;text-decoration:none}
+  main{max-width:1080px;margin:0 auto;padding:18px 20px 70px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  #login{max-width:380px;margin:60px auto;padding:26px}
+  #login h1{font-size:20px;margin-bottom:6px}
+  #login p{color:var(--muted);font-size:14px;margin-bottom:12px}
+  #login ol{margin:6px 0 14px 20px;font-size:14px;color:var(--ink)}
+  #login li{margin:4px 0}
+  #login label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  #login input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  #login button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-weight:700}
+  .msg{margin-top:12px;font-size:13.5px;color:var(--bad)}
+  .tabs{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:8px}
+  .tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .tabs .n{background:var(--accent);color:#fff;border-radius:999px;padding:0 8px;font-size:12.5px;min-width:22px;text-align:center}
+  .tabs .n.zero{background:var(--chip);color:var(--muted)}
+  .note{padding:11px 14px;border-radius:10px;background:var(--warn-bg);color:#7a3e05;font-size:14px;margin-bottom:12px;border:1px solid #f3d6a4}
+  .note.bad{background:var(--bad-bg);color:var(--bad);border-color:#f5c2c2}
+  .note.good{background:var(--good-bg);color:#14532d;border-color:#b7e0c4}
+  .sheet{margin-bottom:16px;overflow:hidden}
+  .sheet > header{padding:14px 18px 12px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .sheet h2{font-size:18px;line-height:1.2}
+  .sheet .sub{font-size:13px;color:var(--muted)}
+  .sheet header .grow{flex:1;min-width:220px}
+  .linkbtn{background:none;border:0;color:var(--brand);font-weight:600;font-size:13px;text-decoration:underline;padding:0}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:9px 10px;background:#faf7f1;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  td.no{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  td .small{display:block;font-size:12px;color:var(--muted)}
+  tr.zero td{color:var(--muted)}
+  tr.zero td.no{font-weight:400}
+  tr.dropped td{text-decoration:line-through;color:var(--muted)}
+  .qty{width:64px;padding:6px 8px;border:1px solid rgba(31,36,33,.3);border-radius:8px;text-align:right;font-weight:700;background:#fff}
+  .qty.changed{border-color:var(--warn);background:#fffaf0}
+  .x{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:2px 4px}
+  .why{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .why b{color:var(--ink)}
+  td .also{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+  td .also b{color:var(--ink)}
+  td .also.cheaper{color:#7a3e05}
+  td .also.cheaper b{color:#7a3e05}
+  td .also .linkbtn{font-size:12.5px;margin-left:6px}
+  .old{font-size:11.5px;color:var(--muted);display:block;white-space:nowrap}
+  .rowhead td{background:#faf7f1;font-size:12.5px;font-weight:700;color:var(--muted);padding:7px 10px}
+  .foot{padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);background:#fffdf8}
+  .foot .total{margin-right:auto;font-size:14px}
+  .foot .total b{font-size:16px}
+  .btn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:9px;padding:9px 14px;font-weight:700;font-size:14px}
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.gold{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.gold:hover:not(:disabled){background:#A2472A;border-color:#A2472A}
+  .btn:disabled{opacity:.45;cursor:default}
+  .steps{padding:12px 18px;font-size:13.5px;color:#3d3b34;background:#FBF3E8;border-bottom:1px solid var(--line);display:flex;gap:18px;flex-wrap:wrap}
+  .steps span b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;margin-right:6px}
+  .empty{padding:30px 18px;text-align:center;color:var(--muted)}
+  .adds{padding:10px 18px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  .adds div{padding:3px 0}
+  .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+  .toast.show{opacity:1}
+  .pagefoot{max-width:1080px;margin:0 auto;padding:0 20px 40px;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .pagefoot .fx-wm{display:block;width:auto;height:21px;flex:none}
+  @media (max-width:640px){ .steps{gap:8px;flex-direction:column} th,td{padding:8px 7px} main{padding:14px 12px 60px} }
+  @media print{ .top,.tabs,.steps,.foot .btn,.x,.pagefoot,.linkbtn{display:none !important} body{background:#fff} .card{box-shadow:none} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandmark">
+    <svg class="fx-wm" role="img" aria-label="Fetch" xmlns="http://www.w3.org/2000/svg" viewBox="-13.00 -13.00 286.28 126.00"><path d="M0,100 L0,0 L88.5,0 M0,36 L68.5,36" stroke="#F4E7D1" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5,77.0 L66.5,77.0 A23.0,23.0 0 1 0 60.59,92.39" stroke="#F4E7D1" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.5,15.5 L86.5,84 C86.5,96 94.5,100 103.5,100 L110.5,97 M73.5,19.0 L101.5,19.0" stroke="#F4E7D1" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M191.78,23.22 A43.5,43.5 0 1 0 191.78,76.78" stroke="#F4E7D1" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="157.50" cy="18.22" r="2.39" fill="#F4E7D1"/><circle cx="173.39" cy="22.48" r="1.52" fill="#F4E7D1"/><circle cx="173.39" cy="77.52" r="1.52" fill="#F4E7D1"/><circle cx="157.50" cy="81.78" r="2.39" fill="#F4E7D1"/><circle cx="141.61" cy="77.52" r="1.52" fill="#F4E7D1"/><circle cx="129.98" cy="65.89" r="1.52" fill="#F4E7D1"/><circle cx="125.72" cy="50.00" r="2.39" fill="#F4E7D1"/><circle cx="129.98" cy="34.11" r="1.52" fill="#F4E7D1"/><circle cx="141.61" cy="22.48" r="1.52" fill="#F4E7D1"/><path d="M157.5,50 L142.43,58.70" stroke="#F4E7D1" stroke-width="8.22" stroke-linecap="round"/><path d="M157.5,50 L133.51,29.87" stroke="#F4E7D1" stroke-width="7.15" stroke-linecap="round"/><circle cx="157.5" cy="50" r="7.51" fill="#F4E7D1"/><path d="M180.89,40.55 A25.229999999999997,25.229999999999997 0 0 0 144.89,28.15" stroke="#F4E7D1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.58"/><path d="M142.66,22.62 L137.57,34.53 L150.43,36.08" stroke="#F4E7D1" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.58"/><path d="M212.2784677818924,0 L212.2784677818924,100 M212.2784677818924,70 C212.2784677818924,56 223.2784677818924,50 236.2784677818924,50 C250.2784677818924,50 260.2784677818924,58 260.2784677818924,72 L260.2784677818924,100" stroke="#F4E7D1" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sep" aria-hidden="true"></span>
+    <span><b>Order Desk</b><small id="storeName">Fetch for Stores</small></span>
+  </div>
+  <span class="status" id="status"></span>
+  <a class="ghost" id="help" href="https://fetchforstores.com/support/" target="_blank" rel="noopener">Help</a>
+  <button class="ghost" id="refresh" hidden>Refresh</button>
+  <button class="ghost" id="signout" hidden>Sign out</button>
+</header>
+
+<main>
+  <section id="login" class="card" hidden>
+    <h1>Open Fetch from your Clover dashboard</h1>
+    <p>Fetch for Stores signs you in through Clover, so there is no password to remember.</p>
+    <ol><li>Sign in to your Clover dashboard.</li><li>Open Fetch for Stores from your apps.</li><li>This page opens with your store's lists.</li></ol>
+    <p>Each time you open it from Clover, this computer stays signed in for the day.</p>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <section id="desk" hidden>
+    <div class="note" id="sampleNote" hidden></div>
+    <div class="note bad" id="errNote" hidden></div>
+    <div class="tabs" role="group" aria-label="Supplier" id="tabs"></div>
+    <div id="body"></div>
+  </section>
+</main>
+<div class="pagefoot"><svg class="fx-wm" role="img" aria-label="Fetch" xmlns="http://www.w3.org/2000/svg" viewBox="-13.00 -13.00 286.28 126.00"><path d="M0,100 L0,0 L88.5,0 M0,36 L68.5,36" stroke="#23302C" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5,77.0 L66.5,77.0 A23.0,23.0 0 1 0 60.59,92.39" stroke="#23302C" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M86.5,15.5 L86.5,84 C86.5,96 94.5,100 103.5,100 L110.5,97 M73.5,19.0 L101.5,19.0" stroke="#23302C" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M191.78,23.22 A43.5,43.5 0 1 0 191.78,76.78" stroke="#23302C" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="157.50" cy="18.22" r="2.39" fill="#23302C"/><circle cx="173.39" cy="22.48" r="1.52" fill="#23302C"/><circle cx="173.39" cy="77.52" r="1.52" fill="#23302C"/><circle cx="157.50" cy="81.78" r="2.39" fill="#23302C"/><circle cx="141.61" cy="77.52" r="1.52" fill="#23302C"/><circle cx="129.98" cy="65.89" r="1.52" fill="#23302C"/><circle cx="125.72" cy="50.00" r="2.39" fill="#23302C"/><circle cx="129.98" cy="34.11" r="1.52" fill="#23302C"/><circle cx="141.61" cy="22.48" r="1.52" fill="#23302C"/><path d="M157.5,50 L142.43,58.70" stroke="#23302C" stroke-width="8.22" stroke-linecap="round"/><path d="M157.5,50 L133.51,29.87" stroke="#23302C" stroke-width="7.15" stroke-linecap="round"/><circle cx="157.5" cy="50" r="7.51" fill="#23302C"/><path d="M180.89,40.55 A25.229999999999997,25.229999999999997 0 0 0 144.89,28.15" stroke="#23302C" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.58"/><path d="M142.66,22.62 L137.57,34.53 L150.43,36.08" stroke="#23302C" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.58"/><path d="M212.2784677818924,0 L212.2784677818924,100 M212.2784677818924,70 C212.2784677818924,56 223.2784677818924,50 236.2784677818924,50 C250.2784677818924,50 260.2784677818924,58 260.2784677818924,72 L260.2784677818924,100" stroke="#23302C" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fetch for Stores, a CSD Labs product. This page only makes lists. It never places, changes or submits an order.</span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const FN = 'https://vhxxplrppbwlyenlacdx.supabase.co/functions/v1/fetch-desk';
+const SKEY = 'fetch-store-session-v1';   // {token, exp}: made when the store opens Fetch from Clover
+const SUPPORT = 'support@fetchforstores.com';
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const usd = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/* Each supplier's own order sheet, from the store's settings on the server: a file to upload (csv), a list to copy, or an email. */
+let SHEET = {}, TABS = [];
+const csvCell = (v) => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+function buildSheets(store) {
+  SHEET = {};
+  for (const s of store.suppliers || []) {
+    const fields = (s.fields && s.fields.length) ? s.fields : ['item_no', 'qty', 'uom'];
+    const sh = { title: s.name + ' order', short: s.short || s.name, site: s.site || s.name, kind: s.format === 'csv' ? 'file' : s.format,
+      cols: s.cols || ['Item #', 'Description', 'Unit', 'Qty', 'Price', 'Total'], how: s.how || '' };
+    if (sh.kind === 'file') {
+      sh.file = (rows) => (s.header ? s.header + '\n' : '') + rows.map((r) => fields.map((f) => csvCell(f === 'name' ? (r.dname || r.name) : r[f])).join(',')).join('\n') + '\n';
+      sh.fileName = (d) => (s.short || s.name).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-order-' + d + '.csv';
+    }
+    if (sh.kind === 'copy') { sh.action = 'Copy the list'; sh.list = (rows) => rows.map((r) => (r.item_no ? r.item_no + '  ' : '') + (r.dname || r.name) + ': ' + r.qty + ' ' + r.uom).join('\n'); }
+    if (sh.kind === 'email') {
+      sh.action = 'Write the email'; sh.addedLabel = 'Email sent'; sh.addedQ = (n) => 'Did the email to ' + (s.short || s.name) + ' go out with these ' + n + ' lines?';
+      sh.email = (rows) => 'mailto:' + encodeURIComponent(s.email || '') + '?subject=' + encodeURIComponent(s.subject || 'Order')
+        + '&body=' + encodeURIComponent('Hello,\n\nPlease send the following:\n\n' + rows.map((r) => (r.item_no ? r.item_no + '  ' : '') + (r.dname || r.name) + ': ' + r.qty + ' ' + r.uom).join('\n') + '\n\nThank you,\n' + store.name);
+    }
+    SHEET[s.code] = sh;
+  }
+  TABS = Object.keys(SHEET).map((k) => [k, SHEET[k].short]).concat([['Other', 'Not on a list']]);
+}
+const nameOf = (dist) => (SHEET[dist] && SHEET[dist].short) || dist;
+
+/* ---------- the store session (browser storage can fail; fall back to memory) ---------- */
+let memSession = null;
+function loadSession() {
+  let s = memSession;
+  try { const v = localStorage.getItem(SKEY); if (v) s = JSON.parse(v); } catch (e) {}
+  if (s && s.exp && s.exp * 1000 < Date.now()) { saveSession(null); return null; }
+  return s;
+}
+function saveSession(s) { memSession = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} }
+function offline() { const e = new Error('offline'); e.code = 'offline'; return e; }
+async function api(method, body) {
+  const s = loadSession();
+  if (!s) { showLogin(); throw new Error('signed out'); }
+  let r;
+  try { r = await fetch(FN, { method, headers: { 'x-fetch-session': s.token, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); }
+  catch (e) { throw offline(); }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { saveSession(null); showLogin('Your sign-in for the day ran out. Open Fetch from your Clover dashboard again.'); throw new Error('signed out'); }
+  if (!r.ok) { const e = new Error(j.error || ('HTTP ' + r.status)); e.code = j.error; throw e; }
+  return j;
+}
+
+/* ---------- state ---------- */
+const S = { data: null, tab: null, edits: { Other: {} }, busy: false, confirm: null, showStart: null, loadedAt: 0 };
+const TZ = () => (S.data && S.data.tz) || 'America/Denver';
+const when = (ms) => new Date(ms).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: TZ() });
+const clock = (ms) => new Date(ms).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ() });
+function today() { const p = new Intl.DateTimeFormat('en-CA', { timeZone: TZ(), year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); return p; }
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 3200); }
+function status(t, err) { const el = $('status'); el.textContent = t; el.classList.toggle('err', !!err); }
+function showLogin(msg) { $('loginMsg').textContent = msg || ''; $('login').hidden = false; $('desk').hidden = true; $('signout').hidden = true; $('refresh').hidden = true; status(''); }
+
+const ERR = {
+  offline: () => 'No internet right now. You are still signed in. Click Refresh in a minute.',
+  needs_launch: () => 'Fetch needs you to open it from your Clover dashboard once more to reconnect.',
+  clover_token_rejected: () => 'Clover did not accept Fetch’s connection. Open Fetch from your Clover dashboard again.',
+  clover_error: () => 'Clover did not answer just now. Wait a minute and click Refresh.',
+  stale: () => 'Someone else just updated this list. It has been reloaded: check it and try again.',
+  not_both: () => 'Fetch only has this item at one supplier, so it cannot be moved.',
+};
+const say = (e) => (ERR[e.code] ? ERR[e.code](e) : 'Something went wrong (' + (e.message || 'unknown') + '). Click Refresh. If it keeps happening, email ' + SUPPORT + '.');
+
+/* ---------- the numbers on screen ---------- */
+function rowsOf(dist) {
+  const d = S.data.dists[dist], ed = S.edits[dist] || {};
+  return d.lines.map((l) => {
+    const e = ed[l.key] || {};
+    const qty = e.drop ? 0 : (e.qty != null ? e.qty : l.qty);
+    return Object.assign({}, l, { qty, fetchQty: l.qty, changed: !e.drop && e.qty != null && e.qty !== l.qty, drop: !!e.drop });
+  });
+}
+const toAdd = (dist) => rowsOf(dist).filter((r) => r.qty > 0);
+/* price dates: "Nov 23". A price is called old once it is more than 45 days behind today. */
+const dayOf = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; };
+const shortDay = (d) => { const t = dayOf(d); return t == null ? '' : new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+const isOld = (d) => { const t = dayOf(d); return t != null && Date.now() - t > 45 * 86400000; };
+const per = (price, units, uom) => usd(price) + (units > 1 ? ' per ' + esc(uom) + ' of ' + units : '');
+/* the line under an item that both distributors carry */
+function also(r) {
+  const a = r.alt; if (!a) return '';
+  const theirs = a.price != null ? '<b>' + per(a.price, a.units, a.uom) + '</b>' + (a.price_on ? ' (' + shortDay(a.price_on) + ')' : '') : 'no price on file';
+  const btn = '<button class="linkbtn" data-act="route" data-to="' + esc(a.dist) + '">' + (r.switched ? 'Move back to ' : 'Buy from ') + esc(nameOf(a.dist)) + '</button>';
+  const lead = a.cheaper ? esc(nameOf(a.dist)) + ' was cheaper last time: ' : (r.switched ? 'You moved this here. ' : 'Also at ') + esc(nameOf(a.dist)) + ': ';
+  return '<span class="also' + (a.cheaper ? ' cheaper' : '') + '">' + lead + theirs + btn + '</span>';
+}
+function why(r) {
+  const parts = ['<b>' + r.sold + '</b> sold'];
+  if (r.units > 1) {
+    if (r.rule === 'shelf' && r.stock != null) parts.unshift(r.stock > 6 ? '<b>' + r.stock + '</b> on the shelf: waits until 6 are left' : '<b>' + r.stock + '</b> left on the shelf');
+    else if (r.stock != null && r.stock < 0) parts.push('Clover’s shelf count is off (' + r.stock + ')');
+    parts.push(r.units + ' per ' + esc(r.uom));
+    if (r.carry > 0) parts.push(r.carry + ' waiting from before');
+    if (r.carry < 0) parts.push((-r.carry) + ' ahead from the last order');
+    const left = r.owed - r.qty * r.units;
+    if (left > 0 && r.rule !== 'shelf') parts.push(left + ' will wait');
+  } else if (r.carry > 0) parts.push(r.carry + ' waiting from before');
+  return parts.join(' · ');
+}
+
+function render() {
+  const D = S.data; if (!D) return;
+  const tabs = TABS.filter(([k]) => D.dists[k]);
+  const counts = {}; for (const [k] of tabs) counts[k] = k === 'Other' ? D.dists.Other.lines.length : toAdd(k).length;
+  if (!S.tab || !D.dists[S.tab]) S.tab = tabs.length ? tabs[0][0] : 'Other';
+  $('tabs').innerHTML = tabs.map(([k, label]) =>
+    '<button data-tab="' + k + '" aria-pressed="' + (S.tab === k) + '">' + label + ' <span class="n' + (counts[k] ? '' : ' zero') + '">' + counts[k] + '</span></button>').join('');
+  $('body').innerHTML = S.tab === 'Other' ? renderOther() : renderDist(S.tab);
+  status('Clover read at ' + clock(D.to_ms) + ' store time');
+}
+
+function renderDist(dist) {
+  const d = S.data.dists[dist], sh = SHEET[dist], rows = rowsOf(dist), nm = nameOf(dist), kind = sh.kind || 'file';
+  const add = rows.filter((r) => r.qty > 0 || r.drop || r.fetchQty > 0), wait = rows.filter((r) => !(r.qty > 0 || r.drop || r.fetchQty > 0));
+  const live = rows.filter((r) => r.qty > 0);
+  const total = live.reduce((a, r) => a + (r.price || 0) * r.qty, 0), units = live.reduce((a, r) => a + r.qty, 0);
+  const tr = (r) => '<tr class="' + (r.drop ? 'dropped' : r.qty > 0 ? '' : 'zero') + '" data-key="' + esc(r.key) + '">'
+    + '<td class="no">' + esc(r.item_no || '') + '</td>'
+    + '<td>' + esc(r.dname || r.name) + (r.dname && r.dname.toUpperCase() !== String(r.name).toUpperCase() ? '<span class="small">Clover: ' + esc(r.name) + '</span>' : '') + also(r) + '</td>'
+    + '<td>' + esc(r.uom) + '</td>'
+    + '<td class="num"><input class="qty' + (r.changed ? ' changed' : '') + '" type="number" min="0" max="999" step="1" inputmode="numeric" value="' + r.qty + '" aria-label="Quantity for ' + esc(r.dname || r.name) + '"' + (r.drop ? ' disabled' : '') + '></td>'
+    + '<td class="num">' + (r.price != null ? usd(r.price) + (isOld(r.price_on) ? '<span class="old">from ' + shortDay(r.price_on) + '</span>' : '') : '') + '</td>'
+    + '<td class="num">' + (r.price != null && r.qty > 0 ? usd(r.price * r.qty) : '') + '</td>'
+    + '<td class="why">' + why(r) + '</td>'
+    + '<td><button class="x" data-act="' + (r.drop ? 'undrop' : 'drop') + '">' + (r.drop ? 'put back' : 'skip') + '</button></td></tr>';
+  const head = '<tr>' + sh.cols.map((c, i) => '<th' + (i >= 3 ? ' class="num"' : '') + '>' + c + '</th>').join('') + '<th>Why</th><th></th></tr>';
+  let h = '<section class="card sheet"><header><div class="grow"><h2>' + sh.title + ': to add now</h2>'
+    + '<div class="sub">What sold from ' + when(d.from_ms) + ' to ' + clock(S.data.to_ms) + ' today, store time. '
+    + '<button class="linkbtn" data-act="showstart">Change the start</button>'
+    + (S.data.priced && S.data.priced[dist] ? '<br>Prices are the last ones your store paid. Newest ' + nm + ' price on file: ' + shortDay(S.data.priced[dist]) + '.' : '') + '</div></div></header>';
+  if (S.showStart === dist) h += '<div class="steps"><span>Count sales starting from <input type="datetime-local" id="startAt" value="' + localInput(d.from_ms) + '"> store time</span><span><button class="btn" data-act="setstart">Use this start</button> <button class="linkbtn" data-act="hidestart">Cancel</button></span></div>';
+  if (!rows.length) h += '<div class="empty">Nothing on the ' + nm + ' list has sold since ' + when(d.from_ms) + '.</div>';
+  else {
+    const step2 = { file: 'Get the file. ', copy: 'Copy the list. ', link: 'Open the cart. ', email: 'Write the email. ' }[kind];
+    h += '<div class="steps"><span><b>1</b>Check the quantities. Change any you like.</span><span><b>2</b>' + step2 + sh.how + '</span><span><b>3</b>Click ' + (sh.addedLabel || 'Added to cart') + '.</span></div>';
+    h += '<div class="scroll"><table><thead>' + head + '</thead><tbody>' + add.map(tr).join('')
+      + (wait.length ? '<tr class="rowhead"><td colspan="8">Sold, but not due yet. A case is suggested once 6 or fewer are left on the shelf. These wait unless you type a quantity.</td></tr>' + wait.map(tr).join('') : '')
+      + '</tbody></table></div>';
+    h += '<div class="foot"><span class="total"><b>' + live.length + '</b> lines · <b>' + units + '</b> units' + (total ? ' · about <b>' + usd(total) + '</b>' : '') + '</span>'
+      + '<button class="btn" data-act="copy"' + (live.length ? '' : ' disabled') + '>Copy</button>'
+      + '<button class="btn gold" data-act="' + ({ file: 'file', copy: 'copylist', link: 'link', email: 'email' }[kind]) + '"' + (live.length ? '' : ' disabled') + '>' + (kind === 'file' ? 'Get the ' + nm + ' file' : esc(sh.action)) + '</button>'
+      + (S.confirm === 'added:' + dist
+        ? '<span class="confirm">' + (sh.addedQ ? esc(sh.addedQ(live.length)) : 'Are these ' + live.length + ' lines in the ' + esc(nm) + ' cart now?') + ' <button class="btn primary" data-act="added-yes">Yes, ' + (sh.addedLabel ? 'sent' : 'added') + '</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
+        : '<button class="btn primary" data-act="added"' + (S.busy ? ' disabled' : '') + '>' + (sh.addedLabel || 'Added to cart') + '</button>')
+      + '</div>';
+  }
+  h += '</section>';
+
+  const c = d.cart, ct = c.lines.reduce((a, r) => a + (r.price || 0) * r.qty, 0);
+  h += '<section class="card sheet"><header><div class="grow"><h2>' + (kind === 'email' ? 'Asked ' + esc(nm) + ' for' : 'In the ' + esc(nm) + ' cart') + ' this week</h2><div class="sub">'
+    + (c.lines.length ? 'Everything marked ' + (kind === 'email' ? 'sent' : 'Added') + ' since ' + (c.lastSubmitted ? 'the order of ' + when(Date.parse(c.lastSubmitted.at)) : 'this list began') + '. '
+        + (kind === 'email' ? 'When the quote comes back and the order is placed, click Order submitted.' : 'On Monday, check it against the ' + sh.site + ' cart before you submit.')
+      : 'Nothing has been marked ' + (kind === 'email' ? 'sent ' : 'Added ') + (c.lastSubmitted ? 'since the order of ' + when(Date.parse(c.lastSubmitted.at)) + '.' : 'yet.')) + '</div></div></header>';
+  if (c.lines.length) {
+    h += '<div class="scroll"><table><thead><tr>' + sh.cols.map((x, i) => '<th' + (i >= 3 ? ' class="num"' : '') + '>' + x + '</th>').join('') + '</tr></thead><tbody>'
+      + c.lines.map((r) => '<tr><td class="no">' + esc(r.item_no || '') + '</td><td>' + esc(r.dname || r.name) + '</td><td>' + esc(r.uom) + '</td><td class="num"><b>' + r.qty + '</b></td><td class="num">' + (r.price != null ? usd(r.price) : '') + '</td><td class="num">' + (r.price != null ? usd(r.price * r.qty) : '') + '</td></tr>').join('')
+      + '</tbody></table></div>';
+    h += '<div class="foot"><span class="total"><b>' + c.lines.length + '</b> lines · <b>' + c.lines.reduce((a, r) => a + r.qty, 0) + '</b> units' + (ct ? ' · about <b>' + usd(ct) + '</b>' : '') + '</span>'
+      + '<button class="btn" data-act="print">Print</button>'
+      + (S.confirm === 'submitted:' + dist
+        ? '<span class="confirm">Did the ' + esc(nm) + ' order go in' + (kind === 'email' ? '' : ' on their site') + '? <button class="btn primary" data-act="submitted-yes">Yes, it is submitted</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
+        : '<button class="btn primary" data-act="submitted"' + (S.busy ? ' disabled' : '') + '>Order submitted</button>')
+      + '</div>';
+  }
+  const lastId = d.last ? d.last.id : 0;
+  const hist = c.adds.slice().reverse().map((a) => '<div>Added ' + when(Date.parse(a.at)) + ' · ' + a.lines + ' lines'
+    + (a.id === lastId ? ' · <button class="linkbtn" data-act="undo" data-id="' + a.id + '">Undo this</button>' : '') + '</div>').join('');
+  const lastOther = d.last && d.last.kind !== 'added' ? '<div>' + (d.last.kind === 'submitted' ? 'Order submitted ' : 'Start changed ') + when(Date.parse(d.last.at))
+    + ' · <button class="linkbtn" data-act="undo" data-id="' + d.last.id + '">Undo this</button></div>' : '';
+  if (hist || lastOther) h += '<div class="adds">' + lastOther + hist + '</div>';
+  return h + '</section>';
+}
+
+function renderOther() {
+  const d = S.data.dists.Other;
+  let h = '<section class="card sheet"><header><div class="grow"><h2>Sold, but not on any supplier list</h2>'
+    + '<div class="sub">Sold from ' + when(d.from_ms) + ' to ' + clock(S.data.to_ms) + ' today. Fetch does not know a supplier for these yet. Order them the way you do now, or email ' + SUPPORT + ' to add them to a list.</div></div></header>';
+  if (!d.lines.length) return h + '<div class="empty">Nothing here. Everything that sold is on a supplier list.</div></section>';
+  h += '<div class="scroll"><table><thead><tr><th>Item in Clover</th><th>UPC</th><th class="num">Sold</th></tr></thead><tbody>'
+    + d.lines.map((r) => '<tr><td>' + esc(r.name) + '</td><td class="no" style="font-weight:400">' + esc(r.upc || '') + '</td><td class="num"><b>' + r.sold + '</b></td></tr>').join('') + '</tbody></table></div>';
+  h += '<div class="foot"><span class="total"><b>' + d.lines.length + '</b> items · <b>' + d.lines.reduce((a, r) => a + r.sold, 0) + '</b> units</span>'
+    + '<button class="btn" data-act="print">Print</button>'
+    + (S.confirm === 'added:Other'
+      ? '<span class="confirm">Clear this list? It starts again from now. <button class="btn primary" data-act="added-yes">Yes, handled</button><button class="linkbtn" data-act="cancel">Not yet</button></span>'
+      : '<button class="btn primary" data-act="added"' + (S.busy ? ' disabled' : '') + '>These are handled</button>') + '</div>';
+  return h + '</section>';
+}
+
+/* store-time helpers for the "change the start" box */
+function tzOffset(ms) {
+  const p = new Intl.DateTimeFormat('en-US', { timeZone: TZ(), hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ms));
+  const g = (t) => +(p.find((x) => x.type === t) || {}).value;
+  return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute'), g('second')) - Math.floor(ms / 1000) * 1000;
+}
+function localInput(ms) { return new Date(ms + tzOffset(ms)).toISOString().slice(0, 16); }
+function fromLocalInput(v) { const wall = Date.parse(v + ':00Z'); let g = wall; for (let i = 0; i < 3; i++) g = wall - tzOffset(g); return g; }
+
+/* ---------- actions ---------- */
+async function load(quiet) {
+  if (S.busy) return;
+  S.busy = true; if (!quiet) status('Reading Clover…');
+  try {
+    const d = await api('GET');
+    S.data = d; S.loadedAt = Date.now();
+    buildSheets(d.store || {}); for (const k of Object.keys(SHEET)) S.edits[k] = S.edits[k] || {};
+    $('storeName').innerHTML = esc((d.store && d.store.name) || 'Fetch for Stores') + (d.store && d.store.demo ? '<span class="sample">Sample store</span>' : '');
+    document.title = 'Order Desk · ' + ((d.store && d.store.name) || 'Fetch for Stores');
+    $('sampleNote').hidden = !(d.store && d.store.demo);
+    $('sampleNote').textContent = 'This is a sample store on Clover’s test system. Its sales, suppliers and prices are made up.';
+    if (d.store && !(d.store.suppliers || []).length) { $('errNote').hidden = false; $('errNote').textContent = 'Your suppliers are not set up in Fetch yet. Email ' + SUPPORT + ' and we will load them with you. Sales still show under Not on a list.'; }
+    for (const dist of Object.keys(SHEET).filter((k) => d.dists[k])) {   // keep edits only for lines that are still there
+      const keys = new Set(d.dists[dist].lines.map((l) => l.key)), ed = S.edits[dist];
+      for (const k of Object.keys(ed)) if (!keys.has(k)) delete ed[k];
+    }
+    $('login').hidden = true; $('desk').hidden = false; $('signout').hidden = false; $('refresh').hidden = false;
+    if (!d.store || (d.store.suppliers || []).length) $('errNote').hidden = true;
+    S.busy = false; render();
+  } catch (e) {
+    S.busy = false;
+    if (e.message === 'signed out') return;
+    $('login').hidden = true; $('desk').hidden = false; $('signout').hidden = false; $('refresh').hidden = false;
+    $('errNote').hidden = false; $('errNote').textContent = say(e); status('Not updated', true);
+  }
+}
+async function post(body, okText) {
+  if (S.busy) return;
+  S.busy = true; S.confirm = null; render();
+  try { await api('POST', body); S.busy = false; if (body.action === 'added' || body.action === 'start') S.edits[body.dist] = {}; toast(okText); await load(true); }
+  catch (e) {
+    S.busy = false;
+    if (e.message === 'signed out') return;
+    if (e.code === 'stale') { await load(true); }
+    $('errNote').hidden = false; $('errNote').textContent = say(e); render();
+  }
+}
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8;' })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok;
+  }
+}
+
+$('tabs').addEventListener('click', (ev) => { const b = ev.target.closest('button[data-tab]'); if (!b) return; S.tab = b.dataset.tab; S.confirm = null; S.showStart = null; render(); });
+$('body').addEventListener('input', (ev) => {
+  const inp = ev.target.closest('input.qty'); if (!inp) return;
+  const key = inp.closest('tr').dataset.key, v = Math.max(0, Math.min(999, Math.round(Number(inp.value) || 0)));
+  (S.edits[S.tab][key] = S.edits[S.tab][key] || {}).qty = v;
+});
+$('body').addEventListener('change', (ev) => { if (ev.target.closest('input.qty')) render(); });
+$('body').addEventListener('click', async (ev) => {
+  const b = ev.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, dist = S.tab, d = S.data.dists[dist];
+  const key = b.closest('tr') && b.closest('tr').dataset.key;
+  if (act === 'drop') { (S.edits[dist][key] = S.edits[dist][key] || {}).drop = true; return render(); }
+  if (act === 'undrop') { delete S.edits[dist][key].drop; return render(); }
+  if (act === 'showstart') { S.showStart = dist; return render(); }
+  if (act === 'hidestart') { S.showStart = null; return render(); }
+  if (act === 'setstart') {
+    const ms = fromLocalInput($('startAt').value);
+    if (!Number.isFinite(ms) || ms > Date.now()) return toast('Pick a time in the past.');
+    S.showStart = null; return post({ action: 'start', dist, from_ms: ms }, 'Start changed. Counting from ' + when(ms) + '.');
+  }
+  if (act === 'route') {
+    const to = b.dataset.to; delete S.edits[dist][key];
+    return post({ action: 'route', dist: to, key }, 'Moved to the ' + nameOf(to) + ' list. You can move it back any time.');
+  }
+  if (act === 'cancel') { S.confirm = null; return render(); }
+  if (act === 'print') return window.print();
+  if (act === 'file') { const rows = toAdd(dist); download(SHEET[dist].fileName(today()), SHEET[dist].file(rows)); return toast(rows.length + ' lines saved to your Downloads. ' + SHEET[dist].how); }
+  if (act === 'link') { const rows = toAdd(dist); window.open(SHEET[dist].link(rows), '_blank', 'noopener'); return toast(rows.length + ' lines sent to the ' + nameOf(dist) + ' cart in a new tab. Check it there.'); }
+  if (act === 'email') { const rows = toAdd(dist); location.href = SHEET[dist].email(rows); return toast('The email to ' + nameOf(dist) + ' is open in your mail app. Look it over and send it.'); }
+  if (act === 'copylist') { const rows = toAdd(dist); const ok = await copyText(SHEET[dist].list(rows)); return toast(ok ? rows.length + ' lines copied. ' + SHEET[dist].how : 'Could not copy. Print the list instead.'); }
+  if (act === 'copy') { const rows = toAdd(dist); const ok = await copyText(rows.map((r) => [r.item_no, r.qty, r.uom, r.dname || r.name].join('\t')).join('\n')); return toast(ok ? rows.length + ' lines copied.' : 'Could not copy. Use the file instead.'); }
+  if (act === 'added') { S.confirm = 'added:' + dist; return render(); }
+  if (act === 'submitted') { S.confirm = 'submitted:' + dist; return render(); }
+  if (act === 'added-yes') {
+    const picks = dist === 'Other' ? [] : rowsOf(dist).map((r) => ({ key: r.key, qty: r.qty, drop: r.drop || undefined }));
+    return post({ action: 'added', dist, base_id: d.base_id, through_ms: S.data.to_ms, picks }, dist === 'Other' ? 'Cleared. The list starts again from now.' : 'Saved. Tomorrow starts from here.');
+  }
+  if (act === 'submitted-yes') return post({ action: 'submitted', dist }, nameOf(dist) + ' order marked as submitted.');
+  if (act === 'undo') return post({ action: 'undo', dist, id: Number(b.dataset.id) }, 'Taken back.');
+});
+$('refresh').onclick = () => load();
+$('signout').onclick = () => { saveSession(null); S.data = null; showLogin('Signed out. Open Fetch from your Clover dashboard to come back.'); };
+document.addEventListener('visibilitychange', () => {   // back on this tab after a while with nothing typed: read Clover again
+  const dirty = Object.values(S.edits).reduce((n, ed) => n + Object.keys(ed).length, 0);
+  if (!document.hidden && S.data && !dirty && !S.confirm && Date.now() - S.loadedAt > 5 * 60 * 1000) load(true);
+});
+window.addEventListener('error', (e) => { const n = $('errNote'); n.hidden = false; n.textContent = 'This page hit a problem (' + (e.message || 'script error') + '). Click Refresh, and email ' + SUPPORT + ' if it stays.'; });
+
+function takeLaunch() {   // opening Fetch from Clover lands here with the store session after the #
+  if (!location.hash || location.hash.length < 2) return false;
+  const h = new URLSearchParams(location.hash.slice(1)), t = h.get('fs');
+  if (!t) return false;
+  history.replaceState(null, '', location.pathname + location.search);
+  let exp = 0;
+  try { const p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); exp = JSON.parse(atob(p + '==='.slice((p.length + 3) % 4))).x || 0; } catch (e) {}
+  saveSession({ token: t, exp }); S.tab = null;
+  return true;
+}
+window.addEventListener('hashchange', () => { if (takeLaunch()) load(); });
+takeLaunch();
+(async () => { if (loadSession()) await load(); else showLogin(); })();
+</script>
+</body>
+</html>
