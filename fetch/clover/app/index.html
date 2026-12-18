@@ -181,7 +181,7 @@ async function api(method, body) {
   try { r = await fetch(FN, { method, headers: { 'x-fetch-session': s.token, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); }
   catch (e) { throw offline(); }
   const j = await r.json().catch(() => ({}));
-  if (r.status === 401) { saveSession(null); showLogin('Your sign-in for the day ran out. Open Fetch from your Clover dashboard again.'); throw new Error('signed out'); }
+  if (r.status === 401) { saveSession(null); showLogin(j.error === 'uninstalled' ? 'Fetch was removed from this store in Clover, so it has stopped reading your sales. To keep using it, install Fetch for Stores again from Clover within 30 days and your lists will still be here.' : 'Your sign-in for the day ran out. Open Fetch from your Clover dashboard again.'); throw new Error('signed out'); }
   if (!r.ok) { const e = new Error(j.error || ('HTTP ' + r.status)); e.code = j.error; throw e; }
   return j;
 }
