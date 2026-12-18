@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/fetch/icons/fetch.svg" type="image/svg+xml">
+<link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
+<meta name="theme-color" content="#23302C">
 <title>How to use the Order Desk · Peak Pet Supply</title>
 <style>
-  :root{--brand:#0C3D22;--accent:#F2C014;--ink:#1f2421;--muted:#5f5e57;--paper:#FBF8F3;--line:rgba(31,36,33,.12);--ring:#E0482F;
+  :root{--brand:#23302C;--accent:#B9532E;--ink:#1f2421;--muted:#5f5e57;--paper:#F8F2E9;--line:rgba(31,36,33,.12);--ring:#E0482F;
     --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
   header{background:var(--brand);color:#fff;padding:28px 20px 30px}
   header .wrap{max-width:860px;margin:0 auto;display:flex;gap:16px;align-items:center}
-  .tile{width:52px;height:52px;border-radius:13px;background:var(--accent);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:26px;flex:none}
+  header .fx-wm{display:block;width:auto;height:44px;flex:none}
+  header .sep{width:1px;align-self:stretch;background:rgba(244,231,209,.28)}
   h1{font-size:28px;line-height:1.15}
   header p{opacity:.85;font-size:15px;margin-top:4px}
   main{max-width:860px;margin:0 auto;padding:24px 20px 60px}
@@ -30,22 +35,21 @@
   figure img+img{margin-top:10px}
   figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
   .key{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:14px;background:#faf8f3;font-weight:700}
-  .gold{background:var(--accent);color:var(--brand);border-radius:999px;padding:1px 9px;font-size:14px;font-weight:700}
+  .gold{background:var(--accent);color:#fff;border-radius:999px;padding:1px 9px;font-size:14px;font-weight:700}
   footer{max-width:860px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:14px;text-align:center}
   footer a{color:var(--brand);font-weight:700}
-  /* Fetch mark: same paw tile as Matt's sales report */
+  /* the Fetch wordmark (final art, 2026-12-16) */
   .fx-sign{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px;font-size:13px}
   .fx-mark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
-  .fx-tile{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
-  .fx-tile svg{width:19px;height:19px;display:block}
-  @media print{body{background:#fff}header{background:#fff;color:var(--ink);border-bottom:2px solid var(--brand)}.card{box-shadow:none}}
+  .fx-sign .fx-wm{display:block;width:auto;height:30px}
+  @media print{body{background:#fff}header{background:#fff;color:var(--ink);border-bottom:2px solid var(--brand)}header .fx-wm{filter:brightness(.15)}header .sep{background:var(--line)}.card{box-shadow:none}}
   @media (max-width:560px){body{font-size:16px}h1{font-size:23px}.card{padding:16px}h2{font-size:19px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="tile">O</div>
+    <img class="fx-wm" src="/fetch/brand/fetch-wordmark-sand.svg" width="101" height="44" alt="Fetch"><span class="sep" aria-hidden="true"></span>
     <div>
       <h1>How to use the Order Desk</h1>
       <p>Peak Pet Supply · a picture guide, one step at a time</p>
@@ -58,7 +62,7 @@
     <p>The Order Desk counts what sold in Clover and builds the list for PFX and for Phillips, so nobody has to go through Clover by hand. You check the list, get a file and upload it on the distributor's site.</p>
     <p>It only makes lists. It can never place, change or submit an order. That part stays with you.</p>
     <p>Open it here: <a href="../">peakpetsupply.com/orders</a></p>
-    <figure style="margin-top:16px"><img src="img/00-whole-desk.jpg" alt="The whole Order Desk screen: three tabs, the PFX list with seven items, and the box for what is in the cart this week" loading="lazy"><figcaption>The whole screen. Each step below zooms in on one part of it.</figcaption></figure>
+    <figure style="margin-top:16px"><img src="img/00-whole-desk.jpg" alt="The whole Order Desk screen: a tab for each supplier, the PFX list with seven items, and the box for what is in the cart this week" loading="lazy"><figcaption>The whole screen. Each step below zooms in on one part of it.</figcaption></figure>
   </section>
 
   <article class="card">
@@ -66,15 +70,15 @@
     <figure><img src="img/01-sign-in.jpg" alt="The sign-in box with the store email typed in and a green Sign in button" class="narrow" loading="lazy"></figure>
   </article>
   <article class="card">
-    <div class="head"><div class="num">2</div><div><h2>Pick PFX or Phillips</h2><p>Each distributor has its own tab. The gold number is how many lines are waiting to go in that cart. <b>Not on a list</b> is explained in step 13.</p></div></div>
-    <figure><img src="img/02-tabs.jpg" alt="Three tabs: PFX, Phillips and Not on a list, each with a gold number" loading="lazy"></figure>
+    <div class="head"><div class="num">2</div><div><h2>Pick a supplier</h2><p>Each supplier has its own tab. The orange number is how many lines are waiting to go in that cart. <b>Not on a list</b> is explained in step 13.</p></div></div>
+    <figure><img src="img/02-tabs.jpg" alt="A tab for each supplier, PFX, Phillips, Tuesday's, Coastal, Preen and Gold Crest, plus Not on a list, each with a number" loading="lazy"></figure>
   </article>
   <article class="card">
     <div class="head"><div class="num">3</div><div><h2>Read a line</h2><p>Each row is one item that sold. Left to right: the distributor's item number, its name, how it is ordered (each, bag or case), how many Fetch suggests, the price and why. <b>3 sold</b> means three went out the door since the last time this list was added.</p></div></div>
     <figure><img src="img/03-a-line.jpg" alt="One row circled: item 56011111, Kong Classic Large, EA, quantity 3, $7.70, 3 sold" loading="lazy"></figure>
   </article>
   <article class="card">
-    <div class="head"><div class="num">4</div><div><h2>Change a number if you know better</h2><p>Fetch only counts what sold. If you want more or fewer, type over the number. The box turns gold so you can see what you changed.</p></div></div>
+    <div class="head"><div class="num">4</div><div><h2>Change a number if you know better</h2><p>Fetch only counts what sold. If you want more or fewer, type over the number. The box turns orange so you can see what you changed.</p></div></div>
     <figure><img src="img/04-change-quantity.jpg" alt="The quantity box circled, changed from 3 to 4" loading="lazy"></figure>
   </article>
   <article class="card">
@@ -90,8 +94,8 @@
     <figure><img src="img/07-two-prices.jpg" alt="Under Kong Wubba Large: Also at Phillips $7.90, Nov 23, with a Buy from Phillips link, circled" loading="lazy"></figure>
   </article>
   <article class="card">
-    <div class="head"><div class="num">8</div><div><h2>Get the file</h2><p>When the list looks right, click the gold button. A small file with these lines is saved to <b>Downloads</b>.</p></div></div>
-    <figure><img src="img/08-get-the-file.jpg" alt="The gold Get the PFX file button circled" loading="lazy"></figure>
+    <div class="head"><div class="num">8</div><div><h2>Get the file</h2><p>When the list looks right, click the orange button. A small file with these lines is saved to <b>Downloads</b>.</p></div></div>
+    <figure><img src="img/08-get-the-file.jpg" alt="The orange Get the PFX file button circled" loading="lazy"></figure>
   </article>
   <article class="card">
     <div class="head"><div class="num">9</div><div><h2>Upload the file on their site</h2><p><b>PFX:</b> Quick Order, then Upload Order, choose the file, Upload File.<br><b>Phillips:</b> open the Cart, click Upload Cart and choose the file.<br>The items go into the cart. Look the cart over the way you always do.</p></div></div>
@@ -110,7 +114,7 @@
     <figure><img src="img/12-order-submitted.jpg" alt="Did the PFX order go in on their site? with Yes, it is submitted circled" loading="lazy"></figure>
   </article>
   <article class="card">
-    <div class="head"><div class="num">13</div><div><h2>Not on a list</h2><p>These sold, but Fetch has never seen them on a PFX or Phillips order, so it cannot say where to buy them. Order them the way you do now, then click <b>These are handled</b>.</p></div></div>
+    <div class="head"><div class="num">13</div><div><h2>Not on a list</h2><p>These sold, but Fetch has never seen them on a supplier's list, so it cannot say where to buy them. Order them the way you do now, then click <b>These are handled</b>.</p></div></div>
     <figure><img src="img/13-not-on-a-list.jpg" alt="The Not on a list tab with two items and a These are handled button" loading="lazy"></figure>
   </article>
   <article class="card">
@@ -122,7 +126,7 @@
 <footer>
   <p>Questions or something looks off? Text Casey.</p>
   <p style="margin-top:6px">Pictures use sample items and made-up prices. <a href="../">Open the Order Desk</a></p>
-  <div class="fx-sign"><span class="fx-mark"><span class="fx-tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>Fetch</span><span>Made with Fetch for Peak Pet Supply.</span></div>
+  <div class="fx-sign"><span class="fx-mark"><img class="fx-wm" src="/fetch/brand/fetch-wordmark-pine.svg" width="69" height="30" alt="Fetch"></span><span>Made for Peak Pet Supply.</span></div>
 </footer>
 </body>
 </html>

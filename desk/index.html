@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/fetch/icons/fetch.svg" type="image/svg+xml">
+<link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
+<meta name="theme-color" content="#23302C">
 <title>Astro Desk · Peak Pet Supply</title>
 <style>
   :root{
-    --brand:#0C3D22; --brand-2:#14532f; --accent:#F2C014; --ink:#1f2421; --muted:#6b6a63;
-    --paper:#FBF8F3; --panel:#fff; --line:rgba(31,36,33,.12); --chip:#f1ece3;
+    --brand:#23302C; --brand-2:#33443E; --accent:#B9532E; --ink:#1f2421; --muted:#6b6a63;
+    --paper:#F8F2E9; --panel:#fff; --line:rgba(31,36,33,.12); --chip:#f1ece3;
     --good:#15803d; --good-bg:#e7f5ec; --warn:#b45309; --warn-bg:#fff4e0; --bad:#b91c1c; --bad-bg:#fdecec;
     --r:12px; --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
@@ -18,7 +22,8 @@
   button{cursor:pointer}
   .top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
   .brandmark{display:flex;align-items:center;gap:10px;margin-right:auto}
-  .brandmark .tile{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:17px}
+  .brandmark .fx-wm{display:block;width:auto;height:27px}
+  .brandmark .sep{width:1px;align-self:stretch;margin:2px 2px;background:rgba(244,231,209,.28)}
   .brandmark b{display:block;font-size:17px;letter-spacing:.01em}
   .brandmark small{display:block;font-size:12px;opacity:.8}
   .day{display:flex;align-items:center;gap:6px}
@@ -49,7 +54,7 @@
   .tile-s{padding:14px 16px}
   .tile-s .n{font-size:28px;font-weight:800;line-height:1.1}
   .tile-s .l{font-size:12.5px;color:var(--muted);margin-top:2px}
-  .tile-s.todo{border:2px solid var(--accent);background:#fffbea}
+  .tile-s.todo{border:2px solid var(--accent);background:#FBEEE7}
   .tile-s.todo .n{color:var(--brand)}
   .tabs{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
   .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;color:var(--ink)}
@@ -73,7 +78,7 @@
   .lines .nm{flex:1;min-width:0}
   .lines .nm small{display:block;color:var(--muted);font-size:12px}
   .badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
-  .badge.astro{background:var(--accent);color:var(--brand)}
+  .badge.astro{background:var(--accent);color:#fff}
   .badge.ref{background:var(--bad-bg);color:var(--bad)}
   .fix{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:12px;padding:3px 6px;color:var(--muted);max-width:180px}
   .more{background:none;border:0;color:var(--brand);font-size:13px;font-weight:600;padding:4px 0}
@@ -89,13 +94,12 @@
   /* Fetch mark: same paw tile as Matt's sales report */
   .fx-foot{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--muted);font-size:13px;padding:10px 20px 40px}
   .fx-mark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
-  .fx-tile{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
-  .fx-tile svg{width:19px;height:19px;display:block}
+  .fx-wm{display:block;width:auto;height:30px}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brandmark"><div class="tile">A</div><div><b>Astro Desk</b><small>Peak Pet Supply · Clover sales to Astro</small></div></div>
+  <div class="brandmark"><img class="fx-wm" src="/fetch/brand/fetch-wordmark-sand.svg" width="62" height="27" alt="Fetch"><span class="sep" aria-hidden="true"></span><div><b>Astro Desk</b><small>Peak Pet Supply · Clover sales to Astro</small></div></div>
   <div class="day" id="dayNav" hidden>
     <button id="prevDay" aria-label="Day before">&lsaquo;</button>
     <span id="dayLabel">Today</span>
@@ -151,7 +155,7 @@
     <div id="list"></div>
   </section>
 </main>
-<footer class="fx-foot" id="fxFoot"><span class="fx-mark"><span class="fx-tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>Fetch</span><span>Made with Fetch for Peak Pet Supply.</span></footer>
+<footer class="fx-foot" id="fxFoot"><span class="fx-mark"><img class="fx-wm" src="/fetch/brand/fetch-wordmark-pine.svg" width="69" height="30" alt="Fetch"></span><span>Made for Peak Pet Supply.</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>

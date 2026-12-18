@@ -7,19 +7,21 @@
 <title>Fetch | Peak Pet Supply</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/fetch-180.png">
-<meta name="theme-color" content="#0C3D22">
+<meta name="theme-color" content="#23302C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fetch">
 <meta name="application-name" content="Fetch">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F2C014'/%3E%3Cg transform='translate(4 4)' fill='%230C3D22'%3E%3Ccircle cx='6.5' cy='11' r='2.2'/%3E%3Ccircle cx='11' cy='7.5' r='2.2'/%3E%3Ccircle cx='16' cy='8.5' r='2.2'/%3E%3Ccircle cx='18.5' cy='12.5' r='2'/%3E%3Cpath d='M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="icons/fetch.svg" type="image/svg+xml">
+<link rel="icon" href="icons/fetch-32.png" sizes="32x32" type="image/png">
 <style>
   @font-face{font-family:"Fredoka";src:url("fonts/fredoka-500.woff2") format("woff2");font-weight:500;font-display:swap}
   @font-face{font-family:"Fredoka";src:url("fonts/fredoka-600.woff2") format("woff2");font-weight:600;font-display:swap}
 
   :root{
-    --pine:#0C3D22; --pine-2:#14532f; --pine-ink:#0a3119;
-    --gold:#F2C014; --gold-soft:#FBEDB0; --gold-wash:#FFF8DC;
-    --paper:#FBF8F3; --panel:#fff; --ink:#1f2421; --muted:#5d5c55; --line:rgba(31,36,33,.14);
+    --pine:#23302C; --pine-2:#33443E; --pine-ink:#1A2420;
+    --gold:#C9A77A; --gold-soft:#EFDCC6; --gold-wash:#F6EADB;   /* Trailhead: kraft on pine, sand washes */
+    --rust:#B9532E; --rust-2:#A2472A; --sand:#F4E7D1; --wash-line:#E6D2B8; --focus:#D0643C;
+    --paper:#F8F2E9; --panel:#fff; --ink:#1f2421; --muted:#5d5c55; --line:rgba(31,36,33,.14);
     --display:"Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -29,7 +31,7 @@
   body{margin:0;font-family:var(--text);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
   img{max-width:100%;height:auto;display:block}
   a{color:var(--pine-2)}
-  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   h1,h2,h3{font-family:var(--display);font-weight:600;color:var(--pine);margin:0}
   h2{font-size:clamp(30px,3.6vw,40px);line-height:1.08;letter-spacing:-.2px}
@@ -40,14 +42,14 @@
   /* buttons */
   .btns{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;gap:10px;font:600 17px/1 var(--text);text-decoration:none;padding:15px 22px;border-radius:12px;border:2px solid transparent}
-  .btn-gold{background:var(--gold);color:var(--pine-ink)}
-  .btn-gold:hover{background:#ffd23a}
+  .btn-gold{background:var(--rust);color:#fff}
+  .btn-gold:hover{background:var(--rust-2)}
   .btn-line{border-color:rgba(255,255,255,.55);color:#fff}
   .btn-line:hover{background:rgba(255,255,255,.08);border-color:#fff}
   .btn-pine{background:var(--pine);color:#fff}
   .btn-pine:hover{background:var(--pine-2)}
   .btn-ghost{border-color:var(--pine);color:var(--pine)}
-  .btn-ghost:hover{background:rgba(12,61,34,.06)}
+  .btn-ghost:hover{background:rgba(35,48,44,.06)}
 
   /* the paw tile */
   .tile{display:inline-grid;place-items:center;background:var(--gold);color:var(--pine);border-radius:12px;flex:none}
@@ -55,11 +57,10 @@
 
   /* ---------- hero ---------- */
   .hero{background:var(--pine);color:#fff;position:relative;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(242,192,20,.10),transparent 60%);pointer-events:none}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(185,83,46,.18),transparent 60%);pointer-events:none}
   .lockup{display:flex;align-items:center;gap:12px;padding-top:26px}
-  .lockup .tile{width:46px;height:46px}
-  .lockup b{font:600 28px/1 var(--display);letter-spacing:.2px}
-  .lockup span{font-size:15px;opacity:.78;margin-left:2px;padding-top:6px}
+  .lockup .edition{display:block;width:auto;height:clamp(76px,9vw,100px);max-width:100%}
+  .foot .lockup img{display:block;width:auto;height:64px}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;padding:52px 0 110px;position:relative}
   .hero h1{color:#fff;font-size:clamp(46px,6.6vw,84px);line-height:.98;letter-spacing:-.8px}
   .hero .lede{font-size:20px;line-height:1.5;color:rgba(255,255,255,.9);max-width:30ch;margin:22px 0 30px}
@@ -79,19 +80,20 @@
   .rl span:first-child{overflow:hidden;text-overflow:ellipsis}
   .rt{display:flex;justify-content:space-between;color:#77756d;font-size:12px}
   .arrow{display:grid;justify-items:center;gap:6px;color:var(--gold)}
+  .arrow .fx-icon{display:block;width:36px;height:36px}
   .arrow > svg{width:40px;height:40px}
   .arrow .tile{width:34px;height:34px;border-radius:9px}
   .sheet{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25)}
   .sheet-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
   .sheet-h b{font-size:15px}
-  .pill{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--gold);color:var(--pine-ink);font:700 13px/1 var(--text)}
+  .pill{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:var(--rust);color:#fff;font:700 13px/1 var(--text)}
   .row{display:grid;grid-template-columns:70px minmax(0,1fr) 36px;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #efebe3;font-size:12.5px;line-height:1.3}
   .row .n{font-weight:700;font-variant-numeric:tabular-nums}
   .row .d{overflow-wrap:anywhere}
   .row .d small{display:block;color:#8a6a00;font-size:11.5px;margin-top:1px}
   .row .q{justify-self:end;width:34px;height:28px;border:1.5px solid #cfcabf;border-radius:7px;display:grid;place-items:center;font-weight:700}
   .sheet-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;background:#faf7f0;font-size:13.5px}
-  .fakebtn{background:var(--gold);color:var(--pine-ink);font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:8px;white-space:nowrap}
+  .fakebtn{background:var(--rust);color:#fff;font-weight:700;font-size:12.5px;padding:7px 11px;border-radius:8px;white-space:nowrap}
   .replay{margin-top:14px;text-align:right}
   .replay button{font:500 14px var(--text);color:rgba(255,255,255,.8);background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
   .replay button:hover{color:#fff}
@@ -122,7 +124,7 @@
   .does .intro{font-size:19px;margin:16px 0 26px;max-width:46ch}
   .thing{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
   .thing:last-child{border-bottom:1px solid var(--line)}
-  .thing .ic{width:52px;height:52px;border-radius:14px;background:var(--gold-wash);border:1px solid #f0dd8f;display:grid;place-items:center;color:var(--pine)}
+  .thing .ic{width:52px;height:52px;border-radius:14px;background:var(--gold-wash);border:1px solid var(--wash-line);display:grid;place-items:center;color:var(--pine)}
   .thing .ic svg{width:26px;height:26px}
   .thing h3{font-size:21px;margin-bottom:4px}
   .thing p{color:var(--muted)}
@@ -142,7 +144,7 @@
   .person .role{font-size:19px;font-weight:600;margin:12px 0 14px}
   .person ul{list-style:none;padding:0;margin:0}
   .person li{position:relative;padding-left:22px;margin:9px 0;color:#3d3f3a}
-  .person li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #f6e3a0}
+  .person li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 2px #F1D7C9}
 
   /* week */
   .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1.5px solid var(--pine);border-radius:16px;overflow:hidden;margin-top:34px;background:#fff}
@@ -170,7 +172,7 @@
   /* order desk */
   .desk{margin-top:34px}
   .shot{position:relative;border-radius:14px;overflow:visible}
-  .shot img{border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(12,61,34,.16)}
+  .shot img{border-radius:14px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(35,48,44,.16)}
   .pin{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:var(--pine);color:var(--gold);font:600 17px/32px var(--display);text-align:center;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(0,0,0,.25)}
   .shot figcaption{font-size:14px;color:var(--muted);margin-top:14px}
   .steps{list-style:none;padding:0;margin:34px 0 0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
@@ -178,7 +180,7 @@
   .steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--pine);color:var(--gold);font:600 17px/32px var(--display);text-align:center}
   .steps b{display:block;font-size:18px;color:var(--pine)}
   .steps span{color:#3d3f3a}
-  .extras{margin-top:30px;padding:20px 24px;background:var(--gold-wash);border:1px solid #f0dd8f;border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 36px}
+  .extras{margin-top:30px;padding:20px 24px;background:var(--gold-wash);border:1px solid var(--wash-line);border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 36px}
   .extras h3{grid-column:1/-1}
   .extras h3{font-size:19px;margin-bottom:8px}
   .extras p{font-size:16px;color:#3d3f3a}
@@ -186,7 +188,7 @@
 
   /* report */
   .report{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:34px}
-  .mail{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(12,61,34,.12);overflow:hidden}
+  .mail{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(35,48,44,.12);overflow:hidden}
   .mail-top{padding:16px 20px;border-bottom:1px solid var(--line);font-size:14.5px;display:grid;gap:3px}
   .mail-top .lbl{color:#8b8980;display:inline-block;width:62px}
   .mail-top .subj{font-weight:700;font-size:16px;margin-top:6px}
@@ -208,7 +210,7 @@
   .inside li{padding:12px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
   .inside li:last-child{border-bottom:1px solid var(--line)}
   .inside svg{width:20px;height:20px;color:var(--pine);margin-top:3px}
-  .matt{margin-top:22px;font-size:17px;padding-left:16px;border-left:4px solid var(--gold)}
+  .matt{margin-top:22px;font-size:17px;padding-left:16px;border-left:4px solid var(--rust)}
 
   /* good to know */
   .know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:30px}
@@ -220,15 +222,13 @@
   footer{background:var(--pine);color:#fff;padding:48px 0 56px}
   .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
   .foot .lockup{padding:0}
-  .foot .lockup .tile{width:40px;height:40px}
-  .foot .lockup b{font-size:24px}
   .foot .say{font:500 26px/1.1 var(--display);color:var(--gold)}
   .foot small{display:block;width:100%;color:rgba(255,255,255,.7);font-size:14px;margin-top:4px}
 
 
   /* ---------- home dashboard ---------- */
   .dash{background:var(--pine);color:#fff;position:relative;overflow:hidden;padding-bottom:100px}
-  .dash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 88% 0%,rgba(242,192,20,.11),transparent 60%);pointer-events:none}
+  .dash::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 520px at 88% 0%,rgba(185,83,46,.18),transparent 60%);pointer-events:none}
   .dash .wrap{position:relative}
   .dash-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px}
   .dash-top .lockup{padding-top:0}
@@ -253,17 +253,17 @@
   .od-total b{font:600 52px/1 var(--display);color:var(--pine)}
   .od-total span{font-size:16px;color:#3d3f3a}
   .sups{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .sups li{display:flex;align-items:baseline;gap:7px;padding:7px 10px;border-radius:10px;background:var(--gold-wash);border:1px solid #f0dd8f;font-size:14px;color:#3d3f3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sups li{display:flex;align-items:baseline;gap:7px;padding:7px 10px;border-radius:10px;background:var(--gold-wash);border:1px solid var(--wash-line);font-size:14px;color:#3d3f3a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sups li b{font:600 18px/1 var(--display);color:var(--pine)}
   .sups li.zero{background:#f6f5f1;border-color:var(--line);color:#8a8b84}
   .sups li.zero b{color:#9aa49c}
   .wx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .wx-left{display:flex;flex-direction:column;gap:6px;min-width:0}
-  .wx .seal{flex:none;width:118px;height:118px;margin:-6px -6px 0 0;filter:drop-shadow(0 6px 10px rgba(12,61,34,.22))}
+  .wx .seal{flex:none;width:118px;height:118px;margin:-6px -6px 0 0;filter:drop-shadow(0 6px 10px rgba(35,48,44,.22))}
   .wx-now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
   .wx .temp{font:600 54px/1 var(--display);color:var(--pine)}
   .wx .cond{font-size:17px;color:#3d3f3a}
-  .wx .say{margin-top:auto;padding:12px 14px;background:var(--gold-wash);border:1px solid #f0dd8f;border-radius:12px;font-size:15px}
+  .wx .say{margin-top:auto;padding:12px 14px;background:var(--gold-wash);border:1px solid var(--wash-line);border-radius:12px;font-size:15px}
   .wx .say:empty{display:none}
   .links-h{color:#fff;font-size:22px;margin:38px 0 12px}
   .links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
@@ -281,7 +281,7 @@
   .soon div{padding:20px 0;border-top:1px solid var(--line)}
   .soon b{display:block;font:600 22px/1.2 var(--display);color:var(--pine);margin:8px 0 4px}
   .soon p{color:#3d3f3a}
-  .pill-soon{display:inline-block;font-size:13px;font-weight:600;color:var(--pine);background:var(--gold-wash);border:1px solid #f0dd8f;border-radius:999px;padding:3px 10px}
+  .pill-soon{display:inline-block;font-size:13px;font-weight:600;color:var(--pine);background:var(--gold-wash);border:1px solid var(--wash-line);border-radius:999px;padding:3px 10px}
 
   @media (max-width:980px){
     .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -371,10 +371,7 @@
 <header class="dash">
   <div class="wrap">
     <div class="dash-top">
-      <div class="lockup">
-        <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>
-        <b>Fetch</b><span>for Peak Pet Supply</span>
-      </div>
+      <div class="lockup"><img class="edition" src="brand/fetch-edition-peak-on-pine.svg" width="330" height="100" alt="Fetch for Peak Pet Supply"></div>
       <div class="today" id="today"></div>
     </div>
 
@@ -431,7 +428,7 @@
 
     <p class="tour-link"><a href="#tour">New to Fetch? Take the tour</a><a href="#watch-intro" data-intro>Watch the Fetch intro</a></p>
   </div>
-  <svg class="ridge" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBF8F3" d="M0 78V56l96-22 70 16 112-38 84 30 64-14 120 36 98-44 86 24 60-12 118 40 102-30 80 14 126-46 92 28 66-10 66 18v38z"/><path fill="none" stroke="#F2C014" stroke-opacity=".35" stroke-width="2" d="M0 56l96-22 70 16 112-38 84 30 64-14 120 36 98-44 86 24 60-12 118 40 102-30 80 14 126-46 92 28 66-10 66 18"/></svg>
+  <svg class="ridge" viewBox="0 0 1440 78" preserveAspectRatio="none" aria-hidden="true"><path fill="#F8F2E9" d="M0 78V56l96-22 70 16 112-38 84 30 64-14 120 36 98-44 86 24 60-12 118 40 102-30 80 14 126-46 92 28 66-10 66 18v38z"/><path fill="none" stroke="#C9A77A" stroke-opacity=".35" stroke-width="2" d="M0 56l96-22 70 16 112-38 84 30 64-14 120 36 98-44 86 24 60-12 118 40 102-30 80 14 126-46 92 28 66-10 66 18"/></svg>
 </header>
 
 <main>
@@ -460,7 +457,7 @@
 
           <div class="arrow" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h26M24 11l9 9-9 9"/></svg>
-            <span class="tile"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>
+            <img class="fx-icon" src="icons/fetch.svg" width="36" height="36" alt="">
           </div>
 
           <div>
@@ -545,17 +542,17 @@
 
     <div class="desk">
       <figure class="shot" style="margin:0">
-        <img src="img/order-desk.jpg" width="1520" height="1185" alt="The Order Desk showing the PFX tab with six items to add, their quantities, prices and a Get the PFX file button" loading="lazy">
-        <span class="pin" style="left:3.6%;top:9.9%" aria-hidden="true">1</span>
-        <span class="pin" style="left:41.1%;top:40.7%" aria-hidden="true">2</span>
-        <span class="pin" style="left:70.8%;top:93.2%" aria-hidden="true">3</span>
-        <span class="pin" style="left:83.75%;top:93.2%" aria-hidden="true">4</span>
+        <img src="img/order-desk.jpg" width="1600" height="1185" alt="The Order Desk showing the PFX tab with six items to add, their quantities, prices and a Get the PFX file button" loading="lazy">
+        <span class="pin" style="left:5.94%;top:9.9%" aria-hidden="true">1</span>
+        <span class="pin" style="left:41.56%;top:40.7%" aria-hidden="true">2</span>
+        <span class="pin" style="left:69.75%;top:93.2%" aria-hidden="true">3</span>
+        <span class="pin" style="left:82.06%;top:93.2%" aria-hidden="true">4</span>
         <figcaption>A sample day with made-up prices. Yours shows what really sold.</figcaption>
       </figure>
 
       <div>
         <ol class="steps">
-          <li><span><b>Pick a supplier</b>The gold number says how many lines are waiting for that cart.</span></li>
+          <li><span><b>Pick a supplier</b>The number on each tab says how many lines are waiting for that cart.</span></li>
           <li><span><b>Check the numbers</b>Change any you know better. Click skip to leave a line off.</span></li>
           <li><span><b>Get the file and upload it</b>At PFX: Quick Order, then Upload Order. At Phillips: Cart, then Upload Cart. The others get a list, a cart link or an email.</span></li>
           <li><span><b>Click Added to cart</b>Fetch remembers. The next list starts from there.</span></li>
@@ -682,12 +679,9 @@
 
 <footer>
   <div class="wrap foot">
-    <div class="lockup">
-      <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>
-      <b>Fetch</b>
-    </div>
-    <div class="say">Time, brought back.</div>
-    <small>Fetch is a CSD Labs product, made for Peak Pet Supply.</small>
+    <div class="lockup"><img src="brand/fetch-lockup-family-sand.svg" width="113" height="64" alt="Fetch, a CSD Labs product"></div>
+    <div class="say">Fetch gives you your time back.</div>
+    <small>Made for Peak Pet Supply.</small>
   </div>
 </footer>
 

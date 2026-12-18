@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/fetch/icons/fetch.svg" type="image/svg+xml">
+<link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
+<meta name="theme-color" content="#23302C">
 <title>How to use the Astro Desk · Peak Pet Supply</title>
 <style>
-  :root{--brand:#0C3D22;--accent:#F2C014;--ink:#1f2421;--muted:#5f5e57;--paper:#FBF8F3;--line:rgba(31,36,33,.12);--ring:#E0482F;
+  :root{--brand:#23302C;--accent:#B9532E;--ink:#1f2421;--muted:#5f5e57;--paper:#F8F2E9;--line:rgba(31,36,33,.12);--ring:#E0482F;
     --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
   header{background:var(--brand);color:#fff;padding:28px 20px 30px}
   header .wrap{max-width:860px;margin:0 auto;display:flex;gap:16px;align-items:center}
-  .tile{width:52px;height:52px;border-radius:13px;background:var(--accent);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:26px;flex:none}
+  header .fx-wm{display:block;width:auto;height:44px;flex:none}
+  header .sep{width:1px;align-self:stretch;background:rgba(244,231,209,.28)}
   h1{font-size:28px;line-height:1.15}
   header p{opacity:.85;font-size:15px;margin-top:4px}
   main{max-width:860px;margin:0 auto;padding:24px 20px 60px}
@@ -30,22 +35,21 @@
   figure img+img{margin-top:10px}
   figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;text-align:center}
   .key{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:14px;background:#faf8f3;font-weight:700}
-  .gold{background:var(--accent);color:var(--brand);border-radius:999px;padding:1px 9px;font-size:14px;font-weight:700}
+  .gold{background:var(--accent);color:#fff;border-radius:999px;padding:1px 9px;font-size:14px;font-weight:700}
   footer{max-width:860px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:14px;text-align:center}
   footer a{color:var(--brand);font-weight:700}
-  /* Fetch mark: same paw tile as Matt's sales report */
+  /* the Fetch wordmark (final art, 2026-12-16) */
   .fx-sign{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:26px;font-size:13px}
   .fx-mark{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--ink)}
-  .fx-tile{width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex:none}
-  .fx-tile svg{width:19px;height:19px;display:block}
-  @media print{body{background:#fff}header{background:#fff;color:var(--ink);border-bottom:2px solid var(--brand)}.card{box-shadow:none}}
+  .fx-sign .fx-wm{display:block;width:auto;height:30px}
+  @media print{body{background:#fff}header{background:#fff;color:var(--ink);border-bottom:2px solid var(--brand)}header .fx-wm{filter:brightness(.15)}header .sep{background:var(--line)}.card{box-shadow:none}}
   @media (max-width:560px){body{font-size:16px}h1{font-size:23px}.card{padding:16px}h2{font-size:19px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <div class="tile">A</div>
+    <img class="fx-wm" src="/fetch/brand/fetch-wordmark-sand.svg" width="101" height="44" alt="Fetch"><span class="sep" aria-hidden="true"></span>
     <div>
       <h1>How to use the Astro Desk</h1>
       <p>Peak Pet Supply · a picture guide, one step at a time</p>
@@ -70,10 +74,10 @@
 
   <article class="card">
     <div class="head"><div class="num">2</div><div>
-      <h2>Check the gold box</h2>
-      <p>The gold box counts the sales that still need entering in Astro today. The goal is <b>zero by closing</b>.</p>
+      <h2>Check the orange box</h2>
+      <p>The orange box counts the sales that still need entering in Astro today. The goal is <b>zero by closing</b>.</p>
     </div></div>
-    <figure><img src="img/02-still-to-enter.jpg" alt="Four boxes across the top; the gold one on the right says 12 still to enter" loading="lazy"></figure>
+    <figure><img src="img/02-still-to-enter.jpg" alt="Four boxes across the top; the orange one on the right says 12 still to enter" loading="lazy"></figure>
   </article>
 
   <article class="card">
@@ -87,16 +91,16 @@
 
   <article class="card">
     <div class="head"><div class="num">4</div><div>
-      <h2>Gold tags are Astro items</h2>
-      <p>An item with a <span class="gold">gold tag</span> counts toward an Astro program. The tag shows the brand, so you know which program to punch.</p>
+      <h2>Orange tags are Astro items</h2>
+      <p>An item with an <span class="gold">orange tag</span> counts toward an Astro program. The tag shows the brand, so you know which program to punch.</p>
     </div></div>
-    <figure><img src="img/04-gold-tags.jpg" alt="Two gold tags circled: Taste of the Wild and Stella and Chewy's" loading="lazy"></figure>
+    <figure><img src="img/04-gold-tags.jpg" alt="Two orange tags circled: Taste of the Wild and Stella and Chewy's" loading="lazy"></figure>
   </article>
 
   <article class="card">
     <div class="head"><div class="num">5</div><div>
       <h2>Entered it? Click Done in Astro</h2>
-      <p>After you add the sale in Astro, click <b>Done in Astro</b>. The card leaves the To enter list and the gold box counts down.</p>
+      <p>After you add the sale in Astro, click <b>Done in Astro</b>. The card leaves the To enter list and the orange box counts down.</p>
     </div></div>
     <figure><img src="img/05-done-in-astro.jpg" alt="The green Done in Astro button circled on the sale card" loading="lazy"></figure>
   </article>
@@ -164,7 +168,7 @@
 <footer>
   <p>Questions or something looks off? Text Casey.</p>
   <p style="margin-top:6px">Pictures use sample sales, not real customers. <a href="../">Open the Astro Desk</a></p>
-  <div class="fx-sign"><span class="fx-mark"><span class="fx-tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6.5" cy="11" r="2.2"/><circle cx="11" cy="7.5" r="2.2"/><circle cx="16" cy="8.5" r="2.2"/><circle cx="18.5" cy="12.5" r="2"/><path d="M12 12.5c-2.2 0-4.2 1.6-4.7 3.7-.4 1.6.9 3 2.5 2.7 1.4-.3 2.9-.3 4.3 0 1.6.3 2.9-1.1 2.5-2.7-.4-2.1-2.4-3.7-4.6-3.7z"/></svg></span>Fetch</span><span>Made with Fetch for Peak Pet Supply.</span></div>
+  <div class="fx-sign"><span class="fx-mark"><img class="fx-wm" src="/fetch/brand/fetch-wordmark-pine.svg" width="69" height="30" alt="Fetch"></span><span>Made for Peak Pet Supply.</span></div>
 </footer>
 </body>
 </html>
