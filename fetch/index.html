@@ -236,7 +236,7 @@
   .greet{margin:40px 0 28px}
   .greet h1{color:#fff;font-size:clamp(40px,5.4vw,66px);line-height:1;letter-spacing:-.6px}
   .greet p{font-size:19px;color:rgba(255,255,255,.85);margin-top:10px}
-  .tiles{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .tiles{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
   .panel{background:#fff;color:var(--ink);border-radius:20px;padding:22px 22px 22px;display:flex;flex-direction:column;gap:10px;min-height:250px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
   .panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
   .panel h2{font-size:25px;line-height:1.1}
@@ -257,14 +257,100 @@
   .sups li b{font:600 18px/1 var(--display);color:var(--pine)}
   .sups li.zero{background:#f6f5f1;border-color:var(--line);color:#8a8b84}
   .sups li.zero b{color:#9aa49c}
+  /* weather: Black Hawk, built for the canyon drive in and home */
+  .panel.wx{grid-column:1/-1;gap:18px;min-height:0;min-width:0}
   .wx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .wx-left{display:flex;flex-direction:column;gap:6px;min-width:0}
   .wx .seal{flex:none;width:118px;height:118px;margin:-6px -6px 0 0;filter:drop-shadow(0 6px 10px rgba(35,48,44,.22))}
   .wx-now{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
   .wx .temp{font:600 54px/1 var(--display);color:var(--pine)}
   .wx .cond{font-size:17px;color:#3d3f3a}
-  .wx .say{margin-top:auto;padding:12px 14px;background:var(--gold-wash);border:1px solid var(--wash-line);border-radius:12px;font-size:15px}
+  .wx-facts{font-size:15px;color:#3d3f3a;max-width:62ch}
+  .wx-facts b{font-weight:600;color:var(--pine)}
+  .wx .say{padding:12px 14px;background:var(--gold-wash);border:1px solid var(--wash-line);border-radius:12px;font-size:15px}
   .wx .say:empty{display:none}
+
+  .wx-alerts{display:flex;flex-direction:column;gap:8px}
+  .wx-alerts:empty{display:none}
+  .wx-al{border-radius:12px;padding:11px 14px;background:#FBEEE7;border:1px solid #EBC3AE;color:#5a2412;font-size:15px}
+  .wx-al.warn{background:var(--rust);border-color:var(--rust);color:#fff}
+  .wx-al b{font-weight:700}
+  .wx-al details{margin-top:4px;font-size:14px}
+  .wx-al summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:max-content}
+  .wx-al p{margin-top:6px;white-space:pre-line;max-height:15em;overflow:auto;line-height:1.45}
+
+  .wx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .drive{--lv:#5E8B6E;border:1px solid var(--line);border-top:5px solid var(--lv);border-radius:14px;padding:13px 16px 14px;display:flex;flex-direction:column;gap:7px;background:#fff}
+  .drive.l1{--lv:var(--gold)}
+  .drive.l2{--lv:var(--rust)}
+  .drive.sn{--lv:#7FB3C8}
+  .drive-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .drive h3{font-size:19px}
+  .drive .when{font-size:13.5px;color:var(--muted)}
+  .drive .dsum{font-size:15px;color:#3d3f3a}
+  .drive .dsum b{font:600 28px/1 var(--display);color:var(--pine);margin-right:6px}
+  .verdict{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--pine)}
+  .verdict i{width:11px;height:11px;border-radius:50%;background:var(--lv);flex:none}
+  .verdict em{font-style:normal;font-weight:600;font-size:12.5px;color:#fff;background:var(--rust);border-radius:999px;padding:3px 9px}
+  .verdict em.adv{background:var(--gold-soft);color:var(--pine)}
+  .drive ul{margin:0;padding-left:18px;font-size:14.5px;color:#3d3f3a;line-height:1.45}
+  .drive li+li{margin-top:3px}
+  .sn dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:14.5px}
+  .sn dt{color:#3d3f3a}
+  .sn dd{margin:0;font:600 17px/1.2 var(--display);color:var(--pine);text-align:right}
+  .sn .fine{font-size:12.5px;color:var(--muted)}
+
+  .wx-sub{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+  .wx-sub h3{font-size:19px}
+  .wx-key{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .wx-key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+  .wx-scroll{overflow-x:auto;max-width:100%;border-radius:16px;-webkit-overflow-scrolling:touch}
+  .wx-strip{position:relative;min-width:calc(var(--n,12) * 64px)}
+  .wx-hours{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,12),minmax(0,1fr))}
+  .wx-hours li{display:grid;grid-template-rows:20px 18px 28px 64px 22px 18px;row-gap:4px;justify-items:center;align-items:center;padding:8px 2px 10px;background:#FBF6EE;color:var(--ink);font-size:13px;position:relative;min-width:0}
+  .wx-hours li+li{border-left:1px solid rgba(35,48,44,.06)}
+  .wx-hours li.night{background:var(--pine-2);color:var(--sand);border-left-color:rgba(244,231,209,.08)}
+  .wx-hours li.dv::after{content:"";position:absolute;inset:0;border:2px solid var(--dvc,var(--rust));border-left-width:0;border-right-width:0;pointer-events:none}
+  .wx-hours li.dv.night{--dvc:#E8865C}
+  .wx-hours li.dv.ds::after{border-left-width:2px}
+  .wx-hours li.dv.de::after{border-right-width:2px}
+  .h-mk{font-size:11.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+  .h-mk.now{background:var(--pine);color:#fff}
+  .night .h-mk.now{background:var(--sand);color:var(--pine)}
+  .h-mk.cl{background:var(--rust);color:#fff}
+  .h-mk.sun{background:var(--gold-soft);color:var(--pine)}
+  .night .h-mk.sun{background:rgba(244,231,209,.16);color:var(--sand)}
+  .h-mk svg{width:12px;height:12px}
+  .h-t{font-weight:600;white-space:nowrap}
+  .h-i svg{width:28px;height:28px;display:block}
+  .h-c{position:relative;width:100%;height:64px;align-self:stretch}
+  .h-c b{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--p) * 1% + 8px);font:600 17px/1 var(--display);white-space:nowrap}
+  .h-c i{position:absolute;left:50%;bottom:calc(var(--p) * 1% - 4.5px);width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--rust);box-shadow:0 0 0 2px #FBF6EE}
+  .night .h-c i{background:#F2B48F;box-shadow:0 0 0 2px var(--pine-2)}
+  .h-p{font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .night .h-p{color:rgba(244,231,209,.72)}
+  .h-p.snow{background:#DCEBF2;color:#1d4a5c;border-radius:999px;padding:2px 7px;font-weight:700}
+  .night .h-p.snow{background:rgba(127,179,200,.3);color:#e3f1f7}
+  .h-p.wet{color:#1d4a5c;font-weight:600}
+  .night .h-p.wet{color:#bfe0ee}
+  .h-w{display:flex;align-items:center;gap:3px;font-size:12.5px;white-space:nowrap}
+  .h-w svg{width:11px;height:11px;flex:none}
+  .h-w small{font-size:12px;opacity:.72}
+  .h-w.gusty small{opacity:1;font-weight:700;color:var(--rust)}
+  .night .h-w.gusty small{color:#F2B48F}
+  .wx-line{position:absolute;left:0;top:86px;width:100%;height:64px;pointer-events:none;overflow:visible}
+  .wx-key .fzk{width:16px;height:0;border-radius:0;border-top:2px dashed #7FB3C8;vertical-align:3px}
+  .wx-key .fzi[hidden]{display:none}
+
+  .wx-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .wd{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--gold-wash);border:1px solid var(--wash-line)}
+  .wd svg{grid-row:1/3;width:32px;height:32px;color:var(--pine)}
+  .wd b{font:600 17px/1.15 var(--display);color:var(--pine)}
+  .wd span{font-size:13.5px;color:#3d3f3a}
+  .wd .hot{color:var(--rust-2);font-weight:700}
+  .wx-links{font-size:14px;color:var(--muted)}
+  .wx-links a{color:var(--pine-2);font-weight:600;text-underline-offset:3px}
+  .wx-off .wx-cards,.wx-off .wx-sub,.wx-off .wx-scroll,.wx-off .wx-days{display:none}
   .links-h{color:#fff;font-size:22px;margin:38px 0 12px}
   .links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
   .lk{display:block;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;line-height:1.3}
@@ -285,7 +371,9 @@
 
   @media (max-width:980px){
     .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .panel.od{grid-column:1/-1;min-height:0}
+    .panel.od{min-height:0}
+    .wx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .drive.sn{grid-column:1/-1}
     .links{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
   @media (max-width:720px){
@@ -295,6 +383,9 @@
     .tiles{grid-template-columns:1fr}
     .panel{min-height:0}
     .wx .seal{width:96px;height:96px}
+    .wx-cards,.wx-days{grid-template-columns:1fr}
+    .drive.sn{grid-column:auto}
+    .wx .temp{font-size:46px}
     .sups{grid-template-columns:repeat(2,minmax(0,1fr))}
     .links{grid-template-columns:repeat(2,minmax(0,1fr))}
     .demo{padding:22px 18px 18px;border-radius:18px}
@@ -395,17 +486,27 @@
         <a class="btn btn-ghost" href="https://mail.google.com/" target="_blank" rel="noopener">Open the store inbox</a>
       </div>
 
-      <div class="panel wx" id="wx">
+      <section class="panel wx" id="wx" aria-labelledby="wx-name">
+        <div class="wx-alerts" id="wx-alerts"></div>
         <div class="wx-head">
           <div class="wx-left">
-            <h2>Black Hawk</h2>
+            <h2 id="wx-name">Black Hawk</h2>
             <span class="meta" id="wx-hl"></span>
             <div class="wx-now"><span class="temp" id="wx-temp">&nbsp;</span><span class="cond" id="wx-cond">Checking the weather…</span></div>
+            <p class="wx-facts" id="wx-facts"></p>
           </div>
           <img class="seal" src="img/peak-elevation-navy.svg" width="118" height="118" alt="Peak Pet Supply elevation mark: 9,217 feet, 39.8382° N, 105.4755° W" title="Peak Pet Supply · 9,217 ft · 39.8382° N, 105.4755° W">
         </div>
+        <div class="wx-cards" id="wx-cards"></div>
+        <div class="wx-sub">
+          <h3>Next 12 hours</h3>
+          <span class="wx-key" aria-hidden="true"><span><i style="background:var(--pine-2)"></i>After dark</span><span><i style="box-shadow:inset 0 0 0 2px var(--rust)"></i>Drive times</span><span><i style="background:#DCEBF2"></i>Snow</span><span class="fzi" id="wx-fzk" hidden><i class="fzk"></i>32° freezing</span><span>g: gusts, mph</span></span>
+        </div>
+        <div class="wx-scroll" tabindex="0" aria-label="Hour by hour for the next 12 hours"><div class="wx-strip" id="wx-strip"></div></div>
+        <div class="wx-days" id="wx-days"></div>
         <p class="say" id="wx-tip"></p>
-      </div>
+        <p class="wx-links">Canyon roads and cameras (CO 119, CO 46, US 6) on <a href="https://www.cotrip.org/" target="_blank" rel="noopener">COtrip</a>, or call 511. <a href="https://forecast.weather.gov/MapClick.php?lat=39.8382&amp;lon=-105.4755" target="_blank" rel="noopener">The weather service forecast for the store</a>. <span id="wx-upd"></span></p>
+      </section>
     </div>
 
     <h2 class="links-h">One tap away</h2>
@@ -713,27 +814,216 @@
   var rn=document.getElementById('rep-next');
   if(rn) rn.textContent=add===0?'This morning':(add===1?'Tomorrow, ':'')+new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'long',month:'short',day:'numeric'}).format(next);
 
-  // Black Hawk weather (Open-Meteo, no key)
-  var W={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunderstorms',96:'Thunderstorms',99:'Thunderstorms'};
-  function tip(code,hi,snow,wind){
-    if(snow>0 || [71,73,75,77,85,86].indexOf(code)>=0) return 'Snow today. Paw balm and boots move on days like this.';
-    if(hi<=25) return 'A cold one. Good day to put coats and sweaters up front.';
-    if(wind>=30) return 'Big wind today. Expect a quieter counter and phone orders.';
-    if(hi>=80) return 'Warm day. Cooling mats and water bowls by the register.';
-    if([61,63,65,80,81,82].indexOf(code)>=0) return 'Wet out there. Towels and paw wipes by the door.';
-    return '';
-  }
-  var url='https://api.open-meteo.com/v1/forecast?latitude=39.8382&longitude=-105.4755&current=temperature_2m,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,snowfall_sum&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&forecast_days=1';
-  function wxFail(){ var c=document.getElementById('wx-cond'); if(c) c.textContent='Weather is not loading right now.'; }
-  try{
-    fetch(url).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(j){
-      var c=j.current||{}, d=j.daily||{}, hi=Math.round((d.temperature_2m_max||[])[0]), lo=Math.round((d.temperature_2m_min||[])[0]);
-      document.getElementById('wx-temp').textContent=Math.round(c.temperature_2m)+'°';
-      document.getElementById('wx-cond').textContent=W[c.weather_code]||'';
-      if(!isNaN(hi)) document.getElementById('wx-hl').textContent='High '+hi+'°, low '+lo+'°';
-      document.getElementById('wx-tip').textContent=tip(c.weather_code,hi,(d.snowfall_sum||[0])[0]||0,c.wind_speed_10m||0);
-    }).catch(wxFail);
-  }catch(e){ wxFail(); }
+  // Black Hawk weather (Open-Meteo, no key) and National Weather Service alerts, built for the canyon drive in and home.
+  // Store hours: Mon-Fri 10-6, Sat-Sun 10-4. "Drive in" is the hour before opening; "drive home" is the hour after closing.
+  (function(){
+    var LAT=39.8382, LON=-105.4755, OPEN=10, SNOWC=[71,73,75,77,85,86], FZC=[56,57,66,67], WETC=[51,53,55,61,63,65,80,81,82];
+    var W={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Freezing fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',56:'Freezing drizzle',57:'Freezing drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Heavy snow showers',95:'Thunderstorms',96:'Thunderstorms, hail',99:'Thunderstorms, hail'};
+    var RANK={0:0,1:1,2:2,3:3,45:4,48:5,51:6,53:6,55:6,61:7,80:7,63:8,81:8,65:9,82:9,71:10,77:10,85:10,73:11,86:12,75:12,56:13,57:13,66:13,67:13,95:14,96:14,99:14};
+    function $(id){return document.getElementById(id);}
+    function x(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+    function r(n){return Math.round(n);}
+    function deg(n){var v=r(n);return (v<0?'\u2212'+(-v):v)+'\u00b0';}
+    function hr(k){return parseInt(k.slice(11,13),10);}
+    function h12(h){return (h%12||12)+(h<12?' AM':' PM');}
+    function hm(t){var h=parseInt(t.slice(11,13),10),m=t.slice(14,16);return (h%12||12)+(m==='00'?'':':'+m)+(h<12?' AM':' PM');}
+    function wday(d,long){return new Intl.DateTimeFormat('en-US',{weekday:long?'long':'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));}
+    function closeAt(d){var w=new Date(d+'T12:00:00Z').getUTCDay();return (w===0||w===6)?16:18;}
+    function addDay(d,n){var t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10);}
+    function compass(a){return ['N','NE','E','SE','S','SW','W','NW'][Math.round((((a%360)+360)%360)/45)%8];}
+    function inches(v){return v<0.05?'0':v<10?(Math.round(v*10)/10).toString():String(r(v));}
+    function nowKey(){var o={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});return o.year+'-'+o.month+'-'+o.day+'T'+o.hour+':'+o.minute;}
+
+    // little line icons, drawn in currentColor
+    var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    var CLOUD='<path d="M7.2 18.5h9.6a3.9 3.9 0 0 0 .5-7.77 5.3 5.3 0 0 0-10.2-1.2A4.5 4.5 0 0 0 7.2 18.5z"/>';
+    var CLOUDUP='<path d="M7.2 14.5h9.6a3.9 3.9 0 0 0 .5-7.77 5.3 5.3 0 0 0-10.2-1.2A4.5 4.5 0 0 0 7.2 14.5z"/>';
+    var SUNP='<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>';
+    var MOONP='<path d="M19.5 14.8A7.8 7.8 0 1 1 9.2 4.5a6.2 6.2 0 0 0 10.3 10.3z"/>';
+    function icon(code,day){
+      if(code===0) return S+(day?SUNP:MOONP)+'</svg>';
+      if(code===1||code===2) return S+(day?'<circle cx="8" cy="8" r="3"/><path d="M8 2.2v1.3M2.2 8h1.3M3.9 3.9l.9.9M12.1 3.9l-.9.9"/>':'<path d="M11.4 8.6A4.6 4.6 0 1 1 5.4 2.6a3.6 3.6 0 0 0 6 6z"/>')+'<path d="M9.6 20h7.6a3.3 3.3 0 0 0 .4-6.57 4.5 4.5 0 0 0-8.6-1A3.8 3.8 0 0 0 9.6 20z"/></svg>';
+      if(code===3) return S+CLOUD+'</svg>';
+      if(code===45||code===48) return S+'<path d="M4 8h16M6 12h14M4 16h13M8 20h10"/></svg>';
+      if(code>=95) return S+CLOUDUP+'<path d="M12.5 15.5l-2 3.5h3l-2 3.2"/></svg>';
+      if(SNOWC.indexOf(code)>=0) return S+CLOUDUP+'<path d="M8 18.2v3M6.7 19.7h2.6M12 17.3v3M10.7 18.8h2.6M16 18.2v3M14.7 19.7h2.6"/></svg>';
+      if(FZC.indexOf(code)>=0) return S+CLOUDUP+'<path d="M8 17.5l-.8 2.5M12.5 17.5l-.8 2.5"/><path d="M16.5 17.6v3.2M15 19.2h3"/></svg>';
+      return S+CLOUDUP+'<path d="M8 17.5l-1 3M12 17.5l-1 3M16 17.5l-1 3"/></svg>';
+    }
+    var ARROW='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1 L10 9 L6 7.2 L2 9 Z" fill="currentColor"/></svg>';
+    var SUNSET='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8.5a3.5 3.5 0 0 1 7 0M1 10.5h10M6 1.5v2.2"/></svg>';
+
+    function load(){
+      var url='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON
+        +'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day'
+        +'&hourly=temperature_2m,apparent_temperature,precipitation_probability,precipitation,snowfall,snow_depth,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,visibility,is_day'
+        +'&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max,sunrise,sunset'
+        +'&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&past_days=1&forecast_days=4';
+      var al=fetch('https://api.weather.gov/alerts/active?point='+LAT+','+LON,{headers:{Accept:'application/geo+json'}})
+        .then(function(r){return r.ok?r.json():{features:[]}}).then(function(j){return (j&&j.features)||[]}).catch(function(){return []});
+      return Promise.all([fetch(url).then(function(r){return r.ok?r.json():Promise.reject(r.status)}),al]).then(function(v){draw(v[0],v[1]);});
+    }
+
+    function draw(j,alerts){
+      var H=j.hourly, D=j.daily, C=j.current||{}, off=(j.utc_offset_seconds||-25200)*1000;
+      var NOW=window.FETCH_WX_NOW||nowKey(), today=NOW.slice(0,10);
+      var idx={}; H.time.forEach(function(t,k){idx[t.slice(0,13)]=k;});
+      var i=idx[NOW.slice(0,13)]; if(i==null) throw new Error('no hour '+NOW);
+      var di=D.time.indexOf(today);
+      function abs(t){return Date.parse(t+':00Z')-off;}            // store-time string -> real time
+      function sumH(a,b,f){var s=0;for(var k=Math.max(0,a);k<=b&&k<H.time.length;k++) s+=H[f][k]||0;return s;}
+      function sunFor(d,f){var n=D.time.indexOf(d);return n<0?null:D[f][n];}
+
+      // alerts first: they matter most
+      var live=alerts.filter(function(a){var p=a.properties||{};return p.status!=='Test'&&p.event;}).slice(0,3);
+      $('wx-alerts').innerHTML=live.map(function(a){
+        var p=a.properties, end=p.ends||p.expires, warn=/Warning/i.test(p.event);
+        var until=end?' until '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(end)).replace(':00',''):'';
+        return '<div class="wx-al'+(warn?' warn':'')+'" role="alert"><b>'+x(p.event)+'</b>'+x(until)+(p.headline?'<details><summary>What the weather service says</summary><p>'+x((p.description||p.headline)+(p.instruction?'\n\n'+p.instruction:''))+'</p></details>':'')+'</div>';
+      }).join('');
+
+      // right now
+      var hi=di>=0?D.temperature_2m_max[di]:NaN, lo=di>=0?D.temperature_2m_min[di]:NaN;
+      $('wx-temp').textContent=deg(C.temperature_2m);
+      $('wx-cond').textContent=W[C.weather_code]||'';
+      $('wx-hl').textContent=isNaN(hi)?'':'Today: high '+deg(hi)+', low '+deg(lo);
+      var ss=sunFor(today,'sunset'), sr=sunFor(today,'sunrise'), nowT=abs(NOW.slice(0,16));
+      var sr2=sunFor(addDay(today,1),'sunrise'), sunTxt=sr&&nowT<abs(sr)?'Sunrise '+hm(sr):ss&&nowT<abs(ss)?'Sunset '+hm(ss):sr2?'Sunrise '+hm(sr2):'';
+      sunTxt=sunTxt.replace(/ /g,'\u00a0');
+      var gnow=C.wind_gusts_10m||0;
+      $('wx-facts').innerHTML='Feels like <b>'+deg(C.apparent_temperature)+'</b> \u00b7 Wind '+compass(C.wind_direction_10m||0)+' <b>'+r(C.wind_speed_10m||0)+'\u00a0mph</b>'+(gnow>=(C.wind_speed_10m||0)+5?', gusts <b>'+r(gnow)+'</b>':'')+(sunTxt?' \u00b7 '+sunTxt:'');
+
+      // one drive window: the hour at h and the hour after it
+      function windowOf(d,h,kind){
+        var k0=idx[d+'T'+(h<10?'0':'')+h]; if(k0==null||k0+1>=H.time.length) return null;
+        var s={d:d,h:h,kind:kind,k0:k0,tmin:99,feel:99,gust:0,vis:1e12,code:0,dark:false,snow:0,pr:0,depth:0};
+        for(var k=k0;k<=k0+1;k++){
+          s.tmin=Math.min(s.tmin,H.temperature_2m[k]); s.feel=Math.min(s.feel,H.apparent_temperature[k]);
+          s.gust=Math.max(s.gust,H.wind_gusts_10m[k]||0); s.vis=Math.min(s.vis,H.visibility[k]==null?1e12:H.visibility[k]);
+          if((RANK[H.weather_code[k]]||0)>=(RANK[s.code]||0)) s.code=H.weather_code[k];
+          s.depth=Math.max(s.depth,(H.snow_depth[k]||0)*12);
+        }
+        s.snow=sumH(k0,k0+1,'snowfall'); s.pr=sumH(k0,k0+1,'precipitation');
+        s.wetBefore=sumH(k0-12,k0-1,'precipitation')>=0.01||sumH(k0-24,k0-1,'snowfall')>=0.1;
+        var sset=sunFor(d,'sunset'), srise=sunFor(d,'sunrise'), t0=abs(H.time[k0]), t1=t0+36e5;
+        s.dark=(sset&&t0>=abs(sset))||(srise&&t1<=abs(srise));
+        s.setsDuring=sset&&t0<abs(sset)&&t1>abs(sset)?sset:null;
+        var dd=D.time.indexOf(d); s.dayMax=dd>=0?D.temperature_2m_max[dd]:-99;
+        s.alerts=live.filter(function(a){var p=a.properties,st=Date.parse(p.onset||p.effective||p.sent),en=Date.parse(p.ends||p.expires);return (!st||st<t1)&&(!en||en>t0);});
+        return s;
+      }
+      function assess(s){
+        var n=[],lv=0; function add(l,t){n.push([l,t]);if(l>lv)lv=l;}
+        s.alerts.forEach(function(a){if(/Warning/i.test(a.properties.event)) lv=2; else if(lv<1) lv=1;});
+        if(FZC.indexOf(s.code)>=0) add(2,'Freezing rain or drizzle. Roads can glaze over fast.');
+        if(s.snow>=0.8) add(2,'Heavy snow, about '+inches(s.snow)+' in around then.');
+        else if(s.snow>=0.1) add(1,'Snow falling, about '+inches(s.snow)+' in around then.');
+        else if(SNOWC.indexOf(s.code)>=0) add(1,'Light snow in the air.');
+        var cold=s.tmin<=32;
+        if(cold&&(s.snow>0||s.pr>0||s.wetBefore)&&FZC.indexOf(s.code)<0) add(1,'Wet or snowy roads at '+deg(s.tmin)+'. Expect ice on shaded curves and bridges.');
+        else if(cold&&s.dark&&s.dayMax>=34&&s.depth>=0.5) add(1,'The day\u2019s melt refreezes after dark. Watch for black ice.');
+        if(s.gust>=50) add(2,'Gusts to '+r(s.gust)+' mph.'+(s.depth>=0.5||s.snow>0?' Blowing snow can drop visibility fast.':'')+' Both hands on the wheel.');
+        else if(s.gust>=35) add(1,'Gusts to '+r(s.gust)+' mph. Both hands on the wheel.');
+        if(s.vis<1320) add(2,'Thick fog, under a quarter mile ahead.'); else if(s.vis<5280) add(1,'Fog, under a mile ahead.');
+        if(s.dark) add(0,'After dark. Watch for deer and elk at the road\u2019s edge.');
+        else if(s.setsDuring) add(0,'The sun sets at '+hm(s.setsDuring)+', so it gets dark on the way.');
+        if(s.feel<=-10) add(1,'Feels like '+deg(s.feel)+'. Coat, gloves and a scraper in the car.');
+        else if(s.feel<=10) add(0,'Feels like '+deg(s.feel)+'. Coat and a scraper in the car.');
+        if(lv===0&&s.snow===0&&s.pr===0) n.unshift([0,'Dry roads expected.']);
+        n.sort(function(a,b){return b[0]-a[0];});
+        return {lv:lv,notes:n.slice(0,4)};
+      }
+
+      // which two drives to show
+      var hNow=hr(NOW), cl=closeAt(today), tm=addDay(today,1), drives;
+      if(hNow<OPEN) drives=[windowOf(today,OPEN-1,'in'),windowOf(today,cl,'home')];
+      else if(hNow<cl+1) drives=[windowOf(today,cl,'home'),windowOf(tm,OPEN-1,'in')];
+      else drives=[windowOf(tm,OPEN-1,'in'),windowOf(tm,closeAt(tm),'home')];
+      drives=drives.filter(Boolean);
+      var VERD=['Good to go','Take it slow','Rough drive'];
+      function title(s){var t=s.d===today;return s.kind==='in'?(t?'Drive in this morning':'Drive in tomorrow'):(t?'Drive home tonight':'Drive home '+(s.d===tm?'tomorrow':wday(s.d,true)));}
+      var cards=drives.map(function(s){
+        var a=assess(s), when=h12(s.h)+' to '+h12(s.h+1)+(s.kind==='home'?' \u00b7 after close':' \u00b7 before open');
+        return '<article class="drive l'+a.lv+'"><div class="drive-h"><h3>'+title(s)+'</h3><span class="when">'+when+'</span></div>'
+          +'<p class="dsum"><b>'+deg(s.tmin)+'</b>'+x(W[s.code]||'')+'</p>'
+          +'<p class="verdict"><i></i>'+VERD[a.lv]+s.alerts.slice(0,1).map(function(q){return ' <em class="'+(/Warning/i.test(q.properties.event)?'':'adv')+'">'+x(q.properties.event)+'</em>';}).join('')+'</p>'
+          +'<ul>'+a.notes.map(function(q){return '<li>'+x(q[1])+'</li>';}).join('')+'</ul></article>';
+      });
+      // snow totals
+      var s24=sumH(i-23,i,'snowfall'), n12=sumH(i+1,i+12,'snowfall'), n72=sumH(i+1,i+72,'snowfall'), gd=(H.snow_depth[i]||0)*12;
+      function amt(v){return v<0.05?'None':inches(v)+' in';}
+      cards.push('<article class="drive sn"><div class="drive-h"><h3>Snow</h3><span class="when">At the store</span></div><dl>'
+        +'<dt>Last 24 hours</dt><dd>'+amt(s24)+'</dd><dt>Next 12 hours</dt><dd>'+amt(n12)+'</dd><dt>Next 3 days</dt><dd>'+amt(n72)+'</dd>'
+        +'<dt>On the ground</dt><dd>'+(gd<0.5?'Bare':'About '+r(gd)+' in')+'</dd></dl><p class="fine">Forecast model estimates. Shaded canyon curves hold snow longer.</p></article>');
+      $('wx-cards').innerHTML=cards.join('');
+
+      // the 12-hour strip
+      var N=12, ks=[]; for(var k=i;k<i+N&&k<H.time.length;k++) ks.push(k); N=ks.length;
+      var dv={}; drives.forEach(function(s){dv[s.k0]=' dv ds';dv[s.k0+1]=' dv de';});
+      var temps=ks.map(function(k){return H.temperature_2m[k];}), tmn=Math.min.apply(null,temps), tmx=Math.max.apply(null,temps);
+      var lo2=tmn-2, hi2=Math.max(tmx+2,lo2+8);
+      function pct(t){return 8+44*(t-lo2)/(hi2-lo2);}
+      var lis=ks.map(function(k,c){
+        var t=H.time[k], h=hr(t), d=t.slice(0,10), night=!H.is_day[k], mk='';
+        var sset=sunFor(d,'sunset'), srise=sunFor(d,'sunrise');
+        if(c===0) mk='<span class="h-mk now">Now</span>';
+        else if(h===closeAt(d)) mk='<span class="h-mk cl">Close</span>';
+        else if(h===OPEN) mk='<span class="h-mk cl">Open</span>';
+        else if(sset&&sset.slice(0,13)===t.slice(0,13)) mk='<span class="h-mk sun" title="Sunset">'+SUNSET+hm(sset).replace(/ [AP]M/,'')+'</span>';
+        else if(srise&&srise.slice(0,13)===t.slice(0,13)) mk='<span class="h-mk sun" title="Sunrise">'+SUNSET.replace('M6 1.5v2.2','M6 3.7V1.5')+hm(srise).replace(/ [AP]M/,'')+'</span>';
+        var code=c===0?C.weather_code:H.weather_code[k], tmp=c===0?C.temperature_2m:H.temperature_2m[k];
+        var sn=H.snowfall[k]||0, pp=H.precipitation_probability[k]||0, ws=H.wind_speed_10m[k]||0, wg=H.wind_gusts_10m[k]||0, wd=H.wind_direction_10m[k]||0;
+        var pr=sn>=0.05?'<span class="h-p snow">'+inches(sn)+'\u2033</span>':pp>=10?'<span class="h-p wet">'+r(pp)+'%</span>':'<span class="h-p">\u2013</span>';
+        var label=(c===0?'Now':h12(h))+', '+deg(tmp)+', '+(W[code]||'')+(sn>=0.05?', '+inches(sn)+' inches of snow':pp>=10?', '+r(pp)+' percent chance of precipitation':'')+', wind '+compass(wd)+' '+r(ws)+' mph'+(wg>=ws+5?' gusting '+r(wg):'')+(night?', after dark':'')+(dv[k]?', drive time':'');
+        return '<li class="'+(night?'night':'')+(dv[k]||'')+'" aria-label="'+x(label)+'"><span aria-hidden="true">'+mk+'</span>'
+          +'<span class="h-t" aria-hidden="true">'+h12(h)+'</span>'
+          +'<span class="h-i" aria-hidden="true" title="'+x(W[code]||'')+'">'+icon(code,!night)+'</span>'
+          +'<span class="h-c" aria-hidden="true" style="--p:'+pct(tmp).toFixed(1)+'"><b>'+deg(tmp)+'</b><i></i></span>'
+          +'<span aria-hidden="true">'+pr+'</span>'
+          +'<span class="h-w'+(wg>=35?' gusty':'')+'" aria-hidden="true"><span style="display:inline-flex;transform:rotate('+r(wd+180)+'deg)">'+ARROW+'</span>'+r(ws)+(wg>=ws+5?'<small>g'+r(wg)+'</small>':'')+'</span></li>';
+      });
+      // the temperature line: rust by day, peach after dark, with a dashed freezing line when the hours cross 32
+      var pts=ks.map(function(k,c){var tmp=c===0?C.temperature_2m:H.temperature_2m[k];return ((c+.5)*100).toFixed(1)+','+(100-pct(tmp)).toFixed(2);}).join(' ');
+      var dayRects='',nightRects='';
+      ks.forEach(function(k,c){var rc='<rect x="'+c*100+'" y="-20" width="100" height="140"/>';if(H.is_day[k]) dayRects+=rc; else nightRects+=rc;});
+      var fz='';
+      if(tmn<=32&&tmx>=32){var fy=100-pct(32);fz='<line x1="0" x2="'+N*100+'" y1="'+fy+'" y2="'+fy+'" stroke="#7FB3C8" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>';}
+      $('wx-fzk').hidden=!fz;
+      var svg='<svg class="wx-line" viewBox="0 0 '+N*100+' 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="wx-cd">'+dayRects+'</clipPath><clipPath id="wx-cn">'+nightRects+'</clipPath></defs>'+fz
+        +'<polyline points="'+pts+'" fill="none" stroke="#B9532E" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" clip-path="url(#wx-cd)"/>'
+        +'<polyline points="'+pts+'" fill="none" stroke="#F2B48F" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" clip-path="url(#wx-cn)"/></svg>';
+      var st=$('wx-strip'); st.style.setProperty('--n',N);
+      st.innerHTML='<ol class="wx-hours" aria-label="Next 12 hours">'+lis.join('')+'</ol>'+svg;
+      document.querySelector('.wx-sub h3').textContent=tmx<32?'Next 12 hours, all below freezing':'Next 12 hours';
+
+      // the next three days
+      var days=[];
+      for(var n=Math.max(di,0);n<D.time.length&&days.length<3;n++){
+        var g=D.wind_gusts_10m_max[n]||0, snw=D.snowfall_sum[n]||0;
+        days.push('<div class="wd">'+icon(D.weather_code[n],true)+'<b>'+(n===di?'Today':wday(D.time[n]))+' \u00b7 '+deg(D.temperature_2m_max[n])+' / '+deg(D.temperature_2m_min[n])+'</b>'
+          +'<span>'+(snw>=0.05?'Snow '+inches(snw)+' in':'No snow')+' \u00b7 <span class="'+(g>=50?'hot':'')+'">gusts '+r(g)+' mph</span></span></div>');
+      }
+      $('wx-days').innerHTML=days.join('');
+      $('wx-tip').textContent=tip(C.weather_code,hi,di>=0?(D.snowfall_sum[di]||0):0,C.wind_speed_10m||0);
+      var u=$('wx-upd'); u.textContent='Updated '+hm(NOW)+'.';
+      $('wx').classList.remove('wx-off');
+    }
+
+    function tip(code,hi,snow,wind){
+      if(snow>0||SNOWC.indexOf(code)>=0) return 'At the counter: snow today. Paw balm and boots move on days like this.';
+      if(hi<=25) return 'At the counter: a cold one. Good day to put coats and sweaters up front.';
+      if(wind>=30) return 'At the counter: big wind today. Expect a quieter counter and more phone orders.';
+      if(hi>=80) return 'At the counter: warm day. Cooling mats and water bowls by the register.';
+      if(WETC.indexOf(code)>=0) return 'At the counter: wet out there. Towels and paw wipes by the door.';
+      return '';
+    }
+    function fail(){var c=$('wx-cond');if(c&&!$('wx-cards').innerHTML){c.textContent='Weather is not loading right now. Check COtrip before the drive.';$('wx').classList.add('wx-off');}}
+    var last=0;
+    function go(){last=Date.now();try{load().catch(fail);}catch(e){fail();}}
+    go();
+    setInterval(go,15*60*1000);
+    document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-last>10*60*1000) go();});
+  })();
 
   // Order Desk numbers, when this computer is signed in to the Order Desk
   var SB='https://vhxxplrppbwlyenlacdx.supabase.co', ANON='sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa', SKEY='astro-desk-session-v1';
