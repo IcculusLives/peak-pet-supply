@@ -43,6 +43,8 @@
   #login button{margin-top:16px;width:100%;padding:11px;border:0;border-radius:9px;background:var(--brand);color:#fff;font-weight:700}
   .msg{margin-top:12px;font-size:13.5px;color:var(--bad)}
   .msg.ok{color:var(--good)}
+  #login a.inbox{display:block;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:9px;text-align:center;font-weight:700;color:var(--brand);text-decoration:none}
+  #login button:disabled{opacity:.6}
   #newpw{max-width:380px;margin:60px auto;padding:26px}
   #newpw h1{font-size:20px;margin-bottom:6px}
   #newpw p{color:var(--muted);font-size:14px;margin-bottom:16px}
@@ -113,17 +115,20 @@
 <main>
   <section id="login" class="card" hidden>
     <h1>Sign in to the Astro Desk</h1>
-    <p>Use the login Casey set up for you. This computer remembers it after the first time.</p>
+    <p>No password needed. Fetch emails a sign-in link to the store inbox. Open it on this computer and click the link.</p>
     <form id="loginForm">
       <label for="email">Email</label>
-      <input id="email" type="email" autocomplete="username" required>
-      <label for="pw">Password</label>
-      <input id="pw" type="password" autocomplete="current-password" required>
-      <button type="submit">Sign in</button>
+      <input id="email" type="email" autocomplete="username" value="peakpetsupply@gmail.com" required>
+      <div id="pwRow" hidden>
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password">
+      </div>
+      <button type="submit" id="loginBtn">Email me a sign-in link</button>
     </form>
-    <button type="button" class="linkbtn" id="sendLink">Email me a sign-in link instead</button>
-    <a class="linkbtn" href="help/" target="_blank" rel="noopener" style="text-align:center">New here? See the picture guide</a>
     <div class="msg" id="loginMsg"></div>
+    <a class="inbox" id="openInbox" href="https://mail.google.com/" target="_blank" rel="noopener" hidden>Open the store inbox</a>
+    <button type="button" class="linkbtn" id="usePw">Use the password instead</button>
+    <a class="linkbtn" href="help/" target="_blank" rel="noopener" style="text-align:center">New here? See the picture guide</a>
   </section>
 
   <section id="newpw" class="card" hidden>
@@ -471,9 +476,11 @@ function setDay(s) {
 /* ---------- events ---------- */
 $('loginForm').addEventListener('submit', async (ev) => {
   ev.preventDefault();
-  $('loginMsg').textContent = '';
-  try { await authCall('password', { email: $('email').value.trim(), password: $('pw').value }); $('pw').value = ''; showDesk(); }
-  catch (e) { $('loginMsg').textContent = e.message; }
+  $('loginMsg').textContent = ''; $('loginMsg').className = 'msg';
+  const email = $('email').value.trim();
+  if ($('pwRow').hidden) return sendLink(email);
+  try { await authCall('password', { email, password: $('pw').value }); $('pw').value = ''; showDesk(); }
+  catch (e) { $('loginMsg').textContent = /invalid/i.test(e.message) ? 'That email and password did not match. Try again, or get an emailed link instead.' : e.message; }
 });
 $('signout').addEventListener('click', () => { saveSession(null); showLogin(); });
 $('prevDay').addEventListener('click', () => setDay(shiftDay(S.day, -1)));
@@ -498,7 +505,7 @@ function sessionFromHash() {
   const clear = () => history.replaceState(null, '', location.pathname + location.search);
   if (h.get('error') || h.get('error_code')) {
     clear();
-    return { error: h.get('error_code') === 'otp_expired' ? 'That email link expired or was already used. Send yourself a new one below.' : (h.get('error_description') || 'That email link did not work. Send yourself a new one below.').replace(/\+/g, ' ') };
+    return { error: h.get('error_code') === 'otp_expired' ? 'That email link expired or was already used. Get a new one below.' : (h.get('error_description') || 'That email link did not work. Get a new one below.').replace(/\+/g, ' ') };
   }
   if (!h.get('access_token')) return null;
   const s = { access_token: h.get('access_token'), refresh_token: h.get('refresh_token'),
@@ -507,21 +514,29 @@ function sessionFromHash() {
   clear();
   return { ok: true, type: h.get('type') };
 }
-$('sendLink').addEventListener('click', async () => {
-  const email = $('email').value.trim();
-  const m = $('loginMsg'); m.className = 'msg';
-  if (!email) { m.textContent = 'Type your email above first.'; return; }
-  m.textContent = 'Sending…';
+const LINK_FN = CFG.supabaseUrl.replace(/\/$/, '') + '/functions/v1/desk-email-link';
+function pwMode(on) {   // the emailed link is the normal way in; the password is the fallback
+  $('pwRow').hidden = !on; $('pw').required = on;
+  $('loginBtn').textContent = on ? 'Sign in' : 'Email me a sign-in link';
+  $('usePw').textContent = on ? 'Email me a sign-in link instead' : 'Use the password instead';
+  $('loginMsg').textContent = ''; $('loginMsg').className = 'msg'; $('openInbox').hidden = true;
+  if (on) $('pw').focus();
+}
+$('usePw').addEventListener('click', () => pwMode($('pwRow').hidden));
+async function sendLink(email) {
+  const m = $('loginMsg'); m.className = 'msg'; m.textContent = 'Sending…'; $('loginBtn').disabled = true; $('openInbox').hidden = true;
   try {
-    const r = await fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/auth/v1/otp?redirect_to=' + encodeURIComponent(DESK_URL), {
-      method: 'POST', headers: { apikey: CFG.anonKey, 'content-type': 'application/json' },
-      body: JSON.stringify({ email, create_user: false }),
-    });
+    const r = await fetch(LINK_FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, to: 'desk' }) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.msg || j.error_description || ('HTTP ' + r.status));
+    if (!r.ok) throw new Error(j.error || 'That did not work. Try again in a minute.');
     m.className = 'msg ok';
-    m.textContent = 'Sent. Open the email from Supabase on this computer and click its link. It brings you straight back here, signed in.';
-  } catch (e) { m.textContent = 'Could not send the link: ' + e.message; }
+    m.textContent = 'Sent to ' + email + '. Open that inbox on this computer and click Sign in to Fetch. This page signs in by itself.';
+    $('openInbox').hidden = false;
+  } catch (e) { m.textContent = /failed to fetch|network/i.test(e.message) ? 'No internet right now. Try again in a moment.' : e.message; }
+  finally { $('loginBtn').disabled = false; }
+}
+window.addEventListener('storage', (e) => {   // signed in from the emailed link in another tab: come in here too
+  if (e.key === SKEY && e.newValue && !$('login').hidden && $('newpw').hidden) showDesk();
 });
 function showNewPw() { $('login').hidden = true; $('desk').hidden = true; $('newpw').hidden = false; }
 $('newpwForm').addEventListener('submit', async (ev) => {
