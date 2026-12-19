@@ -45,6 +45,8 @@
   .msg.ok{color:var(--good)}
   #login a.inbox{display:block;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:9px;text-align:center;font-weight:700;color:var(--brand);text-decoration:none}
   #login button:disabled{opacity:.6}
+  #login #loginBtn{font-size:18px;padding:15px}
+  #login img.look{display:block;width:100%;height:auto;margin-top:16px;border-radius:12px}
   #newpw{max-width:380px;margin:60px auto;padding:26px}
   #newpw h1{font-size:20px;margin-bottom:6px}
   #newpw p{color:var(--muted);font-size:14px;margin-bottom:16px}
@@ -126,7 +128,8 @@
       <button type="submit" id="loginBtn">Email me a sign-in link</button>
     </form>
     <div class="msg" id="loginMsg"></div>
-    <a class="inbox" id="openInbox" href="https://mail.google.com/" target="_blank" rel="noopener" hidden>Open the store inbox</a>
+    <a class="inbox" id="openInbox" href="https://mail.google.com/mail/u/?authuser=peakpetsupply%40gmail.com#inbox" target="_blank" rel="noopener" hidden>Open the store inbox</a>
+    <img class="look" src="/fetch/img/signin-email.png" width="468" height="306" alt="What to look for: an email from Fetch for Peak Pet Supply called Your Fetch sign-in link. Open it and click the orange Sign in to Fetch button.">
     <button type="button" class="linkbtn" id="usePw">Use the password instead</button>
     <a class="linkbtn" href="help/" target="_blank" rel="noopener" style="text-align:center">New here? See the picture guide</a>
   </section>
@@ -530,8 +533,11 @@ async function sendLink(email) {
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'That did not work. Try again in a minute.');
     m.className = 'msg ok';
-    m.textContent = 'Sent to ' + email + '. Open that inbox on this computer and click Sign in to Fetch. This page signs in by itself.';
-    $('openInbox').hidden = false;
+    const inbox = 'https://mail.google.com/mail/u/?authuser=' + encodeURIComponent(email) + '#inbox';
+    $('openInbox').href = inbox; $('openInbox').hidden = false;
+    let w = null; try { w = window.open(inbox, '_blank'); if (w) w.opener = null; } catch (e) {}
+    m.textContent = w ? 'Sent! The inbox is opening in a new tab. Click the email from Fetch, then the orange button. This page signs in by itself.'
+      : 'Sent! Click Open the store inbox, then the email from Fetch, then the orange button. This page signs in by itself.';
   } catch (e) { m.textContent = /failed to fetch|network/i.test(e.message) ? 'No internet right now. Try again in a moment.' : e.message; }
   finally { $('loginBtn').disabled = false; }
 }

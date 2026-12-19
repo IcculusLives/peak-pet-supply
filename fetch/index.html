@@ -249,6 +249,13 @@
   .num span{font-size:14px;color:var(--muted)}
   .num.zero b{color:#9aa49c}
   .od .note{font-size:14px;color:var(--muted)}
+  .btn[hidden]{display:none!important}
+  .od-sign{display:flex;flex-direction:column;gap:12px}
+  .od-sign .btn{margin-top:0;align-self:stretch;justify-content:center;font-size:19px;padding:17px 20px;cursor:pointer}
+  .od-sign .btn:disabled{opacity:.6;cursor:default}
+  .od-sign .msg{font-size:16px;font-weight:600;color:var(--pine)}
+  .od-sign .msg.bad{color:#b91c1c}
+  .od-sign img{display:block;width:100%;max-width:360px;height:auto;border-radius:12px}
   .od-total{display:flex;align-items:baseline;gap:10px;margin:2px 0 0}
   .od-total b{font:600 52px/1 var(--display);color:var(--pine)}
   .od-total span{font-size:16px;color:#3d3f3a}
@@ -639,7 +646,7 @@
 <section id="order-desk">
   <div class="wrap">
     <h2>The Order Desk</h2>
-    <p class="sub">It lives at <a href="/orders/">peakpetsupply.com/orders</a>. Sign in with the store email and its password, the same login as the Astro Desk. The Chromebook remembers you after that.</p>
+    <p class="sub">It lives at <a href="/orders/">peakpetsupply.com/orders</a>. No password: click <b>Email me a sign-in link</b>, then the orange button in the email that lands in the store inbox. The Chromebook remembers you after that.</p>
 
     <div class="desk">
       <figure class="shot" style="margin:0">
@@ -753,7 +760,7 @@
   <div class="wrap">
     <h2>Good to know</h2>
     <div class="know">
-      <div><b>One login for everyone</b><p>The store email and its password, the same login as the Astro Desk. This computer stays signed in, and if the wifi drops, Fetch waits and tries again.</p></div>
+      <div><b>One sign-in for everyone</b><p>An emailed link to the store inbox, so there is no password to remember. This computer stays signed in, and if the wifi drops, Fetch waits and tries again.</p></div>
       <div><b>One shared list</b><p>Whatever someone marks Added to cart, everyone sees, so nothing gets ordered twice.</p></div>
       <div><b>Keep Clover's shelf counts right</b><p>The 6-left rule reads them, so the closer they are, the better Fetch's case suggestions get.</p></div>
       <div><b>Newest sales, any time</b><p>Fetch reads Clover each time you open the page. Click Refresh to read it again.</p></div>
@@ -1031,7 +1038,31 @@
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
   function load(){ try{ var v=localStorage.getItem(SKEY); return v?JSON.parse(v):null; }catch(e){ return null; } }
   function save(v){ try{ localStorage.setItem(SKEY,JSON.stringify(v)); }catch(e){} }
-  function signedOut(){ body.innerHTML='<p class="say">Today\u2019s order lists for all six suppliers, counted from Clover so nobody types them in.</p><p class="note">Sign in on the Order Desk once and today\u2019s numbers show up here too.</p>'; }
+  var STORE='peakpetsupply@gmail.com', INBOX='https://mail.google.com/mail/u/?authuser='+encodeURIComponent(STORE)+'#inbox';
+  function signedOut(){   // no password: one button emails a sign-in link to the store inbox
+    body.innerHTML='<div class="od-sign"><p class="say">Sign this computer in once. No password.</p>'
+      +'<button type="button" class="btn btn-gold" id="od-link">Email me a sign-in link</button>'
+      +'<p class="msg" id="od-msg" hidden></p>'
+      +'<a class="btn btn-ghost" id="od-inbox" href="'+INBOX+'" target="_blank" rel="noopener" hidden>Open the store inbox</a>'
+      +'<img src="img/signin-email.png" width="468" height="306" alt="What to look for: an email from Fetch for Peak Pet Supply called Your Fetch sign-in link. Open it and click the orange Sign in to Fetch button.">'
+      +'</div>';
+    document.getElementById('od-link').onclick=sendLink;
+    var go=document.querySelector('.panel.od > a.btn'); if(go) go.hidden=true;   // one choice while signed out
+  }
+  function sendLink(){
+    var b=document.getElementById('od-link'), m=document.getElementById('od-msg'), ib=document.getElementById('od-inbox');
+    b.disabled=true; m.hidden=false; m.className='msg'; m.textContent='Sending\u2026'; ib.hidden=true;
+    fetch(SB+'/functions/v1/desk-email-link',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:STORE,to:'orders'})})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(x){
+        if(!x.ok) throw new Error(x.j.error||'That did not work. Try again in a minute.');
+        ib.hidden=false;
+        var w=null; try{ w=window.open(INBOX,'_blank'); if(w) w.opener=null; }catch(e){}
+        m.textContent=w?'Sent! The store inbox is opening. Click the email from Fetch, then the orange button.':'Sent! Click Open the store inbox, then the email from Fetch, then the orange button.';
+      })
+      .catch(function(e){ m.className='msg bad'; m.textContent=/failed to fetch|network/i.test(e.message)?'No internet right now. Try again in a moment.':e.message; })
+      .then(function(){ b.disabled=false; });
+  }
   function renew(){
     var s=load(); if(!s||!s.access_token) return Promise.resolve(null);
     if(s.expires_at && s.expires_at-Date.now()/1000>300) return Promise.resolve(s.access_token);
@@ -1048,8 +1079,9 @@
     return renew();
   }
   if(!body) return;
-  token().then(function(tk){
+  function show(){ token().then(function(tk){
     if(!tk){ signedOut(); return; }
+    var go=document.querySelector('.panel.od > a.btn'); if(go) go.hidden=false;
     body.innerHTML='<p class="say">Counting today\u2019s sales from Clover\u2026</p>';
     return fetch(SB+'/functions/v1/order-desk',{headers:{Authorization:'Bearer '+tk,apikey:ANON}})
       .then(function(r){ if(r.status===401){ signedOut(); return null; } return r.ok?r.json():Promise.reject(r.status); })
@@ -1068,7 +1100,9 @@
         if(when) when.textContent='Clover read at '+new Date(d.to_ms||Date.now()).toLocaleTimeString('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
       })
       .catch(function(){ body.innerHTML='<p class="say">The Order Desk did not answer just now. Open it to see today\u2019s lists.</p>'; });
-  }).catch(signedOut);
+  }).catch(signedOut); }
+  show();
+  window.addEventListener('storage',function(e){ if(e.key===SKEY&&e.newValue&&document.getElementById('od-link')) show(); });   // signed in from the emailed link in another tab
 })();
 
 /* ---------- the Fetch intro: the first time Fetch opens on a device it plays, with no Skip that once; after that, on request ---------- */
