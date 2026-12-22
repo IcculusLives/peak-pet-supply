@@ -8,10 +8,14 @@
 <link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
 <meta name="theme-color" content="#23302C">
-<title>Make a post · Peak Pet Supply</title>
+<title>Make a post or a sign · Peak Pet Supply</title>
 <style>
   @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-500.woff2") format("woff2");font-weight:500;font-display:swap}
   @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-600.woff2") format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+  @font-face{font-family:"Barlow";src:url("fonts/barlow-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Barlow";src:url("fonts/barlow-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
   :root{
     --pine:#23302C; --pine-2:#33443E; --rust:#B9532E; --rust-2:#A2472A; --sand:#F4E7D1; --kraft:#C9A77A;
     --paper:#F8F2E9; --panel:#fff; --wash:#FBF3E8; --ink:#1f2421; --muted:#5d5c55; --line:rgba(31,36,33,.14);
@@ -66,13 +70,39 @@
   .list span{flex:1;min-width:0}
   .list span b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .list small{display:block;color:var(--muted);font-size:14px}
+  /* what are you making */
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .tiles button{display:flex;flex-direction:column;gap:12px;align-items:flex-start;text-align:left;min-height:124px;border:0;border-radius:18px;background:var(--rust);color:#fff;padding:18px;font:600 21px/1.15 var(--display)}
+  .tiles button:hover,.tiles button:active{background:var(--rust-2)}
+  .tiles svg{width:32px;height:32px;flex:none}
+  .tiles .last{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center}
+  .form{display:grid;gap:18px}
+  .form label,.form .q{display:block;font-weight:600;font-size:18px;margin-bottom:6px}
+  .form small{display:block;font-weight:400;color:var(--muted);font-size:15px}
+  .form input,.form textarea{width:100%;font-size:18px;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff;color:var(--ink);min-height:52px}
+  .form textarea{min-height:0;line-height:1.45}
+  .form .side{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form .bad{border-color:var(--bad);border-width:2px}
+  .form .big{margin-top:4px}
+  .pickone{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pickone button,.looks button{border:2px solid rgba(35,48,44,.35);border-radius:12px;background:#fff;color:var(--pine);font-weight:600;padding:13px 10px}
+  .pickone button[aria-pressed="true"],.looks button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  .deals{border:1px solid var(--line);border-radius:14px;background:#fff;max-height:340px;overflow:auto;margin-top:10px}
+  .deals label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;margin:0;font-size:16px;font-weight:400;cursor:pointer}
+  .deals label+label{border-top:1px solid var(--line)}
+  .deals input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--rust)}
+  .deals b{display:block} .deals em{font-style:normal;color:var(--muted);font-size:14px}
+  .looks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .looks button{flex:1 1 92px;padding:10px 8px;font-size:15.5px}
+  .mine{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0 16px}
+  .mine summary{font-weight:600;color:var(--pine);padding:14px 0;cursor:pointer}
+  .mine textarea{min-height:0;margin-bottom:14px} .mine .looks{margin:0 0 16px} .mine .looks button{flex:0 1 62px;font-size:19px}
   /* the editor */
   .two{display:grid;gap:24px;margin-top:18px}
   .field label,.lab{display:block;font-weight:600;margin-bottom:6px}
   textarea{display:block;width:100%;min-height:250px;resize:vertical;font-size:17px;line-height:1.45;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff}
   .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
   .pics figure{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--sand);border:1px solid var(--line)}
-  .pics img{width:100%;height:100%;object-fit:cover;display:block}
+  .pics img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
   .pics figure button{position:absolute;left:6px;right:6px;bottom:6px;border:0;border-radius:8px;background:rgba(35,48,44,.86);color:#fff;font-size:14px;font-weight:600;padding:6px}
   .pics .add{aspect-ratio:1;border:2px dashed rgba(35,48,44,.45);border-radius:12px;background:none;color:var(--pine);font-weight:600;font-size:15px;line-height:1.25;padding:8px}
   .pics .add:hover{background:rgba(35,48,44,.05)}
@@ -102,7 +132,7 @@
   .grid .more::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;font:600 28px/1 var(--display)}
   .note{color:var(--muted);font-size:14.5px;margin-top:9px}
   .acts{display:grid;gap:0;margin-top:22px}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px} .row2>:only-child{grid-column:1/-1}
+  .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px} .row2>:only-child{grid-column:1/-1}
   .ticks{list-style:none;display:grid;gap:8px;margin:14px 0 20px;font-size:18px;font-weight:600;color:var(--good)}
   .ticks li::before{content:"✓ "}
   .ticks li.no{color:var(--warn)} .ticks li.no::before{content:"! "}
@@ -116,6 +146,7 @@
   .spin{display:flex;align-items:center;gap:12px;color:var(--muted);padding:26px 0}
   .spin i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(35,48,44,.2);border-top-color:var(--rust);animation:s .8s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
+  @media (min-width:600px){ .tiles{grid-template-columns:repeat(4,1fr)} .tiles button{min-height:150px} }
   @media (min-width:900px){ .two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px} .see{position:sticky;top:20px;align-self:start} textarea{min-height:300px} }
   .top a,.top button{white-space:nowrap}
   @media (max-width:480px){ .top:has(#over:not([hidden])) :is(b,.sep){display:none} .top:has(#over:not([hidden])) img{margin-right:auto} }
@@ -132,7 +163,7 @@
 <input type="file" id="pick" accept="image/*" multiple hidden>
 <input type="file" id="pickflyer" accept="application/pdf,image/*" multiple hidden>
 <script>
-/* Fetch Post, step 1: a Google Doc in, a clean Facebook post out. Written by build-post-page.py from Post.src.html.
+/* Fetch Post: a few answers (or a Google Doc) in; the words, a picture and a sign to print out. Written by build-post-page.py from Post.src.html.
    Making a post needs no sign-in: the words and pictures are worked on in this browser. Signing in (the same sign-in as
    the Order Desk) adds the saved list. Fetch never posts anything by itself: a person pastes it and presses Post. */
 const CFG = {"supabaseUrl": "https://vhxxplrppbwlyenlacdx.supabase.co", "anonKey": "sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa", "storeTz": "America/Denver"};
@@ -314,8 +345,9 @@ async function pagesOf(file, say) {
 
 /* ---------- the post being made ---------- */
 let P = null, seq = 0; const DKEY = 'fetch-post-draft';
-const fresh = (o) => Object.assign({ id: null, body: '', pics: [], source: 'blank', notes: [], whole: null, status: 'draft' }, o);
-const keep = () => { try { P && P.body.trim() ? localStorage.setItem(DKEY, JSON.stringify({ id: P.id, body: P.body, n: P.pics.length, at: Date.now() })) : localStorage.removeItem(DKEY); } catch (e) {} };
+const fresh = (o) => Object.assign({ id: null, body: '', pics: [], source: 'blank', notes: [], whole: null, status: 'draft', kind: null, f: null, made: '', main: '', look: null, auto: null, photo: null }, o);
+const all = () => (P.auto ? [P.auto] : []).concat(P.pics), room = () => MAXPICS - all().length;
+const keep = () => { try { P && P.body.trim() ? localStorage.setItem(DKEY, JSON.stringify({ id: P.id, body: P.body, n: P.pics.length + (P.photo ? 1 : 0), at: Date.now(), kind: P.kind, f: P.f, look: P.look, auto: !!P.auto })) : localStorage.removeItem(DKEY); } catch (e) {} };
 const kept = () => { try { const d = JSON.parse(localStorage.getItem(DKEY)); return d && Date.now() - d.at < 4 * 86400000 ? d : null; } catch (e) { return null; } };
 const forget = () => { try { localStorage.removeItem(DKEY); } catch (e) {} };
 function show(html, wide, over) { main.className = wide ? 'wide' : ''; main.innerHTML = html; $('over').hidden = !over; window.scrollTo(0, 0); }
@@ -324,23 +356,37 @@ const tell = (t) => { $('live').textContent = ''; setTimeout(() => { $('live').t
 const firstLine = (s) => (s.split('\n').find((l) => l.trim()) || '').trim();
 const day = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: CFG.storeTz || 'America/Denver' });
 
+const ICON = { sale: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.6" cy="8.6" r="1.4"/>', event: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8V7M16 2.8V7"/>', fresh: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.4 6.600 19.400l1.200-6L3.300 9.300l6.100-.700z"/>', hours: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.200l3.400 2"/>', words: '<path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16v4zM13.500 6.500l4 4"/>' };
+const svg = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
 function home(note, bad) {
   P = null; const n = ++seq, d = kept();
-  show('<h1>Put a Google Doc on Facebook</h1><p class="lede">Copy your doc and Fetch turns it into a post.</p>'
+  show('<h1>What are you making?</h1><p class="lede">Answer a few questions. Fetch makes the post, the picture and a sign to print.</p>'
+    + (note ? '<p class="msg' + (bad ? ' bad' : ' good') + '" role="status" style="margin:0 0 16px">' + note + '</p>' : '')
+    + (d ? '<button class="second" type="button" id="goon" style="margin:0 0 14px"><span>Keep going with your last one<br><small style="font-weight:400">' + esc(firstLine(d.body).slice(0, 60)) + '</small></span></button>' : '')
+    + '<div class="tiles" id="zone">' + ['sale', 'event', 'fresh', 'hours'].map((k) => '<button type="button" data-kind="' + k + '">' + svg(ICON[k]) + KINDS[k].tile + '</button>').join('') + '<button type="button" class="last" data-kind="words">' + svg(ICON.words) + KINDS.words.tile + '</button></div>'
+    + '<button class="second" type="button" id="doc">I already have a Google Doc or a flyer</button><div id="past"></div>');
+  main.querySelectorAll('[data-kind]').forEach((b) => { b.onclick = () => form(b.dataset.kind); }); $('doc').onclick = () => docWay();
+  if (d) $('goon').onclick = () => resume(d);
+  past(n);
+}
+async function resume(d) {
+  P = fresh({ id: d.id, body: d.body, kind: d.kind || null, f: d.f || null, look: d.look === 'photo' ? S.look : d.look, source: d.kind ? 'made' : 'blank', notes: d.n ? ['The pictures you added did not stay. Add them again below.'] : [] });
+  if (P.kind) { const c = compose(P.kind, P.f); P.made = c.text; P.main = c.main; if (d.auto) await remake(); } editor();
+}
+function docWay(note, bad) {
+  P = null; ++seq;
+  show('<h1>Bring in a Google Doc</h1><p class="lede">Copy your doc and Fetch turns it into a post.</p>'
     + (note ? '<p class="msg' + (bad ? ' bad' : '') + '" role="status" style="margin:0 0 16px">' + note + '</p>' : '')
     + '<div class="card" id="zone"><ol class="how"><li><span>' + (TOUCH ? 'Open your Google Doc. Press and hold a word, tap <b>Select all</b>, then <b>Copy</b>.' : 'In your Google Doc, press ' + key('A') + ' then ' + key('C')) + '</span></li><li><span>Come back here and press the button</span></li></ol>'
-    + '<button class="big" type="button" id="paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M8 12h8M8 16h5"/></svg>Paste my doc</button>'
+    + '<button class="big" type="button" id="paste">' + svg('<path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="9" y="2.500" width="6" height="4" rx="1"/><path d="M8 12h8M8 16h5"/>') + 'Paste my doc</button>'
     + (TOUCH ? '' : '<p class="or">or just press ' + key('V') + '</p>') + '</div>'
-    + (d ? '<button class="second" type="button" id="goon"><span>Keep going with your last post<br><small style="font-weight:400">' + esc(firstLine(d.body).slice(0, 60)) + '</small></span></button>' : '')
-    + '<button class="second" type="button" id="flyer">It’s a flyer or a price list</button><button class="second" type="button" id="blank">Start with an empty post</button><div id="past"></div>');
+    + '<button class="second" type="button" id="flyer">It’s a flyer or a price list</button><button class="second" type="button" id="blank">Start with an empty post</button>', false, true);
   $('paste').onclick = pasteButton; $('flyer').onclick = flyer; $('blank').onclick = () => { P = fresh(); editor(); };
-  if (d) $('goon').onclick = () => { P = fresh({ id: d.id, body: d.body, notes: d.n ? ['The pictures did not stay. Add them again below.'] : [] }); editor(); };
-  past(n);
 }
 async function past(n) {
   const el = $('past'); if (!load()) { el.innerHTML = '<p class="or" style="margin-top:26px"><button type="button" class="link" id="si">Sign in</button> to save posts and see past ones. You can make a post without it.</p>'; $('si').onclick = () => signIn(); return; }
   try {
-    const j = await call(); if (n !== seq || !$('past')) return; if (!j.posts.length) return;
+    const j = await call(); if (j.style) { S = Object.assign({}, S0, j.style); keepStyle(); } if (n !== seq || !$('past')) return; if (!j.posts.length) return;
     const row = (p, i) => '<li><button type="button" data-post="' + i + '">' + (p.pics[0] ? '<img src="' + esc(p.pics[0].url) + '" alt="">' : '<i></i>') + '<span><b>' + esc(firstLine(p.body) || 'Pictures only') + '</b><small>' + (p.status === 'posted' ? 'Posted ' + day(p.posted_at) : 'Saved ' + day(p.updated_at) + ', not posted yet') + '</small></span></button></li>';
     const rows = j.posts.map(row), dr = rows.filter((r, i) => j.posts[i].status !== 'posted'), po = rows.filter((r, i) => j.posts[i].status === 'posted');
     $('past').innerHTML = (dr.length ? '<h2 class="h">Saved for later</h2><ul class="list">' + dr.join('') + '</ul>' : '') + (po.length ? '<h2 class="h">Posted</h2><ul class="list">' + po.join('') + '</ul>' : '');
@@ -348,9 +394,217 @@ async function past(n) {
   } catch (e) { if (n !== seq || !$('past')) return; if (e.code === 'signed_out') return past(n); $('past').innerHTML = '<p class="or" style="margin-top:26px">Past posts did not load. You can still make a new one.</p>'; }
 }
 async function reopen(p) {
-  spin('Opening it…'); const pics = []; let lost = 0;
-  for (const x of p.pics) { try { const r = await fetch(x.url); if (!r.ok) throw 0; const w = await clean(await r.blob()); w.path = x.path; pics.push(w); } catch (e) { lost++; } }
-  P = fresh({ id: p.status === 'posted' ? null : p.id, body: p.body, pics, source: p.source, notes: (p.status === 'posted' ? ['You posted this on ' + day(p.posted_at) + '. This is a fresh copy.'] : []).concat(lost ? [plural(lost, 'picture') + ' did not load. Add ' + (lost === 1 ? 'it' : 'them') + ' again below.'] : []) }); editor();
+  spin('Opening it…'); const pics = [], F = p.form && KINDS[p.form.kind] ? p.form : null; let lost = 0, photo = null; const up = p.status === 'posted';
+  for (const x of p.pics) { if (F && x.path === F.auto) continue; try { const r = await fetch(x.url); if (!r.ok) throw 0; const w = await clean(await r.blob()); w.path = x.path; if (F && x.path === F.photo) photo = w; else pics.push(w); } catch (e) { lost++; } }
+  P = fresh({ id: up ? null : p.id, body: p.body, pics, photo, source: p.source, kind: F && F.kind, f: F && F.f, look: F && (F.look === 'photo' && !photo ? S.look : F.look) });
+  if (up) P.notes.push('You posted this on ' + day(p.posted_at) + '. This is a fresh copy.' + (F && F.kind !== 'words' ? ' <button type="button" class="link" data-act="answers">Change the dates and details</button>' : ''));
+  if (lost) P.notes.push(plural(lost, 'picture') + ' did not load. Add ' + (lost === 1 ? 'it' : 'them') + ' again below.');
+  if (F) { const c = compose(P.kind, P.f); P.made = c.text; P.main = c.main; if (F.auto) await remake(); }
+  editor();
+}
+
+/* ---------- the creator: a few answers in, the words, a picture and a sign out ---------- */
+const SHOP = { name: 'Peak Pet Supply', street: '972 Golden Gate Canyon Rd, Black Hawk', phone: '(720) 354-5293' };
+const S0 = { end: SHOP.name + '\n' + SHOP.street + '\n' + SHOP.phone, dot: '•', look: 'navy' }, STKEY = 'fetch-post-style';
+let S = Object.assign({}, S0); try { S = Object.assign(S, JSON.parse(localStorage.getItem(STKEY) || '{}')); } catch (e) {}
+const keepStyle = () => { try { localStorage.setItem(STKEY, JSON.stringify(S)); } catch (e) {} };
+const saveStyle = () => { keepStyle(); if (load()) call(null, { json: { action: 'style', style: S } }).catch(() => {}); };   // the whole store shares one way
+const LOOKS = [['navy', 'Navy'], ['cream', 'Cream'], ['photo', 'My photo']];
+
+const KINDS = {
+  sale: { tile: 'A sale', h: 'Tell me about the sale', q: [
+    { k: 'title', label: 'What do you want to call it?', ph: 'On sale at Peak' },
+    { k: 'items', label: 'What’s on sale?', small: 'One on each line, with the deal after a comma', rows: 5, ph: 'Bully sticks, 20% off\nKong Classic, $12.99', need: 1, deals: 1 },
+    { side: [{ k: 'from', label: 'First day', type: 'date' }, { k: 'until', label: 'Last day', type: 'date' }], small: 'Leave these empty if there is no end' },
+    { k: 'more', label: 'Anything else?', rows: 2, ph: 'While they last' }] },
+  event: { tile: 'An event', h: 'Tell me about the event', q: [
+    { k: 'title', label: 'What is it?', ph: 'Treat Weekend', need: 1 },
+    { k: 'from', label: 'What day?', type: 'date', need: 1 },
+    { side: [{ k: 'start', label: 'Starts', type: 'time' }, { k: 'stop', label: 'Ends', type: 'time' }] },
+    { k: 'where', label: 'Where?', ph: 'At the store', small: 'Leave it empty if it’s at the store' },
+    { k: 'more', label: 'What should people know?', rows: 4, ph: 'Free samples, and Pearl will be here to say hello.' }] },
+  fresh: { tile: 'New in the store', h: 'What just came in?', q: [
+    { k: 'items', label: 'What’s new?', small: 'One on each line. Add the price after a comma if you want it shown.', rows: 4, ph: 'Freeze-dried minnows, $14.99', need: 1 },
+    { k: 'more', label: 'Why do you like it?', rows: 3, ph: 'Pearl went nuts for these.' }] },
+  hours: { tile: 'Hours or closing', h: 'What’s changing?', q: [
+    { k: 'what', pick: ['Closing early', 'Opening late', 'Closed', 'Holiday hours'], need: 1 },
+    { k: 'from', label: 'What day?', type: 'date', need: 1, not: 'Holiday hours' },
+    { k: 'start', label: 'What time?', type: 'time', need: 1, not: 'Holiday hours,Closed' },
+    { k: 'items', label: 'Which days and hours?', small: 'One day on each line', rows: 4, ph: 'Dec 24, 10 to 2\nDec 25, closed', need: 1, only: 'Holiday hours' },
+    { k: 'more', label: 'Want to say why?', rows: 2, ph: 'The canyon road is getting icy. Drive safe.' }] },
+  words: { tile: 'Just write something', h: 'Write it your way', q: [
+    { k: 'title', label: 'Title', ph: 'Keeping paws safe in the snow' },
+    { k: 'more', label: 'What do you want to say?', rows: 10, ph: 'Write like you talk. Leave an empty line between paragraphs.', need: 1 }] },
+};
+const lines = (t) => String(t || '').split('\n').map((l) => l.replace(/^\s*[•✓–\-*]\s+/, '').trim()).filter(Boolean);
+const at = (d) => new Date(d + 'T12:00:00Z'), today = () => new Intl.DateTimeFormat('en-CA', { timeZone: CFG.storeTz || 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const dmy = (d, short) => { const y = d.slice(0, 4) !== today().slice(0, 4) && at(d) - at(today()) > 200 * 864e5; return at(d).toLocaleDateString('en-US', { weekday: 'long', month: short ? 'short' : 'long', day: 'numeric', year: y ? 'numeric' : undefined, timeZone: 'UTC' }); };
+const clock = (t) => { const [h, m] = t.split(':').map(Number); return ((h % 12) || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? ' AM' : ' PM'); };
+const brief = (d) => at(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+function span(a, b, short) { return a && b && a !== b ? (short ? brief(a) + ' to ' + brief(b) : dmy(a) + ' to ' + dmy(b)) : a && b ? dmy(a, short) + ' only' : ''; }
+function hoursOf(f) { const a = f.start && clock(f.start), b = f.stop && clock(f.stop); return a && b ? (a.slice(-2) === b.slice(-2) ? a.slice(0, -3) : a) + ' to ' + b : a ? a : ''; }
+// the deal after the last comma, colon or dash: "Kong Classic, $12.99" is Kong Classic and $12.99
+function split(l) { const c = l.indexOf(': '); if (c > 0) return { a: l.slice(0, c).trim(), b: l.slice(c + 2).trim() }; const deal = /[$%]|\bfree\b|\boff\b|half|closed|bogo|\bbuy \d|^\d/i, m = l.match(/^(.+?)(?:,|\s[-–—])\s+(.+)$/); if (!m) return { a: l, b: '' }; if (deal.test(m[2]) && !/^\d+\s?(lb|oz|ct|pack|inch|in|ft)/i.test(m[2])) return { a: m[1], b: m[2] }; const z = l.match(/^(.*\S)(?:,|\s[-–—])\s+(.+)$/); return deal.test(z[2]) ? { a: z[1], b: z[2] } : { a: l, b: '' }; }
+
+function compose(kind, f) {   // text: the whole post. main: the same without the ending. pic: what goes on the picture and the sign
+  const L = lines(f.items), more = (f.more || '').trim(), title = (f.title || '').trim(), dots = L.map((l) => S.dot + ' ' + l).join('\n'); let p = [], pic = {};
+  if (kind === 'sale') {
+    const head = title || 'On sale at Peak', when = f.from && f.until ? span(f.from, f.until) : f.until ? 'Good through ' + dmy(f.until) : f.from ? 'Starts ' + dmy(f.from) : '';
+    p = [head, dots, when && when + '.', more]; pic = { tag: 'Sale', head, list: L.map(split), when: f.from && f.until ? span(f.from, f.until, 1) : f.until ? 'Through ' + dmy(f.until, 1) : f.from ? 'Starts ' + dmy(f.from, 1) : '', more };
+  } else if (kind === 'event') {
+    const h = hoursOf(f), where = (f.where || '').trim();
+    p = [title, [dmy(f.from), h, where || (S.end.includes(SHOP.street) ? 'At the store' : SHOP.name + ', ' + SHOP.street)].filter(Boolean).join('\n'), more]; pic = { tag: 'Event', head: title, when: dmy(f.from, 1), time: h, where, more };
+  } else if (kind === 'fresh') {
+    const one = L.length === 1 && split(L[0]);
+    p = one ? ['New at Peak: ' + one.a + (one.b ? ', ' + one.b : ''), more] : ['New at Peak', dots, more]; pic = one ? { tag: 'New at Peak', head: one.a, time: one.b, more } : { tag: 'New at Peak', head: 'Just in', list: L.map(split), more };
+  } else if (kind === 'hours') {
+    const w = f.what, t = f.start && clock(f.start);
+    if (w === 'Holiday hours') { p = ['Holiday hours at Peak', dots, more]; pic = { tag: 'Store hours', head: w, list: L.map(split), more }; }
+    else { const say = { 'Closing early': 'We’re closing early on ', 'Opening late': 'We’re opening late on ', Closed: 'We’re closed on ' }[w] || '', do_ = w === 'Closing early' ? 'We close at ' + t : w === 'Opening late' ? 'We open at ' + t : '';
+      p = [say + dmy(f.from) + '.' + (do_ ? ' ' + do_ + '.' : ''), more]; pic = { tag: 'Store hours', head: w, when: dmy(f.from, 1), time: do_, more }; }
+  } else { p = [title, more]; const first = more.split(/\n\s*\n/)[0] || ''; pic = { head: title || first, more: title ? (more.length <= 260 ? more : first.length <= 260 ? first : first.slice(0, 240).replace(/\s+\S*$/, '') + '…') : '' }; }
+  const main = p.filter(Boolean).join('\n\n'); return { main, text: main + (S.end.trim() ? '\n\n' + S.end.trim() : ''), pic };
+}
+
+function form(kind) {
+  const K = KINDS[kind], back = P && P.kind === kind ? P : null, f = Object.assign({}, back ? P.f : {}); ++seq; if (!back) P = null;
+  const box = (q) => '<div data-q="' + q.k + '"><label for="q-' + q.k + '">' + q.label + (q.small ? '<small>' + q.small + '</small>' : '') + '</label>' + (q.rows ? '<textarea id="q-' + q.k + '" rows="' + q.rows + '" placeholder="' + esc(q.ph || '') + '"></textarea>' : '<input id="q-' + q.k + '" type="' + (q.type || 'text') + '" placeholder="' + esc(q.ph || '') + '" autocomplete="off">') + (q.deals ? '<button type="button" class="link" id="deals">Pick from this month’s brand deals</button><div id="dealbox"></div>' : '') + '</div>';
+  show('<h1>' + K.h + '</h1><form class="form" id="form" style="margin-top:18px" novalidate>' + K.q.map((q) => q.side ? '<div><div class="side">' + q.side.map(box).join('') + '</div>' + (q.small ? '<small style="margin-top:6px">' + q.small + '</small>' : '') + '</div>'
+    : q.pick ? '<div class="pickone" role="group" aria-label="' + K.h + '" id="q-' + q.k + '">' + q.pick.map((o) => '<button type="button" data-opt="' + o + '">' + o + '</button>').join('') + '</div>' : box(q)).join('')
+    + '<div id="fm" role="status"></div><button class="big" type="submit">' + (back ? 'Make it again' : 'Make it') + '</button></form>' + (back ? '<button class="second" type="button" id="back">Back to the post</button>' : ''), false, true);
+  const qs = K.q.flatMap((q) => q.side || [q]), pick = qs.find((q) => q.pick);
+  qs.forEach((q) => { if (!q.pick) $('q-' + q.k).value = f[q.k] || ''; });
+  const shown = (q) => !(q.not && q.not.split(',').includes(f.what)) && !(q.only && q.only !== f.what);
+  const paintPick = () => { if (!pick) return; main.querySelectorAll('[data-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.opt === f.what))); qs.forEach((q) => { const el = main.querySelector('[data-q="' + q.k + '"]'); if (el) el.hidden = !f.what || !shown(q); }); };
+  main.querySelectorAll('[data-opt]').forEach((b) => { b.onclick = () => { f.what = b.dataset.opt; $('fm').innerHTML = ''; paintPick(); }; }); paintPick();
+  if ($('deals')) $('deals').onclick = dealList; if (back) $('back').onclick = editor;
+  if (!TOUCH && !pick) { const first = main.querySelector('#form input,#form textarea'); if (first) first.focus({ preventScroll: true }); }
+  $('form').onsubmit = async (e) => {
+    e.preventDefault(); main.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
+    const stop = (q, t) => { $('fm').innerHTML = '<p class="msg bad">' + t + '</p>'; const el = $('q-' + q.k); el.classList.add('bad'); (q.pick ? el.firstChild : el).focus(); };
+    qs.forEach((q) => { if (!q.pick) f[q.k] = shown(q) ? $('q-' + q.k).value.trim() : ''; });
+    for (const q of qs) if (q.need && shown(q) && !f[q.k]) return stop(q, q.pick ? 'Pick one of these first.' : 'This one needs an answer: ' + q.label);
+    for (const q of qs) if (q.type === 'date' && f[q.k] && f[q.k] < today() && (q.k !== 'from' || kind !== 'sale')) return stop(q, 'That day has already passed. Check the date.');
+    if (f.from && f.until && f.until < f.from) return stop(qs.find((q) => q.k === 'until'), 'The last day is before the first day. Check the dates.');
+    if (f.start && f.stop && f.stop <= f.start) return stop(qs.find((q) => q.k === 'stop'), 'It ends before it starts. Check the times.');
+    const c = compose(kind, f), edited = back && back.body.trim() !== back.made.trim() ? back.body : null, notes = []; spin('Making it…');
+    P = back || fresh({ kind, source: 'made', look: S.look }); const had = back && !back.auto; P.f = f; P.made = c.text; P.main = c.main; P.body = c.text; P.whole = null; P.notes = notes;
+    if (edited) { P.old = edited; notes.push('Your answers changed, so Fetch wrote the words again. <button type="button" class="link" data-act="old">Bring back my words</button>'); }
+    if (!had) await remake(); keep(); editor();
+  };
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-act=old]') && P && P.old) { P.body = $('words').value = P.old; P.old = null; P.notes = []; e.target.closest('.msg').remove(); keep(); preview(); hint(); } });
+
+/* this month's brand deals, read off Peak's own home page, so nobody types them */
+async function dealList() {
+  const box = $('dealbox'); if (box.firstChild) { box.innerHTML = ''; return; } box.innerHTML = '<p class="or">Getting the deals…</p>';
+  try {
+    const doc = new DOMParser().parseFromString(await (await fetch('/', { cache: 'no-store' })).text(), 'text/html'), head = [...doc.querySelectorAll('div')].find((d) => !d.children.length && /^(January|February|March|April|May|June|July|August|September|October|November|December) offers$/.test(d.textContent.trim()));
+    const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec', list = head ? [...head.nextElementSibling.children].map((c) => { const s = c.querySelectorAll('span'), ends = s[1] ? s[1].textContent.trim() : '', all_ = [...ends.matchAll(/([A-Z][a-z]{2})?\s*(\d{1,2})/g)], last = all_.pop(), mon = last && (last[1] || (all_[0] && all_[0][1])); let day = null;
+      if (mon) { const m = MON.indexOf(mon) / 3 + 1, y = +today().slice(0, 4); day = y + '-' + String(m).padStart(2, '0') + '-' + last[2].padStart(2, '0'); if (at(today()) - at(day) > 200 * 864e5) day = (y + 1) + day.slice(4); }
+      return { brand: s[0] ? s[0].textContent.trim() : '', ends, day, line: c.lastElementChild ? c.lastElementChild.textContent.trim() : '' }; }).filter((d) => d.brand && d.line && (!d.day || d.day >= today())) : [];
+    if (!list.length) throw 0; if (!$('dealbox')) return;
+    box.innerHTML = '<div class="deals">' + list.map((d, i) => '<label><input type="checkbox" value="' + i + '"><span><b>' + esc(d.brand) + '</b>' + esc(d.line) + ' <em>' + esc(d.ends) + '</em></span></label>').join('') + '</div><button type="button" class="second" id="dealadd">Add the ones I ticked</button>';
+    $('dealadd').onclick = () => {
+      const on = [...box.querySelectorAll('input:checked')].map((x) => list[+x.value]); if (!on.length) return;
+      const el = $('q-items'); el.value = (el.value.trim() ? el.value.trim() + '\n' : '') + on.map((d) => d.brand + ': ' + d.line).join('\n'); el.rows = Math.min(12, Math.max(5, lines(el.value).length + 1));
+      const days = [...new Set(on.map((d) => d.day))]; if (!$('q-until').value && days.length === 1 && days[0]) $('q-until').value = days[0]; box.innerHTML = days.length > 1 ? '<p class="msg">These end on different days, so check the last day below.</p>' : ''; el.focus();
+    };
+  } catch (e) { if ($('dealbox')) box.innerHTML = '<p class="msg">The deals did not load. You can type them in.</p>'; }
+}
+
+/* ---------- the picture and the sign, drawn in Peak's colors ---------- */
+const LOGO = {}; const logo = (k) => LOGO[k] || (LOGO[k] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { LOGO[k] = null; no(new Error('logo')); }; i.src = 'img/logo-' + k + '.svg'; }));
+const COND = '"Barlow Condensed","Arial Narrow",Arial,sans-serif', BODY = 'Barlow,Arial,sans-serif';
+const PAL = {
+  navy: { bg: '#0E2433', ink: '#F8F8F8', soft: '#D5DEE4', hot: '#F6C808', rule: 'rgba(248,248,248,.24)', hill: ['rgba(16,105,154,.42)', 'rgba(16,105,154,.62)'], logo: 'dark' },
+  cream: { bg: '#F2EFE9', ink: '#0E2433', soft: '#33485A', hot: '#10689A', rule: 'rgba(14,36,51,.22)', hill: ['rgba(16,105,154,.12)', 'rgba(16,105,154,.2)'], logo: 'light' },
+  sign: { bg: '#FFFFFF', ink: '#0E2433', soft: '#33485A', hot: '#10689A', rule: 'rgba(14,36,51,.28)', hill: null, logo: 'light' },
+};
+PAL.photo = Object.assign({}, PAL.navy, { hill: null });
+async function paint(d, look, photo, W, H) {
+  await Promise.all(['700', '800'].map((w) => document.fonts.load(w + ' 60px "Barlow Condensed"')).concat(['500', '700'].map((w) => document.fonts.load(w + ' 40px Barlow')))).catch(() => {});
+  const c = PAL[look] || PAL.navy, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), u = W / 1080, M = 76 * u, IN = W - 2 * M, foot = H - 178 * u, mark = await logo(c.logo).catch(() => null);
+  x.fillStyle = c.bg; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic';
+  const font = (w, s, f) => { x.font = w + ' ' + s + 'px ' + (f || COND); }, wide = (t) => x.measureText(t).width;
+  const wrap_ = (t, max) => { const out = []; for (const part of String(t).split('\n')) { let line = ''; for (const w of part.split(/\s+/).filter(Boolean)) { const n = line ? line + ' ' + w : w; if (line && wide(n) > max) { out.push(line); line = w; } else line = n; } if (line) out.push(line); else if (out.length && out[out.length - 1]) out.push(''); } return out; };
+  if (c.hill) { const r = [[.0, .30, .16, .12, .27, .22, .42, .02, .58, .2, .70, .1, .86, .25, 1, .13], [.0, .5, .13, .36, .30, .47, .47, .27, .63, .43, .78, .30, .9, .4, 1, .34]], y0 = foot - 150 * u, hh = H - y0; r.forEach((p, i) => { x.fillStyle = c.hill[i]; x.beginPath(); x.moveTo(0, H); for (let j = 0; j < p.length; j += 2) x.lineTo(p[j] * W, y0 + p[j + 1] * hh); x.lineTo(W, H); x.fill(); }); }
+  let top = M;
+  if (look === 'photo' && photo) {
+    const ph = H * (d.list && d.list.length > 3 ? .32 : .42), b = await createImageBitmap(photo.blob), k = Math.max(W / b.width, ph / b.height), sw = W / k, sh = ph / k;
+    x.drawImage(b, (b.width - sw) / 2, Math.max(0, (b.height - sh) * (b.height > b.width ? .1 : .4)), sw, sh, 0, 0, W, ph); top = ph + 26 * u;
+  }
+  if (d.tag) {   // the gold box from the logo
+    const s = 40 * u; font(800, s); if ('letterSpacing' in x) x.letterSpacing = 3 * u + 'px'; const t = d.tag.toUpperCase(), w = wide(t) + 44 * u, h = 66 * u, y = look === 'photo' && photo ? top - 26 * u - h / 2 : top;
+    x.fillStyle = '#F6C808'; x.beginPath(); x.roundRect ? x.roundRect(M, y, w, h, 10 * u) : x.rect(M, y, w, h); x.fill(); x.fillStyle = '#0E2433'; x.fillText(t, M + 22 * u, y + h * .72); if ('letterSpacing' in x) x.letterSpacing = '0px'; top = y + h + 30 * u;
+  }
+  const list = d.list || [], most = look === 'sign' ? 14 : 9, rows = list.length > most ? list.slice(0, most - 1) : list, left = list.length - rows.length;
+  // lay it out at the biggest size that fits, then draw
+  function lay(k, go, y) {
+    const text = (t, w, s, f, col, lh, max) => { font(w, s, f); let L = wrap_(t, IN); if (max && L.length > max) { L = L.slice(0, max); L[max - 1] = L[max - 1].replace(/[\s,.;:]+$/, '') + '…'; } for (const l of L) { if (!l) { y += s * .55; continue; } y += s * lh; if (go) { x.fillStyle = col; x.fillText(l, M, y - s * (lh - .86)); } } return L.length; };
+    let hs = (look === 'photo' && photo ? 122 : 168) * k * u; font(800, hs); const H_ = d.head.toUpperCase(), widest = () => Math.max(...H_.split(/\s+/).map(wide)); while (hs > 40 * u && (widest() > IN || wrap_(H_, IN).length > 3)) { hs *= .95; font(800, hs); } text(H_, 800, hs, null, c.ink, .92);
+    if (d.when || d.time) { y += 22 * k * u; if (d.when) text(d.when, 700, 70 * k * u, null, c.hot, 1.06); if (d.time) text(d.time, 700, (d.when ? 70 : 104) * k * u, null, d.when ? c.ink : c.hot, 1.06); }
+    if (d.where) text(d.where, 700, 48 * k * u, null, c.soft, 1.16);
+    if (rows.length) {
+      y += 26 * k * u; const s = 58 * k * u;
+      for (const r of rows) {
+        x.fillStyle = c.rule; if (go) x.fillRect(M, y, IN, Math.max(2, 2 * u)); y += 12 * k * u; font(800, s); const bw = r.b ? wide(r.b) : 0; font(700, s); const aw = wide(r.a);
+        if (r.b && aw + bw + 40 * u > IN) { text(r.a, 800, s * .82, null, c.hot, 1.08); text(r.b, 500, s * .62, BODY, c.ink, 1.26); }
+        else if (!r.b) text(r.a, 700, s, null, c.ink, 1.12);
+        else { y += s * 1.12; if (go) { x.fillStyle = c.ink; x.fillText(r.a, M, y - s * .26); font(800, s); x.fillStyle = c.hot; x.fillText(r.b, W - M - bw, y - s * .26); } }
+        y += 12 * k * u;
+      }
+      if (left) { x.fillStyle = c.rule; if (go) x.fillRect(M, y, IN, Math.max(2, 2 * u)); y += 12 * k * u; text('And ' + left + ' more in the store', 700, s * .82, null, c.soft, 1.12); }
+    }
+    if (d.more) { y += 28 * k * u; text(d.more, 500, 40 * k * u, BODY, c.soft, 1.36, look === 'sign' ? 14 : photo ? 6 : 9); }
+    return y;
+  }
+  const room_ = foot - (c.hill ? 132 : 34) * u;   // stay above the mountains
+  let k = 1.5; while (k > .34 && lay(k, false, top) > room_) k -= .04;
+  const used = lay(k, false, top) - top, free = room_ - top - used; lay(k, true, top + Math.max(0, free) * (look === 'photo' ? .3 : .38));
+  // the foot: who and where
+  if (c.hill) { x.fillStyle = c.bg; x.fillRect(0, foot, W, H - foot); } x.fillStyle = c.rule; x.fillRect(M, foot, IN, Math.max(2, 2 * u));
+  if (mark) { const h = 92 * u, w = h * mark.width / mark.height; x.drawImage(mark, M, foot + 42 * u, w, h); }
+  x.textAlign = 'right'; font(700, 31 * u, BODY); x.fillStyle = c.ink; x.fillText(SHOP.street.split(', ')[0], W - M, foot + 80 * u); font(500, 31 * u, BODY); x.fillStyle = c.soft; x.fillText('Black Hawk · ' + SHOP.phone, W - M, foot + 122 * u); x.textAlign = 'left';
+  return cv;
+}
+async function remake() {   // the picture for the post: 4 by 5, the tallest a feed shows whole
+  const mineNow = P, cv = await paint(compose(P.kind, P.f).pic, P.look || S.look, P.photo, 1080, 1350); const jpg = P.look === 'photo' && P.photo;
+  const w = wrap(await new Promise((ok) => cv.toBlob(ok, jpg ? 'image/jpeg' : 'image/png', .92)), cv); if (mineNow.auto) URL.revokeObjectURL(mineNow.auto.url); mineNow.auto = w; mineNow.pics.splice(MAXPICS - 1);
+}
+/* a letter page: a sign for the door or counter, or a plain page when she just wrote something */
+async function printIt() {
+  const b = $('print'); b.disabled = true; $('am').innerHTML = '';
+  try {
+    let html; const page = (css, body) => '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Peak Pet Supply</title><style>@page{size:letter;margin:' + css + '</style></head><body>' + body + '</body></html>', here = location.href.replace(/[^/]*([?#].*)?$/, '');
+    if (P.kind === 'words') {
+      let text = P.body.trim(); const t = (P.f.title || '').trim(), end = S.end.trim(); if (t && text.startsWith(t)) text = text.slice(t.length).trim(); if (end && text.endsWith(end)) text = text.slice(0, -end.length).trim();
+      html = page('.8in .85in}@font-face{font-family:BC;src:url(' + here + 'fonts/barlow-condensed-latin-800-normal.woff2);font-weight:800}@font-face{font-family:B;src:url(' + here + 'fonts/barlow-latin-500-normal.woff2)}body{margin:0;font:13.5pt/1.5 B,Arial,sans-serif;color:#0E2433}img{height:.62in;display:block;margin-bottom:.35in}h1{font:800 34pt/1 BC,Arial,sans-serif;margin:0 0 .22in}p{margin:0 0 .16in;white-space:pre-wrap;orphans:2;widows:2}footer{margin-top:.35in;border-top:1.5pt solid #F6C808;padding-top:.12in;font-size:11pt}',
+        '<img src="' + here + 'img/logo-light.svg" alt="Peak Pet Supply">' + (t ? '<h1>' + esc(t) + '</h1>' : '') + text.split(/\n\s*\n/).map((x) => '<p>' + esc(x) + '</p>').join('') + '<footer>' + esc(SHOP.name + ' · ' + SHOP.street + ' · ' + SHOP.phone) + '</footer>');
+    } else {
+      const cv = await paint(compose(P.kind, P.f).pic, 'sign', null, 1700, 2200);
+      html = page('0}html,body{margin:0;height:100%}img{display:block;width:100vw;height:100vh;object-fit:contain}', '<img src="' + cv.toDataURL('image/png') + '" alt="">');
+    }
+    const old = $('pf'); if (old) old.remove(); const fr = document.createElement('iframe'); fr.id = 'pf'; fr.title = 'Page to print'; fr.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0'; document.body.append(fr);
+    await new Promise((ok) => { fr.onload = ok; fr.srcdoc = html; }); await Promise.all([...fr.contentDocument.images].map((i) => i.decode().catch(() => {}))); await fr.contentDocument.fonts.ready; fr.contentWindow.focus(); fr.contentWindow.print();
+  } catch (e) { if ($('am')) $('am').innerHTML = '<p class="msg bad">That did not print. Try again, and tell Casey if it keeps happening.</p>'; } finally { if ($('print')) $('print').disabled = false; }
+}
+
+/* ---------- her way: Fetch notices what she changes and offers to keep it ---------- */
+const nums = (t) => (t.match(/\d[\d.,:]*\d|\d/g) || []).sort().join(' ');
+function hint() {
+  const el = $('hint'); if (!el || !P || !P.kind) return; const t = P.body.trim(), m = P.main.trim(); let h = '';
+  const tail = t.startsWith(m) ? t.slice(m.length).trim() : null;
+  if (tail !== null && tail !== S.end.trim() && tail.length < 400) h = '<p class="msg good">' + (tail ? 'You changed the ending.' : 'You took the ending off.') + ' <button type="button" class="link" id="always">' + (tail ? 'End every post this way' : 'Leave it off every post') + '</button></p>';
+  else if (P.auto && P.kind !== 'words' && !t.includes(m) && nums(t) !== nums(P.made)) h = '<p class="msg">You changed a number here, but the picture still has the old one. <button type="button" class="link" data-act="answers">Change my answers</button></p>';
+  if (el.dataset.h === h) return; el.dataset.h = h; el.innerHTML = h;   // leave a button alone while it is being pressed
+  if ($('always')) $('always').onclick = () => { S.end = tail; el.dataset.h = '-'; saveStyle(); P.made = compose(P.kind, P.f).text; el.innerHTML = '<p class="msg good">Done. Every new post ends that way now.</p>'; if ($('myend')) $('myend').value = S.end; };
+}
+const mine = () => !P.kind ? '' : '<details class="mine"><summary>How I like my posts</summary><div class="field"><label for="myend">End every post with</label><textarea id="myend" rows="3"></textarea></div>' + (lines(P.f.items).length ? '<p class="lab">Start each line with</p><div class="looks" id="dots" role="group" aria-label="Start each line with">' + ['•', '✓', '🐾', '–'].map((d) => '<button type="button" data-dot="' + d + '">' + d + '</button>').join('') + '</div>' : '') + '</details>';
+function wireMine() {
+  if (!$('myend')) return; $('myend').value = S.end; const dots = () => main.querySelectorAll('[data-dot]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dot === S.dot)));
+  const redo = () => { const same = P.body.trim() === P.made.trim(), c = compose(P.kind, P.f), wasEnd = P.made.slice(P.main.length); if (same) P.body = c.text; else if (wasEnd && P.body.trim().endsWith(wasEnd.trim())) P.body = P.body.trim().slice(0, -wasEnd.trim().length).trim() + c.text.slice(c.main.length); P.made = c.text; P.main = c.main; $('words').value = P.body; saveStyle(); keep(); preview(); hint(); };
+  $('myend').onchange = () => { S.end = $('myend').value.trim(); redo(); }; dots(); main.querySelectorAll('[data-dot]').forEach((b) => { b.onclick = () => { const a = S.dot; S.dot = b.dataset.dot; if (P.body.trim() !== P.made.trim()) P.body = P.body.split('\n').map((l) => l.startsWith(a + ' ') ? S.dot + l.slice(a.length) : l).join('\n'); redo(); dots(); }; });
 }
 
 /* ---------- getting the doc in ---------- */
@@ -360,7 +614,7 @@ async function pasteButton() {
     const items = await navigator.clipboard.read(); let html = '', text = ''; const files = [];
     for (const it of items) { if (it.types.includes('text/html')) html += await (await it.getType('text/html')).text(); if (it.types.includes('text/plain')) text += await (await it.getType('text/plain')).text(); const im = it.types.find((t) => t.startsWith('image/')); if (im && !html) files.push(await it.getType(im)); }
     take(html, text, files);
-  } catch (e) { home((e && e.name === 'NotAllowedError' ? 'The browser kept Fetch from reading the copy. ' : '') + (TOUCH ? 'Tap <b>Start with an empty post</b>, then press and hold in the box and tap Paste.' : 'Press ' + key('V') + ' on this page instead.')); }
+  } catch (e) { docWay((e && e.name === 'NotAllowedError' ? 'The browser kept Fetch from reading the copy. ' : '') + (TOUCH ? 'Tap <b>Start with an empty post</b>, then press and hold in the box and tap Paste.' : 'Press ' + key('V') + ' on this page instead.')); }
 }
 document.addEventListener('paste', (e) => {
   const c = e.clipboardData; if (!c) return; const files = [...c.files].filter((f) => /^image\/|pdf$/.test(f.type)), inBox = e.target && e.target.closest && e.target.closest('textarea,input');
@@ -369,13 +623,13 @@ document.addEventListener('paste', (e) => {
     if (inBox && e.target.id === 'words' && !e.target.value.trim() && c.getData('text/html')) { e.preventDefault(); return take(c.getData('text/html'), c.getData('text/plain'), []); }
     return;
   }
-  if (inBox || !$('paste')) return; e.preventDefault(); take(c.getData('text/html'), c.getData('text/plain'), files);
+  if (inBox || !($('paste') || $('doc'))) return; e.preventDefault(); take(c.getData('text/html'), c.getData('text/plain'), files);
 });
 async function take(html, text, files) {
   const t = (text || '').trim(), only = t.match(DOCLINK);
   if (only) return readLink(only[1]);
-  if (/^https:\/\/(docs|drive)\.google\.com\/\S+$/.test(t)) return home('That is a link, not the doc’s words. Open the doc, copy what is in it and paste it here.');
-  if (!html && !t) return files.length ? flyerFiles(files) : home('Nothing was copied yet. In your doc, ' + (TOUCH ? 'select all and copy, then try again.' : 'press ' + key('A') + ' then ' + key('C') + ' and try again.'));
+  if (/^https:\/\/(docs|drive)\.google\.com\/\S+$/.test(t)) return docWay('That is a link, not the doc’s words. Open the doc, copy what is in it and paste it here.');
+  if (!html && !t) return files.length ? flyerFiles(files) : docWay('Nothing was copied yet. In your doc, ' + (TOUCH ? 'select all and copy, then try again.' : 'press ' + key('A') + ' then ' + key('C') + ' and try again.'));
   const d = html ? fromHtml(html) : { text: '', imgs: [], tables: 0 }; if (!d.text && t) d.text = fromText(t);
   await build(d, P && !P.body.trim() ? P : null);
 }
@@ -392,10 +646,10 @@ async function build(d, into) {
 }
 async function readLink(id) {
   const plain = 'That is the doc’s link. ' + (TOUCH ? 'Open the doc, select all, copy and paste that here.' : 'In the doc, press ' + key('A') + ' then ' + key('C') + ' and paste that here.');
-  if (!load()) return home(plain);
+  if (!load()) return docWay(plain);
   spin('Reading the doc…');
-  try { const j = await call({ read: id }); const d = fromHtml(j.html); if (!d.text && !d.imgs.length) return home('That doc looks empty.'); await build(d); }
-  catch (e) { home(e.code === 'private' ? 'Fetch can’t open that doc because it is private. ' + plain.replace('That is the doc’s link. ', '') : plain); }
+  try { const j = await call({ read: id }); const d = fromHtml(j.html); if (!d.text && !d.imgs.length) return docWay('That doc looks empty.'); await build(d); }
+  catch (e) { docWay(e.code === 'private' ? 'Fetch can’t open that doc because it is private. ' + plain.replace('That is the doc’s link. ', '') : plain); }
 }
 function flyer() {
   show('<h1>Post it as a picture</h1><p class="lede">Best when the layout matters: flyers, price lists and charts.</p><div class="card" id="zone"><ol class="how">'
@@ -409,13 +663,13 @@ async function flyerFiles(files) {
     if (pics.length >= MAXPICS) break;
     try { if (/pdf$/.test(f.type) || /\.pdf$/i.test(f.name || '')) { const r = await pagesOf(f, (t) => { if ($('spint')) $('spint').textContent = t; }); pics.push(...r.pics); more += r.more; } else pics.push(await clean(f)); } catch (e) { bad++; }
   }
-  if (n !== seq) return; if (bad && pics.length === (old ? old.pics.length : 0)) { const t = 'Fetch could not open that file. Try a PDF, JPG or PNG.'; if (old) { old.notes = [t]; return editor(); } return home(t, true); }
+  if (n !== seq) return; if (bad && pics.length === (old ? old.pics.length : 0)) { const t = 'Fetch could not open that file. Try a PDF, JPG or PNG.'; if (old) { old.notes = [t]; return editor(); } return docWay(t, true); }
   if (bad) notes.push(plural(bad, 'file') + ' could not be opened.'); if (more || pics.length > MAXPICS) notes.push('Only the first ' + MAXPICS + ' pages were used.');
-  P = fresh({ id: old && old.id, body: old ? old.body : '', pics: pics.slice(0, MAXPICS), notes, source: 'flyer' }); editor();
+  if (old) { old.pics = pics.slice(0, MAXPICS - (old.auto ? 1 : 0)); old.notes = notes; P = old; } else P = fresh({ pics: pics.slice(0, MAXPICS), notes, source: 'flyer' }); editor();
 }
 async function addPics(files) {
   const btn = $('addp'); if (btn) { btn.disabled = true; btn.textContent = 'Adding…'; } let bad = 0, full = false; const mine = P;
-  for (const f of files) { if (P.pics.length >= MAXPICS) { full = true; break; } try { if (/pdf$/.test(f.type)) P.pics.push(...(await pagesOf(f, () => {})).pics.slice(0, MAXPICS - P.pics.length)); else P.pics.push(await clean(f)); } catch (e) { bad++; } }
+  for (const f of files) { if (room() <= 0) { full = true; break; } try { if (/pdf$/.test(f.type)) P.pics.push(...(await pagesOf(f, () => {})).pics.slice(0, room())); else P.pics.push(await clean(f)); } catch (e) { bad++; } }
   if (P !== mine || !$('words')) return; keep(); drawPics(); preview();
   $('picm').innerHTML = bad ? '<p class="msg bad">' + plural(bad, 'picture') + ' could not be opened. Try a JPG or PNG.</p>' : full ? '<p class="msg">' + MAXPICS + ' pictures is the most.</p>' : '';
 }
@@ -427,28 +681,36 @@ function editor() {
   ++seq; opened = false;
   show('<h1>Check your post</h1><p class="lede">Change anything you like. Nothing goes up until you put it up.</p>'
     + P.notes.map((t) => '<p class="msg" style="max-width:760px">' + t + '</p>').join('')
-    + '<div class="two"><div><div class="field"><label for="words">The words</label><textarea id="words" spellcheck="true" placeholder="What’s happening, when and how much?"></textarea></div><div id="long"></div>'
-    + '<div class="block"><p class="lab" id="picl">Pictures</p><div class="pics" id="pics" role="group" aria-labelledby="picl"></div><div id="picm"></div></div></div>'
+    + '<div class="two"><div><div class="field"><label for="words">The words</label><textarea id="words" spellcheck="true" placeholder="What’s happening, when and how much?"></textarea></div><div id="hint"></div><div id="long"></div>'
+    + '<div class="block"><p class="lab" id="picl">Pictures</p><div class="pics" id="pics" role="group" aria-labelledby="picl"></div><div id="picm"></div>' + (P.kind ? '<div class="looks" role="group" aria-label="Look of the picture" id="looks"></div>' : '') + '</div>' + (P.kind ? '<button type="button" class="second" id="ans">Change my answers</button>' : '') + mine() + '</div>'
     + '<div class="see"><p class="lab">About how it will look</p><div class="feed"><div class="who"><img src="img/peak.png" alt="" width="42" height="42"><span><b>Peak Pet Supply</b><small>Just now</small></span></div><div class="words" id="pv"></div><button type="button" class="seemore" id="sm" hidden>See more</button><div id="pg"></div></div>'
     + '<p class="note" id="cutn" hidden>People see the first few lines, then “See more”. Put the best part first.</p></div></div>'
-    + '<div class="acts"><button class="big" type="button" id="ready">Get it ready for Facebook</button><div class="row2"><button class="second" type="button" id="later">Save for later</button><button class="second" type="button" id="nd">Put it on Nextdoor</button></div><div id="am"></div>' + (P.id ? '<button type="button" class="link" id="del" style="justify-self:start;margin-top:10px">Delete this saved post</button>' : '') + '</div>', true, true);
+    + '<div class="acts"><button class="big" type="button" id="ready">Get it ready for Facebook</button><div class="row2">' + (P.kind ? '<button class="second" type="button" id="print">' + (P.kind === 'words' ? 'Print it' : 'Print a sign') + '</button>' : '') + '<button class="second" type="button" id="nd">Put it on Nextdoor</button><button class="second" type="button" id="later">Save for later</button></div><div id="am"></div>' + (P.id ? '<button type="button" class="link" id="del" style="justify-self:start;margin-top:10px">Delete this saved post</button>' : '') + '</div>', true, true);
   $('words').value = P.body; let w;
-  $('words').oninput = () => { P.body = $('words').value; clearTimeout(w); w = setTimeout(() => { if (P && $('words')) { keep(); preview(); } }, 120); };
+  $('words').oninput = () => { P.body = $('words').value; clearTimeout(w); w = setTimeout(() => { if (P && $('words')) { keep(); preview(); } }, 120); }; $('words').onchange = hint;
   $('ready').onclick = () => { P.body = $('words').value; ready(); }; $('later').onclick = later; $('nd').onclick = () => { P.body = $('words').value; nextdoor(); };
   if ($('del')) { let sure = false; $('del').onclick = async () => { if (!sure) { sure = true; $('del').textContent = 'Press again to delete it'; return; } $('del').disabled = true; try { await call(null, { json: { action: 'delete', id: P.id } }); forget(); home('Deleted.'); } catch (e) { $('am').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; $('del').disabled = false; } }; }
-  drawPics(); preview(); tell('Your post is ready to check.');
+  if (P.kind) { $('ans').onclick = () => form(P.kind); $('print').onclick = printIt; } wireMine(); drawPics(); preview(); hint(); tell('Your post is ready to check.');
 }
 function drawPics() {
-  $('pics').innerHTML = P.pics.map((p, i) => '<figure><img src="' + p.url + '" alt="Picture ' + (i + 1) + '"><button type="button" data-rm="' + i + '" aria-label="Remove picture ' + (i + 1) + '">Remove</button></figure>').join('') + (P.pics.length < MAXPICS ? '<button type="button" class="add" id="addp">+ Add ' + (P.pics.length ? 'more' : 'pictures') + '</button>' : '');
-  $('pics').querySelectorAll('[data-rm]').forEach((b) => { b.onclick = () => { const [x] = P.pics.splice(+b.dataset.rm, 1); URL.revokeObjectURL(x.url); $('picm').innerHTML = ''; keep(); drawPics(); preview(); }; });
-  if ($('addp')) $('addp').onclick = () => $('pick').click();
+  const own = P.pics.map((p, i) => '<figure><img src="' + p.url + '" alt="Picture ' + (i + 1) + '"><button type="button" data-rm="' + i + '" aria-label="Remove picture ' + (i + 1) + '">Remove</button></figure>').join('');
+  $('pics').innerHTML = (P.auto ? '<figure><img src="' + P.auto.url + '" alt="The picture Fetch made"><button type="button" data-rm="auto" aria-label="Remove the picture Fetch made">Remove</button></figure>' : '') + own + (room() > 0 ? '<button type="button" class="add" id="addp">+ Add ' + (P.pics.length ? 'more' : P.auto ? 'a photo' : 'pictures') + '</button>' : '');
+  $('pics').querySelectorAll('[data-rm]').forEach((b) => { b.onclick = () => { if (b.dataset.rm === 'auto') { if (P.photo) { P.pics.unshift(P.photo); P.photo = null; P.look = S.look; } P.auto = null; } else { const [x] = P.pics.splice(+b.dataset.rm, 1); URL.revokeObjectURL(x.url); } $('picm').innerHTML = ''; keep(); drawPics(); preview(); }; });
+  if ($('addp')) $('addp').onclick = () => { wantPhoto = false; $('pick').click(); };
+  if ($('looks')) { $('looks').innerHTML = LOOKS.map(([k, t]) => '<button type="button" data-look="' + k + '" aria-pressed="' + !!(P.auto && P.look === k) + '">' + t + '</button>').join(''); $('looks').querySelectorAll('button').forEach((b) => { b.onclick = () => setLook(b.dataset.look); }); }
 }
+async function setLook(k) {
+  if (k === 'photo') { if (!P.photo) { if (!P.pics.length) { wantPhoto = true; $('pick').click(); return; } P.photo = P.pics.shift(); } }
+  else { if (P.photo) { P.pics.unshift(P.photo); P.photo = null; } S.look = k; saveStyle(); }
+  P.look = k; const mineNow = P; await remake(); if (P === mineNow && $('pics')) { keep(); drawPics(); preview(); }
+}
+let wantPhoto = false;
 let opened = false;
 function preview() {
-  const t = P.body.trim(), pv = $('pv'); pv.className = 'words' + (t ? '' : ' empty'); pv.innerHTML = t ? linked(t) : 'Your words show up here.';
+  const t = P.body.trim(), pv = $('pv'); if (!pv) return; pv.className = 'words' + (t ? '' : ' empty'); pv.innerHTML = t ? linked(t) : 'Your words show up here.';
   pv.classList.add('cut'); const cut = t && pv.scrollHeight > pv.clientHeight + 2; if (!cut || opened) pv.classList.remove('cut');
   $('sm').hidden = !cut || opened; $('cutn').hidden = !cut; $('sm').onclick = () => { opened = true; preview(); };
-  const g = P.pics, n = g.length; $('pg').innerHTML = !n ? '' : '<div class="grid g' + Math.min(n, 3) + '">' + g.slice(0, 3).map((p, i) => n > 3 && i === 2 ? '<div class="more" data-n="+' + (n - 3) + '"><img src="' + p.url + '" alt=""></div>' : '<img src="' + p.url + '" alt="">').join('') + '</div>';
+  const g = all(), n = g.length; $('pg').innerHTML = !n ? '' : '<div class="grid g' + Math.min(n, 3) + '">' + g.slice(0, 3).map((p, i) => n > 3 && i === 2 ? '<div class="more" data-n="+' + (n - 3) + '"><img src="' + p.url + '" alt=""></div>' : '<img src="' + p.url + '" alt="">').join('') + '</div>';
   longOne(t);
 }
 function longOne(t) {
@@ -472,7 +734,7 @@ async function copy(t) {
   const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
 }
 let stamp = '';
-const files = () => P.pics.map((p, i) => new File([p.blob], 'Peak post ' + stamp + ' ' + (i + 1) + (p.blob.type === 'image/png' ? '.png' : '.jpg'), { type: p.blob.type }));
+const files = () => all().map((p, i) => new File([p.blob], 'Peak post ' + stamp + ' ' + (i + 1) + (p.blob.type === 'image/png' ? '.png' : '.jpg'), { type: p.blob.type }));
 const sheet = () => TOUCH && navigator.canShare && navigator.canShare({ files: files() });
 async function savePics() {
   const fs = files(); if (sheet()) { try { await navigator.share({ files: fs }); return true; } catch (e) { return false; } }
@@ -481,8 +743,8 @@ async function savePics() {
 }
 function newStamp() { const d = new Date(), h = d.getHours(); stamp = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + ((h % 12) || 12) + String(d.getMinutes()).padStart(2, '0') + (h < 12 ? 'am' : 'pm'); }
 async function ready() {
-  if (!P.body.trim() && !P.pics.length) { $('am').innerHTML = '<p class="msg">There is nothing to post yet. Type a few words or add a picture.</p>'; return $('words').focus(); }
-  ++seq; keep(); newStamp(); const words = P.body.trim(), n = P.pics.length, byHand = n > 0 && sheet(), copied = words ? await copy(words) : null; if (n && !byHand) savePics();
+  if (!P.body.trim() && !all().length) { $('am').innerHTML = '<p class="msg">There is nothing to post yet. Type a few words or add a picture.</p>'; return $('words').focus(); }
+  ++seq; keep(); newStamp(); const words = P.body.trim(), n = all().length, byHand = n > 0 && sheet(), copied = words ? await copy(words) : null; if (n && !byHand) savePics();
   const tap = TOUCH ? 'Tap' : 'Click', paste = TOUCH ? 'press and hold, then tap <b>Paste</b>' : 'press ' + key('V');
   show('<h1>Ready for Facebook</h1><ul class="ticks">' + (words ? copied ? '<li>The words are copied</li>' : '<li class="no">The browser blocked the copy. Press “Copy the words again” below.</li>' : '') + (n && !byHand ? '<li>' + plural(n, 'picture') + ' saved in Downloads</li>' : '') + '</ul>'
     + (byHand ? '<button class="second" type="button" id="sp" style="margin:0 0 16px">Save ' + (n === 1 ? 'the picture' : 'the ' + n + ' pictures') + ' to this phone</button>' : '')
@@ -497,7 +759,7 @@ async function ready() {
   $('back').onclick = editor; $('nd2').onclick = nextdoor; $('yes').onclick = posted; tell(copied ? 'The words are copied.' : '');
 }
 function nextdoor() {
-  const words = P.body.trim(), n = P.pics.length; if (!words) { const m = $('am') || $('ym'); m.innerHTML = '<p class="msg">Nextdoor needs a few words. Type some first.</p>'; return; }
+  const words = P.body.trim(), n = all().length; if (!words) { const m = $('am') || $('ym'); m.innerHTML = '<p class="msg">Nextdoor needs a few words. Type some first.</p>'; return; }
   const u = 'https://nextdoor.com/sharekit/?source=peakpetsupply&body=' + encodeURIComponent(words), fits = encodeURIComponent(words).length <= 3500; newStamp(); const byHand = n > 0 && sheet();
   show('<h1>Ready for Nextdoor</h1><p class="lede">' + (fits ? 'The button opens Nextdoor with your words already in it.' : 'This one is too long for Nextdoor to fill in, so the button copies the words. Paste them there.') + '</p><div class="card"><ol class="how">'
     + (n ? '<li><span>' + (byHand ? 'Save the pictures to this phone' : 'Save the pictures') + '<small><button type="button" class="link" id="sp">Save ' + plural(n, 'picture') + '</button></small></span></li>' : '') + '<li><span>Open Nextdoor and make sure it is posting as <b>Peak Pet Supply</b></span></li>' + (n ? '<li><span>Add the pictures there. They don’t come along by themselves.</span></li>' : '') + '<li><span>Press <b>Post</b></span></li></ol>'
@@ -505,12 +767,13 @@ function nextdoor() {
   if ($('sp')) $('sp').onclick = savePics; if (!fits) $('ndgo').onclick = () => { copy(words); }; $('back').onclick = editor;
 }
 async function store(status) {
-  const paths = []; for (const p of P.pics) { if (!p.path) p.path = (await call({ upload: 1 }, { file: p.blob })).path; paths.push(p.path); }
-  const j = await call(null, { json: { action: 'save', id: P.id || undefined, body: P.body.trim(), source: P.source, status, pics: paths } }); P.id = j.id; P.status = status; return j;
+  const paths = []; for (const p of all().concat(P.photo || [])) { if (!p.path) p.path = (await call({ upload: 1 }, { file: p.blob })).path; paths.push(p.path); }
+  const form = P.kind ? { kind: P.kind, f: P.f, look: P.look, auto: P.auto ? P.auto.path : null, photo: P.photo ? P.photo.path : null } : null;
+  const j = await call(null, { json: { action: 'save', id: P.id || undefined, body: P.body.trim(), source: P.source, status, pics: paths, form } }); P.id = j.id; P.status = status; return j;
 }
 let after = null;
 async function later() {
-  P.body = $('words').value; if (!P.body.trim() && !P.pics.length) { $('am').innerHTML = '<p class="msg">There is nothing to save yet.</p>'; return; } keep();
+  P.body = $('words').value; if (!P.body.trim() && !all().length) { $('am').innerHTML = '<p class="msg">There is nothing to save yet.</p>'; return; } keep();
   if (!load()) { after = 'later'; return signIn('Sign in once and Fetch saves this post for you.'); }
   $('later').disabled = $('ready').disabled = true; $('later').textContent = 'Saving…';
   try { await store('draft'); forget(); home('Saved. It is in the list below.'); } catch (e) { if (e.code === 'signed_out') { after = 'later'; return signIn(oops(e)); } if ($('later')) { $('later').disabled = $('ready').disabled = false; $('later').textContent = 'Save for later'; $('am').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; } }
@@ -553,10 +816,10 @@ function signIn(note) {
 }
 
 /* ---------- wiring ---------- */
-$('pick').onchange = () => { const f = [...$('pick').files]; $('pick').value = ''; if (f.length) addPics(f); };
+$('pick').onchange = () => { const f = [...$('pick').files]; $('pick').value = ''; if (!f.length) { wantPhoto = false; return; } if (wantPhoto) { wantPhoto = false; clean(f[0]).then((x) => { P.pics.unshift(x); return setLook('photo'); }).catch(() => { $('picm').innerHTML = '<p class="msg bad">That picture could not be opened. Try a JPG or PNG.</p>'; }); return; } addPics(f); };
 $('pickflyer').onchange = () => { const f = [...$('pickflyer').files]; $('pickflyer').value = ''; if (f.length) flyerFiles(f); };
-{ let sure = 0; $('over').onclick = () => { if (P && (P.body.trim() || P.pics.length) && Date.now() - sure > 4000) { sure = Date.now(); $('over').textContent = 'Press again to clear'; setTimeout(() => { $('over').textContent = 'Start over'; }, 4000); return; } sure = 0; $('over').textContent = 'Start over'; forget(); after = null; home(); }; }
-document.addEventListener('click', (e) => { if (e.target.closest('[data-act=flyer]')) flyer(); });
+{ let sure = 0; $('over').onclick = () => { if (P && (P.body.trim() || all().length) && Date.now() - sure > 4000) { sure = Date.now(); $('over').textContent = 'Press again to clear'; setTimeout(() => { $('over').textContent = 'Start over'; }, 4000); return; } sure = 0; $('over').textContent = 'Start over'; forget(); after = null; home(); }; }
+document.addEventListener('click', (e) => { if (e.target.closest('[data-act=flyer]')) flyer(); if (e.target.closest('[data-act=answers]')) form(P.kind); });
 const zone = () => $('zone') || $('pics');
 document.addEventListener('dragover', (e) => { if (zone() && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); zone().classList.add('drop'); } });
 document.addEventListener('dragleave', (e) => { if (!e.relatedTarget && zone()) zone().classList.remove('drop'); });
