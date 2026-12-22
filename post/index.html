@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/fetch/icons/fetch.svg" type="image/svg+xml">
+<link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
+<meta name="theme-color" content="#23302C">
+<title>Make a post · Peak Pet Supply</title>
+<style>
+  @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-600.woff2") format("woff2");font-weight:600;font-display:swap}
+  :root{
+    --pine:#23302C; --pine-2:#33443E; --rust:#B9532E; --rust-2:#A2472A; --sand:#F4E7D1; --kraft:#C9A77A;
+    --paper:#F8F2E9; --panel:#fff; --wash:#FBF3E8; --ink:#1f2421; --muted:#5d5c55; --line:rgba(31,36,33,.14);
+    --good:#166534; --warn:#7a3e05; --warn-bg:#fff4e0; --bad:#b91c1c; --blue:#1f5fa8;
+    --display:"Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--text);font-size:17px;line-height:1.45;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;min-height:100dvh}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid #D0643C;outline-offset:2px}
+  .top{background:var(--pine);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .top img{display:block;height:27px;width:auto}
+  .top .sep{width:1px;height:26px;background:rgba(244,231,209,.28)}
+  .top b{font-family:var(--display);font-weight:600;font-size:19px;margin-right:auto}
+  .top a,.top button{color:#fff;font-size:15px;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:7px 12px}
+  main{max-width:620px;margin:0 auto;padding:24px 16px calc(48px + env(safe-area-inset-bottom))}
+  main.wide{max-width:1080px}
+  h1{font-family:var(--display);font-weight:600;color:var(--pine);font-size:30px;line-height:1.15}
+  h2{font:600 19px/1.25 var(--display);color:var(--pine)}
+  .lede{color:var(--muted);margin:6px 0 18px}
+  .big{display:flex;width:100%;align-items:center;justify-content:center;gap:14px;border:0;border-radius:18px;background:var(--rust);color:#fff;font:600 24px/1.1 var(--display);padding:26px 18px;text-decoration:none;text-align:center}
+  .big:hover,.big:active{background:var(--rust-2)}
+  .big:disabled{opacity:.55;cursor:default}
+  .big svg{width:32px;height:32px;flex:none}
+  .second{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border:2px solid var(--pine);border-radius:14px;background:none;color:var(--pine);font-weight:600;padding:13px;margin-top:12px;text-align:center;text-decoration:none}
+  .second:hover,.second:active{background:rgba(35,48,44,.07)}
+  .second:disabled{opacity:.5;cursor:default}
+  .link{background:none;border:0;color:var(--pine-2);text-decoration:underline;font-weight:600;font-size:15.5px;padding:6px 0}
+  .msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn)}
+  .msg.bad{background:#fdecec;color:var(--bad)}
+  .msg.good{background:#e8f3ec;color:var(--good)}
+  .msg .link{color:inherit}
+  kbd{font:600 15px/1 var(--text);display:inline-block;background:#fff;border:1px solid rgba(31,36,33,.35);border-bottom-width:3px;border-radius:7px;padding:5px 8px;white-space:nowrap}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .how{list-style:none;display:grid;gap:14px;counter-reset:n;margin-bottom:16px}
+  .how li{counter-increment:n;display:flex;gap:13px;align-items:flex-start;font-size:18px}
+  .how li::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--pine);color:var(--sand);font:600 17px/30px var(--display);text-align:center}
+  .how li>span{padding-top:2px;min-width:0}
+  .how small{display:block;color:var(--muted);font-size:15px}
+  .or{font-size:15.5px;color:var(--muted);text-align:center;margin-top:12px}
+  .drop{outline:3px dashed var(--rust);outline-offset:6px;border-radius:18px}
+  .h{font:600 16px/1.3 var(--text);color:var(--muted);margin:30px 0 0}
+  .list{list-style:none;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .list li+li{border-top:1px solid var(--line)}
+  .list button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:11px 14px}
+  .list button:hover,.list button:active{background:var(--wash)}
+  .list img,.list i{flex:none;width:46px;height:46px;border-radius:9px;object-fit:cover;background:var(--sand)}
+  .list span{flex:1;min-width:0}
+  .list span b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .list small{display:block;color:var(--muted);font-size:14px}
+  /* the editor */
+  .two{display:grid;gap:24px;margin-top:18px}
+  .field label,.lab{display:block;font-weight:600;margin-bottom:6px}
+  textarea{display:block;width:100%;min-height:250px;resize:vertical;font-size:17px;line-height:1.45;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff}
+  .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+  .pics figure{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--sand);border:1px solid var(--line)}
+  .pics img{width:100%;height:100%;object-fit:cover;display:block}
+  .pics figure button{position:absolute;left:6px;right:6px;bottom:6px;border:0;border-radius:8px;background:rgba(35,48,44,.86);color:#fff;font-size:14px;font-weight:600;padding:6px}
+  .pics .add{aspect-ratio:1;border:2px dashed rgba(35,48,44,.45);border-radius:12px;background:none;color:var(--pine);font-weight:600;font-size:15px;line-height:1.25;padding:8px}
+  .pics .add:hover{background:rgba(35,48,44,.05)}
+  .block{margin-top:20px}
+  .linkbox{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .linkbox input{flex:1 1 200px;min-width:0;height:48px;padding:0 12px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff;color:var(--ink)}
+  .linkbox button{border:0;border-radius:12px;background:var(--pine);color:#fff;font-weight:600;padding:0 18px;height:48px}
+  /* the preview: a plain feed card, not a copy of anyone's */
+  .feed{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(31,36,33,.08)}
+  .who{display:flex;gap:10px;align-items:center;padding:13px 15px 0}
+  .who img{width:42px;height:42px;border-radius:50%}
+  .who b{display:block;font-size:16px;line-height:1.25}
+  .who small{color:var(--muted);font-size:13.5px}
+  .words{padding:10px 15px 13px;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+  .words.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;padding-bottom:0;margin-bottom:0}
+  .words a{color:var(--blue);text-decoration:none}
+  .words.empty{color:var(--muted);font-style:italic}
+  .seemore{border:0;background:none;font-weight:600;color:var(--muted);padding:2px 15px 13px;font-size:16px}
+  .seemore:hover{text-decoration:underline}
+  .grid{display:grid;gap:3px;background:#fff}
+  .grid img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+  .grid.g1 img{max-height:560px;object-fit:contain;background:#eee7db}
+  .grid.g2{grid-template-columns:1fr 1fr;aspect-ratio:2/1}
+  .grid.g3{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:3/2}
+  .grid.g3>:first-child{grid-row:1/3}
+  .grid .more{position:relative;min-height:0}
+  .grid .more::after{content:attr(data-n);position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;font:600 28px/1 var(--display)}
+  .note{color:var(--muted);font-size:14.5px;margin-top:9px}
+  .acts{display:grid;gap:0;margin-top:22px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px} .row2>:only-child{grid-column:1/-1}
+  .ticks{list-style:none;display:grid;gap:8px;margin:14px 0 20px;font-size:18px;font-weight:600;color:var(--good)}
+  .ticks li::before{content:"✓ "}
+  .ticks li.no{color:var(--warn)} .ticks li.no::before{content:"! "}
+  .sign{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:8px}
+  .sign .lede{margin-bottom:14px}
+  .sign .go{width:100%;border:0;border-radius:14px;background:var(--rust);color:#fff;font:600 20px/1 var(--display);padding:18px;margin-top:12px}
+  .sign .go:disabled{opacity:.6}
+  .sign label{display:block;font-weight:600;margin:10px 0 5px}
+  .sign input{width:100%;font-size:18px;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff}
+  .sign #otp{font-size:32px;letter-spacing:8px;text-align:center;font-variant-numeric:tabular-nums}
+  .spin{display:flex;align-items:center;gap:12px;color:var(--muted);padding:26px 0}
+  .spin i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(35,48,44,.2);border-top-color:var(--rust);animation:s .8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  @media (min-width:900px){ .two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px} .see{position:sticky;top:20px;align-self:start} textarea{min-height:300px} }
+  .top a,.top button{white-space:nowrap}
+  @media (max-width:480px){ .top:has(#over:not([hidden])) :is(b,.sep){display:none} .top:has(#over:not([hidden])) img{margin-right:auto} }
+  @media (prefers-reduced-motion:reduce){.spin i{animation-duration:3s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/fetch/brand/fetch-wordmark-sand.svg" width="62" height="27" alt="Fetch"><span class="sep" aria-hidden="true"></span>
+  <b>Make a post</b><button type="button" id="over" hidden>Start over</button><a href="/fetch/">Fetch home</a>
+</header>
+<main id="main"></main>
+<p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<input type="file" id="pick" accept="image/*" multiple hidden>
+<input type="file" id="pickflyer" accept="application/pdf,image/*" multiple hidden>
+<script>
+/* Fetch Post, step 1: a Google Doc in, a clean Facebook post out. Written by build-post-page.py from Post.src.html.
+   Making a post needs no sign-in: the words and pictures are worked on in this browser. Signing in (the same sign-in as
+   the Order Desk) adds the saved list. Fetch never posts anything by itself: a person pastes it and presses Post. */
+const CFG = {"supabaseUrl": "https://vhxxplrppbwlyenlacdx.supabase.co", "anonKey": "sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa", "storeTz": "America/Denver"};
+const API = CFG.supabaseUrl.replace(/\/$/, ''), FN = API + '/functions/v1/fetch-post', CODES = API + '/functions/v1/fetch-scan', SKEY = 'astro-desk-session-v1', STORE = 'peakpetsupply@gmail.com';
+const FACEBOOK = 'https://www.facebook.com/profile.php?id=61583868833690', NEXTDOOR = 'https://nextdoor.com/pages/peak-pet-supply-black-hawk-co/';
+const $ = (id) => document.getElementById(id), main = $('main');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const MAC = /Mac|iPhone|iPad/.test(navigator.platform || ''), TOUCH = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;
+const key = (k) => '<kbd>' + (MAC ? '⌘ ' : 'Ctrl + ') + k + '</kbd>';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+/* ---------- signed in: the same sign-in, kept the same way, as the Order Desk ---------- */
+let mem = null;
+const load = () => { try { const s = localStorage.getItem(SKEY); return s ? JSON.parse(s) : mem; } catch (e) { return mem; } };
+const save = (s) => { mem = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} };
+class Refused extends Error {}
+const offline = () => Object.assign(new Error('offline'), { code: 'offline' });
+async function auth(path, body) {
+  let r; try { r = await fetch(API + '/auth/v1/' + path, { method: 'POST', headers: { apikey: CFG.anonKey, 'content-type': 'application/json' }, body: JSON.stringify(body) }); } catch (e) { throw offline(); }
+  const j = await r.json().catch(() => ({}));
+  if (r.ok && j.access_token) { const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email: j.user && j.user.email }; save(s); return s; }
+  if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) throw new Refused(j.error_description || j.msg || 'no');
+  throw offline();
+}
+const due = (s) => s.expires_at - Date.now() / 1000 < 300;
+async function renew() {
+  const run = async () => { const s = load(); if (!s || !due(s)) return s; return auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }); };
+  try { if (navigator.locks && navigator.locks.request) return await navigator.locks.request('fetch-desk-renew', run); } catch (e) { if (e instanceof Refused || e.code === 'offline') throw e; }
+  return run();
+}
+async function token() {
+  const s = load(); if (!s) return null; if (!due(s)) return s.access_token;
+  try { const n = await renew(); return n ? n.access_token : null; }
+  catch (e) {
+    if (e instanceof Refused) { const now = load(); if (now && now.refresh_token !== s.refresh_token && !due(now)) return now.access_token; save(null); return null; }
+    if (s.expires_at - Date.now() / 1000 > 5) return s.access_token; throw e;
+  }
+}
+async function call(q, opt = {}) {   // opt: {json} posts JSON, {file} posts a picture, {raw} hands back the answer's bytes
+  for (let i = 0; ; i++) {
+    const t = await token(); if (!t) throw Object.assign(new Error('signed out'), { code: 'signed_out' });
+    const post = opt.json || opt.file; let r;
+    try { r = await fetch(FN + (q ? '?' + new URLSearchParams(q) : ''), { method: post ? 'POST' : 'GET', headers: Object.assign({ Authorization: 'Bearer ' + t, apikey: CFG.anonKey }, post ? { 'content-type': opt.file ? opt.file.type : 'application/json' } : {}), body: opt.file || (opt.json && JSON.stringify(opt.json)) || undefined }); } catch (e) { throw offline(); }
+    if (r.status === 401) { const s = load(); if (i === 0 && s) { if (s.access_token === t) { s.expires_at = 0; save(s); } continue; } save(null); throw Object.assign(new Error('signed out'), { code: 'signed_out' }); }
+    if (r.ok && opt.raw) return r.blob();
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), { code: j.error, email: j.email });
+    return j;
+  }
+}
+const oops = (e) => e.code === 'offline' ? 'No internet right now. Your post is still here. Try again in a minute.'
+  : e.code === 'signed_out' ? 'You got signed out. Your post is still here.'
+  : e.code === 'not_on_desk' ? 'This sign-in (' + (e.email || 'your email') + ') is not on the store list. Ask Casey to add it.'
+  : 'That did not work. Your post is still here. Try again, and tell Casey if it keeps happening.';
+
+/* ---------- a Google Doc's copy, turned into plain words that read well on Facebook ----------
+   Google copies a doc as HTML: paragraphs with no gap between them, blank lines as a lone <br>, sublists beside (not in) their item. */
+const BLOCK = 'p,div,h1,h2,h3,h4,h5,h6,ul,ol,table,blockquote,pre,hr';
+const DOCLINK = /^https:\/\/docs\.google\.com\/document\/(?:u\/\d+\/)?d\/([\w-]{20,})\S*$/;
+function realUrl(h) { try { const u = new URL(h); if (/(^|\.)google\.com$/.test(u.hostname) && u.pathname === '/url' && u.searchParams.get('q')) return u.searchParams.get('q'); } catch (e) {} return h; }
+function fromHtml(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html'), out = [], imgs = []; let tables = 0;
+  const pt = (el, k) => { const v = (el.style && el.style[k]) || ''; return /pt$/.test(v) ? parseFloat(v) : /px$/.test(v) ? parseFloat(v) * .75 : 0; };
+  const tidy = (s) => s.replace(/\u00a0/g, ' ').replace(/[\u200b\ufeff]/g, '').replace(/\u000b/g, '\n').replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n');
+  const picture = (im) => {
+    if (/checkbox/i.test(im.getAttribute('aria-roledescription') || '')) return;
+    const w = parseFloat(im.getAttribute('width') || im.style.width) || 0, h = parseFloat(im.getAttribute('height') || im.style.height) || 0;
+    if ((w && w < 30) || (h && h < 30)) return;
+    const s = im.getAttribute('src') || ''; if (/^(https:|data:image\/)/i.test(s) && !imgs.includes(s)) imgs.push(s);
+  };
+  function inline(n) {
+    if (n.nodeType === 3) return n.nodeValue.replace(/[\r\n]+/g, ' ');
+    if (n.nodeType !== 1 || /^(STYLE|SCRIPT|TITLE|META|LINK|HEAD)$/.test(n.tagName)) return '';
+    if (n.tagName === 'BR') return '\n';
+    if (n.tagName === 'IMG') { picture(n); return ''; }
+    let t = ''; n.childNodes.forEach((c) => { t += inline(c); });
+    if (n.tagName === 'A') {
+      const h = realUrl(n.getAttribute('href') || ''), shown = t.trim();
+      if (/^#(cmnt|ftnt)/.test(h)) return '';                                             // a comment or footnote mark
+      if (/^https?:/i.test(h) && shown) {
+        const bare = (s) => s.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '').toLowerCase();
+        if (bare(shown) === bare(h)) return /^https?:/i.test(shown) ? t : h;
+        return t.replace(/\s+$/, '') + ': ' + h + (/\s$/.test(t) ? ' ' : '');
+      }
+    }
+    return t;
+  }
+  const heavy = (el) => { const s = [...el.querySelectorAll('span,b,strong')].filter((x) => x.textContent.trim() && !x.querySelector('span,b,strong')); return s.length > 0 && s.every((x) => /^(B|STRONG)$/.test(x.tagName) || parseInt(x.style.fontWeight, 10) >= 600 || x.style.fontWeight === 'bold'); };
+  const put = (b) => { b.text = tidy(b.text).trim(); if (b.text) out.push(b); else if (b.t === 'p' || b.t === 'h') out.push({ t: 'blank' }); };
+  const mark = (style, n) => /alpha|latin/.test(style) ? String.fromCharCode(96 + ((n - 1) % 26) + 1) + '.' : /roman/.test(style) ? ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x'][(n - 1) % 10] + '.' : n + '.';
+  function list(el, depth) {
+    let n = parseInt(el.getAttribute('start'), 10) || 1;
+    [...el.children].forEach((li) => {
+      if (/^(UL|OL)$/.test(li.tagName)) return list(li, depth + 1);
+      if (li.tagName !== 'LI') return;
+      const subs = [...li.querySelectorAll('ul,ol')].filter((s) => s.parentElement.closest('li') === li); subs.forEach((s) => s.remove());
+      const box = li.getAttribute('role') === 'checkbox', text = tidy(inline(li)).trim().replace(/\n+/g, '\n');
+      if (text) { put({ t: 'li', text: (box ? (li.getAttribute('aria-checked') === 'true' ? '✓' : '•') : el.tagName === 'OL' ? mark(li.style.listStyleType || '', n) : depth ? '–' : '•') + ' ' + text }); n++; }
+      subs.forEach((s) => list(s, depth + 1));
+    });
+  }
+  function table(el) {
+    const rows = [...el.rows]; if (rows.length === 1 && rows[0].cells.length === 1) return blocks(rows[0].cells[0]);   // a box around words, not a table
+    tables++;
+    rows.forEach((r) => {
+      const c = [...r.cells].map((x) => { const b = [...x.querySelectorAll('p,li')]; return tidy(b.length ? b.map(inline).join(' ') : inline(x)).replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+      if (c.length) put({ t: 'row', text: c.length === 2 ? c[0].replace(/:$/, '') + ': ' + c[1] : c.join(' · ') });
+    });
+  }
+  function blocks(root) {
+    let run = ''; const flush = () => { if (run.trim()) put({ t: 'p', text: run }); run = ''; };
+    root.childNodes.forEach((n) => {
+      if (n.nodeType === 3) { run += n.nodeValue.replace(/[\r\n]+/g, ' '); return; }
+      if (n.nodeType !== 1 || /^(STYLE|SCRIPT|TITLE|META|LINK|HEAD)$/.test(n.tagName)) return;
+      const T = n.tagName;
+      if (T === 'BR') { if (run.trim()) run += '\n'; else { run = ''; out.push({ t: 'blank' }); } return; }
+      if (T === 'HR') { flush(); out.push({ t: 'blank' }); return; }
+      if (T === 'UL' || T === 'OL') { flush(); list(n, 0); return; }
+      if (T === 'TABLE') { flush(); table(n); return; }
+      if (/^H[1-6]$/.test(T)) { flush(); put({ t: 'h', text: inline(n) }); return; }
+      if (/^(P|DIV|BLOCKQUOTE|PRE|SECTION|ARTICLE)$/.test(T)) {
+        flush(); if (n.querySelector(BLOCK)) return blocks(n);
+        const before = imgs.length, text = inline(n); if (!text.trim() && imgs.length > before) return;                 // a picture on its own line
+        put({ t: text.trim().length < 80 && heavy(n) ? 'h' : 'p', text, mt: pt(n, 'marginTop'), mb: pt(n, 'marginBottom') }); return;
+      }
+      if (n.querySelector(BLOCK)) { flush(); blocks(n); return; }                            // Google wraps the whole copy in one <b>
+      run += inline(n);
+    });
+    flush();
+  }
+  blocks(doc.body);
+  let text = '', prev = null, gap = false, first = null;
+  for (const b of out) {
+    if (b.t === 'blank') { gap = true; continue; }
+    if (prev) {
+      const short = (x) => x.text.length < 70, tight = (b.t === 'li' && prev.t !== 'row') || (b.t === 'row' && prev.t === 'row') || (b.t !== 'h' && prev.t === 'h' && prev !== first);   // the title gets room, a small heading sits on its words
+      const loose = gap ? !(b.t === 'li' && prev.t === 'li') : tight ? false : b.t === 'p' && prev.t === 'p' ? (prev.mb || 0) + (b.mt || 0) >= 5 || !(short(prev) && short(b)) : true;
+      text += loose ? '\n\n' : '\n';
+    }
+    text += b.text; prev = b; first = first || b; gap = false;
+  }
+  return { text: text.replace(/\n{3,}/g, '\n\n').trim(), imgs, tables };
+}
+const fromText = (t) => t.replace(/\r\n?/g, '\n').replace(/\u000b/g, '\n').replace(/\u00a0/g, ' ').replace(/^[ \t]*[*●○■][ \t]+/gm, '• ').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+function shorten(body, link) {
+  const parts = body.split(/\n\n+/); let out = parts.shift();
+  while (parts.length && out.length < 220 && (out + parts[0]).length < 480) out += '\n\n' + parts.shift();
+  if (out.length > 520) out = out.slice(0, 480).replace(/\s+\S*$/, '') + '…';
+  return out + '\n\nRead the whole thing: ' + link;
+}
+
+/* ---------- pictures ---------- */
+const MAXPICS = 10;
+async function clean(blob) {   // right way up, a sensible size, and no hidden location from the phone
+  let bmp; try { bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch (e) { bmp = await createImageBitmap(blob); }
+  const r = Math.min(1, 2048 / Math.max(bmp.width, bmp.height)), cv = document.createElement('canvas'); cv.width = Math.max(1, Math.round(bmp.width * r)); cv.height = Math.max(1, Math.round(bmp.height * r));
+  const cx = cv.getContext('2d'); const as = (t, q) => new Promise((ok) => cv.toBlob(ok, t, q));
+  if (/png|gif|webp/.test(blob.type)) { cx.drawImage(bmp, 0, 0, cv.width, cv.height); const p = await as('image/png'); if (p.size < 3e6) return wrap(p, cv); cx.clearRect(0, 0, cv.width, cv.height); }
+  cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+  return wrap(await as('image/jpeg', .92), cv);
+}
+const wrap = (blob, cv) => ({ blob, w: cv.width, h: cv.height, url: URL.createObjectURL(blob) });
+async function pictureFrom(src) {
+  if (/^data:/i.test(src)) return clean(await (await fetch(src)).blob());
+  try { const r = await fetch(src, { credentials: 'omit', referrerPolicy: 'no-referrer' }); if (r.ok) return await clean(await r.blob()); } catch (e) {}
+  if (!load()) throw new Error('no'); return clean(await call({ pic: src }, { raw: true }));   // Google would not hand it to the page: ask Fetch's server
+}
+let pdf = null;
+async function pagesOf(file, say) {
+  if (!pdf) { pdf = await import(new URL('lib/pdf.min.mjs', location.href).href); pdf.GlobalWorkerOptions.workerSrc = new URL('lib/pdf.worker.min.mjs', location.href).href; }
+  const job = pdf.getDocument({ data: await file.arrayBuffer() }), d = await job.promise, out = [], n = Math.min(d.numPages, MAXPICS);
+  for (let i = 1; i <= n; i++) {
+    say('Making a picture of page ' + i + ' of ' + n + '…');
+    const pg = await d.getPage(i), v1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 1800 / Math.max(v1.width, v1.height) }), cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    await pg.render({ canvas: cv, canvasContext: cv.getContext('2d'), viewport: vp, background: '#fff' }).promise;
+    out.push(wrap(await new Promise((ok) => cv.toBlob(ok, 'image/png')), cv));
+  }
+  const more = d.numPages - n; await job.destroy(); return { pics: out, more };
+}
+
+/* ---------- the post being made ---------- */
+let P = null, seq = 0; const DKEY = 'fetch-post-draft';
+const fresh = (o) => Object.assign({ id: null, body: '', pics: [], source: 'blank', notes: [], whole: null, status: 'draft' }, o);
+const keep = () => { try { P && P.body.trim() ? localStorage.setItem(DKEY, JSON.stringify({ id: P.id, body: P.body, n: P.pics.length, at: Date.now() })) : localStorage.removeItem(DKEY); } catch (e) {} };
+const kept = () => { try { const d = JSON.parse(localStorage.getItem(DKEY)); return d && Date.now() - d.at < 4 * 86400000 ? d : null; } catch (e) { return null; } };
+const forget = () => { try { localStorage.removeItem(DKEY); } catch (e) {} };
+function show(html, wide, over) { main.className = wide ? 'wide' : ''; main.innerHTML = html; $('over').hidden = !over; window.scrollTo(0, 0); }
+const spin = (t) => show('<div class="spin" role="status"><i></i><span id="spint">' + esc(t) + '</span></div>');
+const tell = (t) => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = t; }, 30); };
+const firstLine = (s) => (s.split('\n').find((l) => l.trim()) || '').trim();
+const day = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: CFG.storeTz || 'America/Denver' });
+
+function home(note, bad) {
+  P = null; const n = ++seq, d = kept();
+  show('<h1>Put a Google Doc on Facebook</h1><p class="lede">Copy your doc and Fetch turns it into a post.</p>'
+    + (note ? '<p class="msg' + (bad ? ' bad' : '') + '" role="status" style="margin:0 0 16px">' + note + '</p>' : '')
+    + '<div class="card" id="zone"><ol class="how"><li><span>' + (TOUCH ? 'Open your Google Doc. Press and hold a word, tap <b>Select all</b>, then <b>Copy</b>.' : 'In your Google Doc, press ' + key('A') + ' then ' + key('C')) + '</span></li><li><span>Come back here and press the button</span></li></ol>'
+    + '<button class="big" type="button" id="paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M8 12h8M8 16h5"/></svg>Paste my doc</button>'
+    + (TOUCH ? '' : '<p class="or">or just press ' + key('V') + '</p>') + '</div>'
+    + (d ? '<button class="second" type="button" id="goon"><span>Keep going with your last post<br><small style="font-weight:400">' + esc(firstLine(d.body).slice(0, 60)) + '</small></span></button>' : '')
+    + '<button class="second" type="button" id="flyer">It’s a flyer or a price list</button><button class="second" type="button" id="blank">Start with an empty post</button><div id="past"></div>');
+  $('paste').onclick = pasteButton; $('flyer').onclick = flyer; $('blank').onclick = () => { P = fresh(); editor(); };
+  if (d) $('goon').onclick = () => { P = fresh({ id: d.id, body: d.body, notes: d.n ? ['The pictures did not stay. Add them again below.'] : [] }); editor(); };
+  past(n);
+}
+async function past(n) {
+  const el = $('past'); if (!load()) { el.innerHTML = '<p class="or" style="margin-top:26px"><button type="button" class="link" id="si">Sign in</button> to save posts and see past ones. You can make a post without it.</p>'; $('si').onclick = () => signIn(); return; }
+  try {
+    const j = await call(); if (n !== seq || !$('past')) return; if (!j.posts.length) return;
+    const row = (p, i) => '<li><button type="button" data-post="' + i + '">' + (p.pics[0] ? '<img src="' + esc(p.pics[0].url) + '" alt="">' : '<i></i>') + '<span><b>' + esc(firstLine(p.body) || 'Pictures only') + '</b><small>' + (p.status === 'posted' ? 'Posted ' + day(p.posted_at) : 'Saved ' + day(p.updated_at) + ', not posted yet') + '</small></span></button></li>';
+    const rows = j.posts.map(row), dr = rows.filter((r, i) => j.posts[i].status !== 'posted'), po = rows.filter((r, i) => j.posts[i].status === 'posted');
+    $('past').innerHTML = (dr.length ? '<h2 class="h">Saved for later</h2><ul class="list">' + dr.join('') + '</ul>' : '') + (po.length ? '<h2 class="h">Posted</h2><ul class="list">' + po.join('') + '</ul>' : '');
+    $('past').querySelectorAll('[data-post]').forEach((b) => { b.onclick = () => reopen(j.posts[+b.dataset.post]); });
+  } catch (e) { if (n !== seq || !$('past')) return; if (e.code === 'signed_out') return past(n); $('past').innerHTML = '<p class="or" style="margin-top:26px">Past posts did not load. You can still make a new one.</p>'; }
+}
+async function reopen(p) {
+  spin('Opening it…'); const pics = []; let lost = 0;
+  for (const x of p.pics) { try { const r = await fetch(x.url); if (!r.ok) throw 0; const w = await clean(await r.blob()); w.path = x.path; pics.push(w); } catch (e) { lost++; } }
+  P = fresh({ id: p.status === 'posted' ? null : p.id, body: p.body, pics, source: p.source, notes: (p.status === 'posted' ? ['You posted this on ' + day(p.posted_at) + '. This is a fresh copy.'] : []).concat(lost ? [plural(lost, 'picture') + ' did not load. Add ' + (lost === 1 ? 'it' : 'them') + ' again below.'] : []) }); editor();
+}
+
+/* ---------- getting the doc in ---------- */
+async function pasteButton() {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.read) throw new Error('old');
+    const items = await navigator.clipboard.read(); let html = '', text = ''; const files = [];
+    for (const it of items) { if (it.types.includes('text/html')) html += await (await it.getType('text/html')).text(); if (it.types.includes('text/plain')) text += await (await it.getType('text/plain')).text(); const im = it.types.find((t) => t.startsWith('image/')); if (im && !html) files.push(await it.getType(im)); }
+    take(html, text, files);
+  } catch (e) { home((e && e.name === 'NotAllowedError' ? 'The browser kept Fetch from reading the copy. ' : '') + (TOUCH ? 'Tap <b>Start with an empty post</b>, then press and hold in the box and tap Paste.' : 'Press ' + key('V') + ' on this page instead.')); }
+}
+document.addEventListener('paste', (e) => {
+  const c = e.clipboardData; if (!c) return; const files = [...c.files].filter((f) => /^image\/|pdf$/.test(f.type)), inBox = e.target && e.target.closest && e.target.closest('textarea,input');
+  if ($('words')) {   // in the editor: a doc pasted in an empty box is a doc, pictures are added, anything else is typing
+    if (files.length && !c.getData('text/plain')) { e.preventDefault(); return addPics(files); }
+    if (inBox && e.target.id === 'words' && !e.target.value.trim() && c.getData('text/html')) { e.preventDefault(); return take(c.getData('text/html'), c.getData('text/plain'), []); }
+    return;
+  }
+  if (inBox || !$('paste')) return; e.preventDefault(); take(c.getData('text/html'), c.getData('text/plain'), files);
+});
+async function take(html, text, files) {
+  const t = (text || '').trim(), only = t.match(DOCLINK);
+  if (only) return readLink(only[1]);
+  if (/^https:\/\/(docs|drive)\.google\.com\/\S+$/.test(t)) return home('That is a link, not the doc’s words. Open the doc, copy what is in it and paste it here.');
+  if (!html && !t) return files.length ? flyerFiles(files) : home('Nothing was copied yet. In your doc, ' + (TOUCH ? 'select all and copy, then try again.' : 'press ' + key('A') + ' then ' + key('C') + ' and try again.'));
+  const d = html ? fromHtml(html) : { text: '', imgs: [], tables: 0 }; if (!d.text && t) d.text = fromText(t);
+  await build(d, P && !P.body.trim() ? P : null);
+}
+async function build(d, into) {
+  const n = ++seq; let missed = 0; const pics = into ? into.pics.slice() : [], notes = [];
+  if (d.imgs.length) {
+    spin('Bringing over ' + plural(Math.min(d.imgs.length, MAXPICS), 'picture') + '…');
+    for (const s of d.imgs.slice(0, MAXPICS - pics.length)) { try { pics.push(await pictureFrom(s)); } catch (e) { missed++; } }
+    if (n !== seq) return;
+  }
+  if (missed) notes.push(plural(missed, 'picture') + ' could not come along. Add ' + (missed === 1 ? 'it' : 'them') + ' below.');
+  if (d.tables) notes.push('Your doc has a table. Facebook has no tables, so each row became a line. If it reads badly, use <button type="button" class="link" data-act="flyer">a picture of the page</button> instead.');
+  P = fresh({ id: into ? into.id : null, body: d.text, pics, notes, source: 'doc' }); keep(); editor();
+}
+async function readLink(id) {
+  const plain = 'That is the doc’s link. ' + (TOUCH ? 'Open the doc, select all, copy and paste that here.' : 'In the doc, press ' + key('A') + ' then ' + key('C') + ' and paste that here.');
+  if (!load()) return home(plain);
+  spin('Reading the doc…');
+  try { const j = await call({ read: id }); const d = fromHtml(j.html); if (!d.text && !d.imgs.length) return home('That doc looks empty.'); await build(d); }
+  catch (e) { home(e.code === 'private' ? 'Fetch can’t open that doc because it is private. ' + plain.replace('That is the doc’s link. ', '') : plain); }
+}
+function flyer() {
+  show('<h1>Post it as a picture</h1><p class="lede">Best when the layout matters: flyers, price lists and charts.</p><div class="card" id="zone"><ol class="how">'
+    + '<li><span>In your Google Doc, click <b>File</b>, then <b>Download</b>, then <b>PDF Document</b></span></li><li><span>Press the button and pick that file<small>It will be the newest one in Downloads. A picture works too.</small></span></li></ol>'
+    + '<button class="big" type="button" id="getf">Pick the file</button>' + (TOUCH ? '' : '<p class="or">or drag it onto this page</p>') + '</div>' + (P ? '<button class="second" type="button" id="back">Back to the post</button>' : ''), false, true);
+  $('getf').onclick = () => $('pickflyer').click(); if (P) $('back').onclick = editor;
+}
+async function flyerFiles(files) {
+  const n = ++seq, old = P, pics = old ? old.pics.slice() : [], notes = []; let bad = 0, more = 0; spin('Opening it…');
+  for (const f of files) {
+    if (pics.length >= MAXPICS) break;
+    try { if (/pdf$/.test(f.type) || /\.pdf$/i.test(f.name || '')) { const r = await pagesOf(f, (t) => { if ($('spint')) $('spint').textContent = t; }); pics.push(...r.pics); more += r.more; } else pics.push(await clean(f)); } catch (e) { bad++; }
+  }
+  if (n !== seq) return; if (bad && pics.length === (old ? old.pics.length : 0)) { const t = 'Fetch could not open that file. Try a PDF, JPG or PNG.'; if (old) { old.notes = [t]; return editor(); } return home(t, true); }
+  if (bad) notes.push(plural(bad, 'file') + ' could not be opened.'); if (more || pics.length > MAXPICS) notes.push('Only the first ' + MAXPICS + ' pages were used.');
+  P = fresh({ id: old && old.id, body: old ? old.body : '', pics: pics.slice(0, MAXPICS), notes, source: 'flyer' }); editor();
+}
+async function addPics(files) {
+  const btn = $('addp'); if (btn) { btn.disabled = true; btn.textContent = 'Adding…'; } let bad = 0, full = false; const mine = P;
+  for (const f of files) { if (P.pics.length >= MAXPICS) { full = true; break; } try { if (/pdf$/.test(f.type)) P.pics.push(...(await pagesOf(f, () => {})).pics.slice(0, MAXPICS - P.pics.length)); else P.pics.push(await clean(f)); } catch (e) { bad++; } }
+  if (P !== mine || !$('words')) return; keep(); drawPics(); preview();
+  $('picm').innerHTML = bad ? '<p class="msg bad">' + plural(bad, 'picture') + ' could not be opened. Try a JPG or PNG.</p>' : full ? '<p class="msg">' + MAXPICS + ' pictures is the most.</p>' : '';
+}
+
+/* ---------- check it ---------- */
+const URLS = /https?:\/\/[^\s<>"]+[^\s<>".,;:!?)\]]/g;
+const linked = (t) => { let out = '', i = 0; for (const m of t.matchAll(URLS)) { out += esc(t.slice(i, m.index)) + '<a>' + esc(m[0]) + '</a>'; i = m.index + m[0].length; } return out + esc(t.slice(i)); };
+function editor() {
+  ++seq; opened = false;
+  show('<h1>Check your post</h1><p class="lede">Change anything you like. Nothing goes up until you put it up.</p>'
+    + P.notes.map((t) => '<p class="msg" style="max-width:760px">' + t + '</p>').join('')
+    + '<div class="two"><div><div class="field"><label for="words">The words</label><textarea id="words" spellcheck="true" placeholder="What’s happening, when and how much?"></textarea></div><div id="long"></div>'
+    + '<div class="block"><p class="lab" id="picl">Pictures</p><div class="pics" id="pics" role="group" aria-labelledby="picl"></div><div id="picm"></div></div></div>'
+    + '<div class="see"><p class="lab">About how it will look</p><div class="feed"><div class="who"><img src="img/peak.png" alt="" width="42" height="42"><span><b>Peak Pet Supply</b><small>Just now</small></span></div><div class="words" id="pv"></div><button type="button" class="seemore" id="sm" hidden>See more</button><div id="pg"></div></div>'
+    + '<p class="note" id="cutn" hidden>People see the first few lines, then “See more”. Put the best part first.</p></div></div>'
+    + '<div class="acts"><button class="big" type="button" id="ready">Get it ready for Facebook</button><div class="row2"><button class="second" type="button" id="later">Save for later</button><button class="second" type="button" id="nd">Put it on Nextdoor</button></div><div id="am"></div>' + (P.id ? '<button type="button" class="link" id="del" style="justify-self:start;margin-top:10px">Delete this saved post</button>' : '') + '</div>', true, true);
+  $('words').value = P.body; let w;
+  $('words').oninput = () => { P.body = $('words').value; clearTimeout(w); w = setTimeout(() => { if (P && $('words')) { keep(); preview(); } }, 120); };
+  $('ready').onclick = () => { P.body = $('words').value; ready(); }; $('later').onclick = later; $('nd').onclick = () => { P.body = $('words').value; nextdoor(); };
+  if ($('del')) { let sure = false; $('del').onclick = async () => { if (!sure) { sure = true; $('del').textContent = 'Press again to delete it'; return; } $('del').disabled = true; try { await call(null, { json: { action: 'delete', id: P.id } }); forget(); home('Deleted.'); } catch (e) { $('am').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; $('del').disabled = false; } }; }
+  drawPics(); preview(); tell('Your post is ready to check.');
+}
+function drawPics() {
+  $('pics').innerHTML = P.pics.map((p, i) => '<figure><img src="' + p.url + '" alt="Picture ' + (i + 1) + '"><button type="button" data-rm="' + i + '" aria-label="Remove picture ' + (i + 1) + '">Remove</button></figure>').join('') + (P.pics.length < MAXPICS ? '<button type="button" class="add" id="addp">+ Add ' + (P.pics.length ? 'more' : 'pictures') + '</button>' : '');
+  $('pics').querySelectorAll('[data-rm]').forEach((b) => { b.onclick = () => { const [x] = P.pics.splice(+b.dataset.rm, 1); URL.revokeObjectURL(x.url); $('picm').innerHTML = ''; keep(); drawPics(); preview(); }; });
+  if ($('addp')) $('addp').onclick = () => $('pick').click();
+}
+let opened = false;
+function preview() {
+  const t = P.body.trim(), pv = $('pv'); pv.className = 'words' + (t ? '' : ' empty'); pv.innerHTML = t ? linked(t) : 'Your words show up here.';
+  pv.classList.add('cut'); const cut = t && pv.scrollHeight > pv.clientHeight + 2; if (!cut || opened) pv.classList.remove('cut');
+  $('sm').hidden = !cut || opened; $('cutn').hidden = !cut; $('sm').onclick = () => { opened = true; preview(); };
+  const g = P.pics, n = g.length; $('pg').innerHTML = !n ? '' : '<div class="grid g' + Math.min(n, 3) + '">' + g.slice(0, 3).map((p, i) => n > 3 && i === 2 ? '<div class="more" data-n="+' + (n - 3) + '"><img src="' + p.url + '" alt=""></div>' : '<img src="' + p.url + '" alt="">').join('') + '</div>';
+  longOne(t);
+}
+function longOne(t) {
+  const el = $('long'); if (P.whole) { if (!$('undo')) { el.innerHTML = '<p class="msg good">Shortened, with a link to the doc. <button type="button" class="link" id="undo">Put the whole thing back</button></p>'; $('undo').onclick = () => { P.body = P.whole; P.whole = null; $('words').value = P.body; el.innerHTML = ''; keep(); preview(); }; } return; }
+  if (t.length < 1500) { if (!$('dl')) el.innerHTML = ''; return; } if (el.firstChild) return;
+  el.innerHTML = '<div class="msg">This is a long one. You can post it whole, or post the start with a link to the doc.<div class="linkbox"><input id="dl" type="url" placeholder="Paste the doc’s link" aria-label="The doc’s link"><button type="button" id="dlb">Make it short</button></div><p id="dlm" role="status"></p></div>';
+  $('dlb').onclick = async () => {
+    const m = $('dl').value.trim().match(DOCLINK), say = (h) => { $('dlm').innerHTML = h; $('dlm').style.marginTop = h ? '10px' : 0; };
+    if (!m) return say('That does not look like a Google Doc link. In the doc, copy the address at the top of the browser.');
+    const go = () => { P.whole = P.body; P.body = shorten(P.body, 'https://docs.google.com/document/d/' + m[1] + '/view'); $('words').value = P.body; el.innerHTML = ''; keep(); preview(); };
+    if (!load()) { say('Customers can only open it if it is shared. In the doc: <b>Share</b>, then <b>General access</b>, then <b>Anyone with the link</b>. <button type="button" class="link" id="dlgo">It’s shared, go on</button>'); $('dlgo').onclick = go; return; }
+    $('dlb').disabled = true; say('Checking that customers can open it…');
+    try { const j = await call({ check: m[1] }); if (j.state === 'open') return go(); say(j.state === 'missing' ? 'Google can’t find that doc. Check the link.' : 'That doc is still private, so customers can’t open it. In the doc: <b>Share</b>, then <b>General access</b>, then <b>Anyone with the link</b>. Leave it on Viewer. Then press the button again.'); }
+    catch (e) { say(esc(oops(e)) + ' <button type="button" class="link" id="dlgo">Use the link anyway</button>'); $('dlgo').onclick = go; } finally { if ($('dlb')) $('dlb').disabled = false; }
+  };
+}
+
+/* ---------- hand it over ---------- */
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;left:0;top:0;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
+}
+let stamp = '';
+const files = () => P.pics.map((p, i) => new File([p.blob], 'Peak post ' + stamp + ' ' + (i + 1) + (p.blob.type === 'image/png' ? '.png' : '.jpg'), { type: p.blob.type }));
+const sheet = () => TOUCH && navigator.canShare && navigator.canShare({ files: files() });
+async function savePics() {
+  const fs = files(); if (sheet()) { try { await navigator.share({ files: fs }); return true; } catch (e) { return false; } }
+  for (const f of fs) { const a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); await new Promise((ok) => setTimeout(ok, 350)); }
+  return true;
+}
+function newStamp() { const d = new Date(), h = d.getHours(); stamp = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + ((h % 12) || 12) + String(d.getMinutes()).padStart(2, '0') + (h < 12 ? 'am' : 'pm'); }
+async function ready() {
+  if (!P.body.trim() && !P.pics.length) { $('am').innerHTML = '<p class="msg">There is nothing to post yet. Type a few words or add a picture.</p>'; return $('words').focus(); }
+  ++seq; keep(); newStamp(); const words = P.body.trim(), n = P.pics.length, byHand = n > 0 && sheet(), copied = words ? await copy(words) : null; if (n && !byHand) savePics();
+  const tap = TOUCH ? 'Tap' : 'Click', paste = TOUCH ? 'press and hold, then tap <b>Paste</b>' : 'press ' + key('V');
+  show('<h1>Ready for Facebook</h1><ul class="ticks">' + (words ? copied ? '<li>The words are copied</li>' : '<li class="no">The browser blocked the copy. Press “Copy the words again” below.</li>' : '') + (n && !byHand ? '<li>' + plural(n, 'picture') + ' saved in Downloads</li>' : '') + '</ul>'
+    + (byHand ? '<button class="second" type="button" id="sp" style="margin:0 0 16px">Save ' + (n === 1 ? 'the picture' : 'the ' + n + ' pictures') + ' to this phone</button>' : '')
+    + '<div class="card"><ol class="how"><li><span>Open Facebook with the button below<small>If it says <b>Switch Now</b>, press that first. It means you will post as the store.</small></span></li>'
+    + '<li><span>' + tap + ' <b>What’s on your mind?</b>' + (words ? ' and ' + paste : '') + '</span></li>'
+    + (n ? '<li><span>' + tap + ' <b>Photo/video</b> and pick ' + (n === 1 ? 'the picture' : 'the ' + n + ' pictures') + (byHand ? '' : '<small>In Downloads, named “Peak post ' + esc(stamp) + '”' + (n > 1 && !TOUCH ? '. Hold ' + (MAC ? '⌘' : 'Ctrl') + ' to pick more than one.' : '') + '</small>') + '</span></li>' : '')
+    + '<li><span>Press <b>Post</b></span></li></ol><a class="big" id="fb" href="' + FACEBOOK + '" target="_blank" rel="noopener">Open Facebook</a></div>'
+    + '<div class="row2">' + (words ? '<button class="second" type="button" id="cw">Copy the words again</button>' : '') + (n && !byHand ? '<button class="second" type="button" id="sp">Save the pictures again</button>' : '') + '</div><div id="rm" role="status"></div>'
+    + '<div class="card" style="margin-top:22px"><h2>Did it go up?</h2><div class="row2"><button class="second" type="button" id="yes">Yes, it’s up</button><button class="second" type="button" id="back">Back to the post</button></div><button class="second" type="button" id="nd2">Put it on Nextdoor too</button><div id="ym"></div></div>', false, true);
+  if ($('cw')) $('cw').onclick = async () => { $('rm').innerHTML = await copy(words) ? '<p class="msg good">Copied.</p>' : '<p class="msg bad">The browser won’t let Fetch copy. Go back to the post, select the words and copy them yourself.</p>'; };
+  if ($('sp')) $('sp').onclick = async () => { await savePics(); if (words && byHand) await copy(words); };
+  $('back').onclick = editor; $('nd2').onclick = nextdoor; $('yes').onclick = posted; tell(copied ? 'The words are copied.' : '');
+}
+function nextdoor() {
+  const words = P.body.trim(), n = P.pics.length; if (!words) { const m = $('am') || $('ym'); m.innerHTML = '<p class="msg">Nextdoor needs a few words. Type some first.</p>'; return; }
+  const u = 'https://nextdoor.com/sharekit/?source=peakpetsupply&body=' + encodeURIComponent(words), fits = encodeURIComponent(words).length <= 3500; newStamp(); const byHand = n > 0 && sheet();
+  show('<h1>Ready for Nextdoor</h1><p class="lede">' + (fits ? 'The button opens Nextdoor with your words already in it.' : 'This one is too long for Nextdoor to fill in, so the button copies the words. Paste them there.') + '</p><div class="card"><ol class="how">'
+    + (n ? '<li><span>' + (byHand ? 'Save the pictures to this phone' : 'Save the pictures') + '<small><button type="button" class="link" id="sp">Save ' + plural(n, 'picture') + '</button></small></span></li>' : '') + '<li><span>Open Nextdoor and make sure it is posting as <b>Peak Pet Supply</b></span></li>' + (n ? '<li><span>Add the pictures there. They don’t come along by themselves.</span></li>' : '') + '<li><span>Press <b>Post</b></span></li></ol>'
+    + '<a class="big" id="ndgo" href="' + esc(fits ? u : NEXTDOOR) + '" target="_blank" rel="noopener">Open Nextdoor</a></div><button class="second" type="button" id="back">Back to the post</button>', false, true);
+  if ($('sp')) $('sp').onclick = savePics; if (!fits) $('ndgo').onclick = () => { copy(words); }; $('back').onclick = editor;
+}
+async function store(status) {
+  const paths = []; for (const p of P.pics) { if (!p.path) p.path = (await call({ upload: 1 }, { file: p.blob })).path; paths.push(p.path); }
+  const j = await call(null, { json: { action: 'save', id: P.id || undefined, body: P.body.trim(), source: P.source, status, pics: paths } }); P.id = j.id; P.status = status; return j;
+}
+let after = null;
+async function later() {
+  P.body = $('words').value; if (!P.body.trim() && !P.pics.length) { $('am').innerHTML = '<p class="msg">There is nothing to save yet.</p>'; return; } keep();
+  if (!load()) { after = 'later'; return signIn('Sign in once and Fetch saves this post for you.'); }
+  $('later').disabled = $('ready').disabled = true; $('later').textContent = 'Saving…';
+  try { await store('draft'); forget(); home('Saved. It is in the list below.'); } catch (e) { if (e.code === 'signed_out') { after = 'later'; return signIn(oops(e)); } if ($('later')) { $('later').disabled = $('ready').disabled = false; $('later').textContent = 'Save for later'; $('am').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; } }
+}
+async function posted() {
+  if (!load()) { forget(); return home('Nice work. That one is done.'); }
+  $('yes').disabled = true; $('yes').textContent = 'Saving…';
+  try { await store('posted'); forget(); home('Nice work. It is saved under Posted.'); } catch (e) { if ($('yes')) { $('yes').disabled = false; $('yes').textContent = 'Yes, it’s up'; $('ym').innerHTML = '<p class="msg bad">' + esc(e.code === 'signed_out' ? 'It is up, but Fetch could not add it to your list because you got signed out.' : oops(e)) + '</p>'; } }
+}
+
+/* ---------- sign in ---------- */
+function signIn(note) {
+  const mine = P;
+  show('<div class="sign"><h1>Sign in to Fetch</h1><p class="lede">No password. Fetch emails a code to the store inbox.</p>'
+    + '<form id="f1"><label for="em">Email</label><input id="em" type="email" autocomplete="username" value="' + STORE + '" required><button class="go" id="b1">Email me a code</button></form>'
+    + '<form id="f2" hidden><label for="otp">Type the code from the email</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="10" aria-describedby="m1"><button class="go" id="b2">Sign in</button></form>'
+    + '<div id="m1" role="status">' + (note ? '<p class="msg">' + esc(note) + '</p>' : '') + '</div><button type="button" class="link" id="again" hidden>Send a new code</button> <button type="button" class="link" id="nah" style="margin-left:14px">' + (mine ? 'Back to the post' : 'Not now') + '</button></div>');
+  const say = (t, bad) => { $('m1').innerHTML = t ? '<p class="msg' + (bad ? ' bad' : '') + '">' + esc(t) + '</p>' : ''; };
+  const on = () => { P = mine; const a = after; after = null; if (!P) return home(); editor(); if (a === 'later') later(); };
+  $('nah').onclick = () => { after = null; P = mine; P ? editor() : home(); }; signIn.done = on;
+  let digits = 6;
+  const sendCode = async () => {
+    const email = $('em').value.trim(); $('b1').disabled = $('again').disabled = true; say('Sending…');
+    try {
+      let r; try { r = await fetch(CODES, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'code', email }) }); } catch (e) { throw offline(); }
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'That did not work. Try again in a minute.');
+      digits = j.digits || 6; $('f1').hidden = true; $('f2').hidden = false; $('again').hidden = false;
+      say('Sent to ' + email + '. Look for "Your Fetch code".'); $('otp').value = ''; $('otp').focus();
+    } catch (e) { say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : e.message, true); }
+    finally { if ($('b1')) $('b1').disabled = $('again').disabled = false; }
+  };
+  $('f1').onsubmit = (ev) => { ev.preventDefault(); sendCode(); }; $('again').onclick = sendCode;
+  const check = async () => {
+    const t = $('otp').value.replace(/\D/g, ''); if (t.length < digits || $('b2').disabled) return; $('b2').disabled = true; say('Checking…');
+    try { await auth('verify', { type: 'email', email: $('em').value.trim(), token: t }); on(); }
+    catch (e) { if ($('b2')) { $('b2').disabled = false; say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : 'That code did not work. Check it, or send a new one.', true); $('otp').select(); } }
+  };
+  $('f2').onsubmit = (ev) => { ev.preventDefault(); check(); };
+  $('otp').oninput = () => { if ($('otp').value.replace(/\D/g, '').length === digits) check(); };
+}
+
+/* ---------- wiring ---------- */
+$('pick').onchange = () => { const f = [...$('pick').files]; $('pick').value = ''; if (f.length) addPics(f); };
+$('pickflyer').onchange = () => { const f = [...$('pickflyer').files]; $('pickflyer').value = ''; if (f.length) flyerFiles(f); };
+{ let sure = 0; $('over').onclick = () => { if (P && (P.body.trim() || P.pics.length) && Date.now() - sure > 4000) { sure = Date.now(); $('over').textContent = 'Press again to clear'; setTimeout(() => { $('over').textContent = 'Start over'; }, 4000); return; } sure = 0; $('over').textContent = 'Start over'; forget(); after = null; home(); }; }
+document.addEventListener('click', (e) => { if (e.target.closest('[data-act=flyer]')) flyer(); });
+const zone = () => $('zone') || $('pics');
+document.addEventListener('dragover', (e) => { if (zone() && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); zone().classList.add('drop'); } });
+document.addEventListener('dragleave', (e) => { if (!e.relatedTarget && zone()) zone().classList.remove('drop'); });
+document.addEventListener('drop', (e) => { const f = e.dataTransfer ? [...e.dataTransfer.files] : []; if (!zone() || !f.length) return; e.preventDefault(); zone().classList.remove('drop'); $('words') ? addPics(f) : flyerFiles(f); });
+window.addEventListener('storage', (e) => { if (e.key === SKEY && e.newValue && $('f1') && signIn.done) signIn.done(); });   // signed in from another Fetch tab
+home();
+</script>
+</body>
+</html>
