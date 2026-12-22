@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/fetch/icons/fetch.svg" type="image/svg+xml">
+<link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
+<meta name="theme-color" content="#23302C">
+<title>Scan · Peak Pet Supply</title>
+<style>
+  @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-600.woff2") format("woff2");font-weight:600;font-display:swap}
+  :root{
+    --pine:#23302C; --pine-2:#33443E; --rust:#B9532E; --rust-2:#A2472A; --sand:#F4E7D1; --kraft:#C9A77A;
+    --paper:#F8F2E9; --panel:#fff; --wash:#FBF3E8; --ink:#1f2421; --muted:#5d5c55; --line:rgba(31,36,33,.14);
+    --good:#166534; --warn:#7a3e05; --warn-bg:#fff4e0; --bad:#b91c1c;
+    --display:"Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--text);font-size:17px;line-height:1.45;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;min-height:100dvh}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid #D0643C;outline-offset:2px}
+  .top{background:var(--pine);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .top img{display:block;height:27px;width:auto}
+  .top .sep{width:1px;height:26px;background:rgba(244,231,209,.28)}
+  .top b{font-family:var(--display);font-weight:600;font-size:19px;margin-right:auto}
+  .top a,.top button{color:#fff;font-size:15px;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:7px 12px}
+  main{max-width:560px;margin:0 auto;padding:20px 16px calc(110px + env(safe-area-inset-bottom))}
+  h1{font-family:var(--display);font-weight:600;color:var(--pine);font-size:27px;line-height:1.15}
+  .lede{color:var(--muted);margin:6px 0 18px}
+  .big{display:flex;width:100%;align-items:center;justify-content:center;gap:14px;border:0;border-radius:18px;background:var(--rust);color:#fff;font:600 24px/1 var(--display);padding:30px 18px}
+  .big:active{background:var(--rust-2)}
+  .big svg{width:40px;height:40px;flex:none}
+  .second{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border:2px solid var(--pine);border-radius:14px;background:none;color:var(--pine);font-weight:600;padding:13px;margin-top:12px;text-align:center}
+  .second:active{background:rgba(35,48,44,.07)}
+  .find{margin-top:26px}
+  .find label{display:block;font-weight:600;margin-bottom:6px}
+  .find input,.sign input{width:100%;font-size:18px;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff}
+  .list{list-style:none;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .list li+li{border-top:1px solid var(--line)}
+  .list button{display:flex;width:100%;gap:12px;align-items:baseline;text-align:left;background:none;border:0;padding:12px 14px}
+  .list button:active{background:var(--wash)}
+  .list span{flex:1;min-width:0}
+  .list small{display:block;color:var(--muted);font-size:13.5px}
+  .list em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+  .h{font:600 15px/1.3 var(--text);color:var(--muted);margin:26px 0 0}
+  .msg{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn)}
+  .msg.bad{background:#fdecec;color:var(--bad)}
+  .msg.plain{background:none;padding:12px 0;color:var(--muted)}
+  /* the card */
+  .prod{display:flex;gap:12px;align-items:flex-start}
+  .prod h1{font-size:23px;flex:1;overflow-wrap:anywhere}
+  .prod .shelfp{font:600 21px/1.2 var(--display);color:var(--pine);white-space:nowrap;text-align:right}
+  .prod .shelfp small{display:block;font:400 12.5px/1.3 var(--text);color:var(--muted)}
+  .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .last{background:var(--pine);color:#fff;border-radius:18px;padding:18px 18px 16px;margin-top:16px}
+  .last .k{font-size:15px;color:var(--kraft);font-weight:600}
+  .last .d{font:600 38px/1.08 var(--display);margin-top:2px}
+  .last .a{color:#dfe5e1;margin-top:3px}
+  .last .p{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18);font-size:18px}
+  .last .p b{font-weight:700}
+  .last.none{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .last.none .d{font-size:25px;color:var(--pine)}
+  .last.none .a{color:var(--muted)}
+  .coming{margin-top:10px;padding:11px 14px;border-radius:12px;background:var(--sand);color:var(--pine);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+  .stats b{display:block;font:600 25px/1.1 var(--display);color:var(--pine);font-variant-numeric:tabular-nums}
+  .stats span{display:block;font-size:13.5px;line-height:1.3;color:var(--muted);margin-top:3px}
+  .stats .off b{color:var(--warn);font-size:19px;padding:3px 0}
+  h2{font:600 19px/1.2 var(--display);color:var(--pine);margin:24px 0 8px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+  th{font-size:13px;font-weight:600;color:var(--muted);text-align:left;padding:9px 12px;background:var(--wash)}
+  td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;font-size:16px}
+  td:last-child,th:last-child{text-align:right}
+  td small{display:block;color:var(--muted);font-size:13px}
+  .nb{white-space:nowrap} td:first-child{width:47%}
+  td .up{color:var(--bad)} td .down{color:var(--good)}
+  tr.nope td{color:var(--muted)}
+  .more{display:block;width:100%;border:0;background:none;color:var(--pine-2);font-weight:600;text-decoration:underline;padding:12px}
+  .tabs{display:flex;gap:8px;margin:16px 0 4px}
+  .tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font-weight:600;font-size:15px;line-height:1.25;color:var(--pine)}
+  .tabs button b{display:block;font:600 24px/1.1 var(--display)}
+  .tabs button[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+  .list .tag{display:inline-block;font-size:13px;font-weight:600;border-radius:7px;padding:1px 7px;background:var(--sand);color:var(--pine);margin-right:6px}
+  .list .tag.bad{background:#fdecec;color:var(--bad)}
+  .bb{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:10px}
+  .bb h2{margin:0 0 3px} .bb p{color:var(--muted);font-size:15px}
+  .bb .row{display:flex;gap:8px;margin-top:10px}
+  .bb input{flex:1;min-width:0;height:52px;font-size:18px;padding:0 12px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+  .bb .save{border:0;border-radius:12px;background:var(--rust);color:#fff;font-weight:600;padding:0 20px;height:52px}
+  .bb .save:disabled{opacity:.5}
+  .bb .alt{display:flex;gap:18px;flex-wrap:wrap}
+  .bb .link{margin-top:10px}
+  .foot{color:var(--muted);font-size:14px;margin-top:14px}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(248,242,233,0),var(--paper) 26%)}
+  .bar button{max-width:528px;margin:0 auto;padding:18px;font-size:21px;border-radius:15px}
+  .bar svg{width:28px;height:28px}
+  /* the camera */
+  .cam{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:flex;flex-direction:column}
+  .cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .cam .frame{position:absolute;left:8%;right:8%;top:50%;height:min(34vh,210px);transform:translateY(-62%);border-radius:18px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.92)}
+  .cam .frame::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:#ff6a3d;opacity:.9}
+  .cam.hit .frame{border-color:#4ade80}
+  .cam p{position:relative;text-align:center;font-size:19px;font-weight:600;padding:calc(22px + env(safe-area-inset-top)) 18px 0;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .cam .ctl{position:relative;margin-top:auto;display:grid;gap:10px;padding:0 16px calc(18px + env(safe-area-inset-bottom))}
+  .cam .ctl button{border-radius:14px;border:2px solid rgba(255,255,255,.75);background:rgba(0,0,0,.45);color:#fff;font-weight:600;padding:14px}
+  .cam .ctl .solid{background:#fff;color:var(--pine);border-color:#fff}
+  .sign{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:8px}
+  .sign .lede{margin-bottom:14px}
+  .sign .go{width:100%;border:0;border-radius:14px;background:var(--rust);color:#fff;font:600 20px/1 var(--display);padding:18px;margin-top:12px}
+  .sign .go:disabled{opacity:.6}
+  .sign label{display:block;font-weight:600;margin:10px 0 5px}
+  .sign #otp{font-size:32px;letter-spacing:8px;text-align:center;font-variant-numeric:tabular-nums}
+  .link{background:none;border:0;color:var(--pine-2);text-decoration:underline;font-weight:600;margin-top:16px;font-size:15.5px;padding:4px 0}
+  .spin{display:flex;align-items:center;gap:12px;color:var(--muted);padding:26px 0}
+  .spin i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(35,48,44,.2);border-top-color:var(--rust);animation:s .8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin i{animation-duration:3s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/fetch/brand/fetch-wordmark-sand.svg" width="62" height="27" alt="Fetch"><span class="sep" aria-hidden="true"></span>
+  <b>Scan</b><button type="button" id="start" hidden>Start</button><a href="/fetch/">Fetch home</a>
+</header>
+<main id="main" aria-live="polite"></main>
+<div class="bar" id="bar" hidden><button class="big" type="button" data-act="scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8 8v8M12 8v8M16 8v8"/></svg>Scan another</button></div>
+<div class="cam" id="cam" role="dialog" aria-modal="true" aria-label="Scan a barcode" hidden>
+  <video id="vid" playsinline muted autoplay></video><div class="frame" aria-hidden="true"></div>
+  <p id="camsay">Put the barcode in the box</p>
+  <div class="ctl"><button type="button" id="torch" hidden>Light on</button><button type="button" id="snapInstead" class="solid">Take a picture instead</button><button type="button" id="camx">Cancel</button></div>
+</div>
+<input type="file" id="pic" accept="image/*" capture="environment" hidden>
+<script src="lib/zxing-reader.js"></script>
+<script>
+/* Fetch Scan. Written by build-scan-page.py from Scan.src.html. The page holds no store data: it all comes from the
+   fetch-scan server after sign-in. Barcodes are read on the phone itself: no picture is ever sent anywhere. */
+const CFG = {"supabaseUrl": "https://vhxxplrppbwlyenlacdx.supabase.co", "anonKey": "sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa", "storeTz": "America/Denver"};
+const API = CFG.supabaseUrl.replace(/\/$/, ''), FN = API + '/functions/v1/fetch-scan', SKEY = 'astro-desk-session-v1', STORE = 'peakpetsupply@gmail.com';
+const $ = (id) => document.getElementById(id), main = $('main');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const usd = (n) => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/* ---------- signed in: the same sign-in, kept the same way, as the Order Desk ---------- */
+let mem = null;
+const load = () => { try { const s = localStorage.getItem(SKEY); return s ? JSON.parse(s) : mem; } catch (e) { return mem; } };
+const save = (s) => { mem = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} };
+class Refused extends Error {}
+const offline = () => Object.assign(new Error('offline'), { code: 'offline' });
+async function auth(path, body) {
+  let r; try { r = await fetch(API + '/auth/v1/' + path, { method: 'POST', headers: { apikey: CFG.anonKey, 'content-type': 'application/json' }, body: JSON.stringify(body) }); } catch (e) { throw offline(); }
+  const j = await r.json().catch(() => ({}));
+  if (r.ok && j.access_token) { const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email: j.user && j.user.email }; save(s); return s; }
+  if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) throw new Refused(j.error_description || j.msg || 'no');
+  throw offline();
+}
+const due = (s) => s.expires_at - Date.now() / 1000 < 300;
+async function renew() {
+  const run = async () => { const s = load(); if (!s || !due(s)) return s; return auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }); };
+  try { if (navigator.locks && navigator.locks.request) return await navigator.locks.request('fetch-desk-renew', run); } catch (e) { if (e instanceof Refused || e.code === 'offline') throw e; }
+  return run();
+}
+async function token() {
+  const s = load(); if (!s) return null; if (!due(s)) return s.access_token;
+  try { const n = await renew(); return n ? n.access_token : null; }
+  catch (e) {
+    if (e instanceof Refused) { const now = load(); if (now && now.refresh_token !== s.refresh_token && !due(now)) return now.access_token; save(null); return null; }
+    if (s.expires_at - Date.now() / 1000 > 5) return s.access_token; throw e;
+  }
+}
+async function get(q, body) {
+  for (let i = 0; ; i++) {
+    const t = await token(); if (!t) { signIn(); throw new Error('signed out'); }
+    let r; try { r = await fetch(FN + (q ? '?' + new URLSearchParams(q) : ''), { method: body ? 'POST' : 'GET', headers: Object.assign({ Authorization: 'Bearer ' + t, apikey: CFG.anonKey }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined }); } catch (e) { throw offline(); }
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { const s = load(); if (i === 0 && s) { if (s.access_token === t) { s.expires_at = 0; save(s); } continue; } save(null); signIn(); throw new Error('signed out'); }
+    if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), { code: j.error, email: j.email });
+    return j;
+  }
+}
+const oops = (e) => e.code === 'offline' ? 'No internet right now. You are still signed in. Try again in a minute.'
+  : e.code === 'not_on_desk' ? 'This sign-in (' + (e.email || 'your email') + ') is not on the store list. Ask Casey to add it.'
+  : e.code === 'bad_date' ? 'That date does not look right. Check the year.'
+  : e.code === 'clover_error' ? 'Clover did not answer just now. Wait a minute and try again.' : 'Something went wrong. Try again, and tell Casey if it keeps happening.';
+
+/* ---------- screens ---------- */
+let seq = 0, wanted = null;   // seq: only the newest request may draw; wanted: what to open once signed in
+const MARK = $('bar').querySelector('svg').outerHTML;
+function show(html, bar) { main.innerHTML = html; $('start').hidden = !bar; $('bar').hidden = !bar; window.scrollTo(0, 0); }
+const spin = (t) => show('<div class="spin"><i></i>' + esc(t) + '</div>', false);
+
+function signIn(note) {
+  closeCam();
+  show('<div class="sign"><h1>Sign in to Fetch</h1><p class="lede">No password. Fetch emails a code to the store inbox.</p>'
+    + '<form id="f1"><label for="em">Email</label><input id="em" type="email" autocomplete="username" value="' + STORE + '" required><button class="go" id="b1">Email me a code</button></form>'
+    + '<form id="f2" hidden><label for="otp">Type the code from the email</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="10" aria-describedby="m1"><button class="go" id="b2">Sign in</button></form>'
+    + '<div id="m1">' + (note ? '<p class="msg">' + esc(note) + '</p>' : '') + '</div><button type="button" class="link" id="again" hidden>Send a new code</button></div>', false);
+  const say = (t, bad) => { $('m1').innerHTML = t ? '<p class="msg' + (bad ? ' bad' : '') + '">' + esc(t) + '</p>' : ''; };
+  let digits = 6;
+  const sendCode = async () => {
+    const email = $('em').value.trim(); $('b1').disabled = $('again').disabled = true; say('Sending…');
+    try {
+      let r; try { r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'code', email }) }); } catch (e) { throw offline(); }
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'That did not work. Try again in a minute.');
+      digits = j.digits || 6; $('f1').hidden = true; $('f2').hidden = false; $('again').hidden = false;
+      say('Sent to ' + email + '. Look for "Your Fetch code".'); $('otp').value = ''; $('otp').focus();
+    } catch (e) { say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : e.message, true); }
+    finally { $('b1').disabled = $('again').disabled = false; }
+  };
+  $('f1').onsubmit = (ev) => { ev.preventDefault(); sendCode(); };
+  $('again').onclick = sendCode;
+  const check = async () => {
+    const t = $('otp').value.replace(/\D/g, ''); if (t.length < digits || $('b2').disabled) return; $('b2').disabled = true; say('Checking…');
+    try { await auth('verify', { type: 'email', email: $('em').value.trim(), token: t }); const w = wanted; wanted = null; w ? open_(w) : home(); }
+    catch (e) { if ($('b2')) { $('b2').disabled = false; say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : 'That code did not work. Check it, or send a new one.', true); $('otp').select(); } }
+  };
+  $('f2').onsubmit = (ev) => { ev.preventDefault(); check(); };
+  $('otp').oninput = () => { if ($('otp').value.replace(/\D/g, '').length === digits) check(); };
+}
+
+/* names: PFX's full name reads better than Clover's short one */
+const SMALL = /^(and|of|the|with|in|a|for|on|to|n)$/i, KEEP = /^(NW|K9|CBD|CBDA|DHA|XS|SM|MD|LG|XL|XXL|USA|AC|BBQ|PB|II|III)$/;
+const nice = (s) => String(s || '').replace(/^:\d+\s+/, '').toLowerCase().replace(/[^\s\-/(&]+/g, (w, i) => KEEP.test(w.toUpperCase()) ? w.toUpperCase() : i && SMALL.test(w) ? w : w[0].toUpperCase() + w.slice(1)).replace(/(\d)(lbs?|oz|ct|pk|mg|ml|in)\b/gi, (m, n, u) => n + ' ' + u.toLowerCase()).replace(/ - ?(?=\d|(?:x?small|medium|x*large|assorted|each)\b)/gi, ', ').replace(/ - ?(?=\S)/g, '-');
+const title = (o) => o.full ? nice(o.full) : o.name;
+const RKEY = 'fetch-scan-recent';
+const recent = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { return []; } };
+function remember(it) { const r = [{ id: it.id, name: it.name, full: it.full, price: it.price }, ...recent().filter((x) => x.id !== it.id)].slice(0, 6); try { localStorage.setItem(RKEY, JSON.stringify(r)); } catch (e) {} }
+const rows = (l) => '<ul class="list">' + l.map((o) => '<li><button type="button" data-id="' + esc(o.id) + '"><span>' + esc(title(o)) + (o.full ? '<small>' + esc(o.name) + '</small>' : '') + '</span><em>' + (o.price == null ? '' : usd(o.price)) + '</em></button></li>').join('') + '</ul>';
+
+function home(note, q) {
+  const r = recent();
+  show('<h1>When did we last buy this?</h1><p class="lede">Scan a product to see every time the store bought it.</p>'
+    + '<button class="big" type="button" data-act="scan">' + MARK + 'Scan a barcode</button>'
+    + '<button class="second" type="button" data-act="pic">Take a picture instead</button>'
+    + (note ? '<p class="msg">' + esc(note) + '</p>' : '')
+    + '<form class="find" id="find"><label for="q">Or type a name</label><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="taste of the wild salmon" value="' + esc(q || '') + '"></form>'
+    + '<div id="hits">' + (r.length ? '<p class="h">Looked up lately</p>' + rows(r) : '') + '</div>'
+    + '<button class="second" type="button" data-act="dates" style="margin-top:26px">Best-by dates to check</button>', false);
+  const keep = $('hits').innerHTML; let wait;
+  const run = async () => {
+    const v = $('q').value.trim(), n = ++seq;
+    if (/^\d[\d ]{6,}$/.test(v)) return;                       // a barcode being typed (or a counter scanner): Enter looks it up
+    if (v.length < 2) { $('hits').innerHTML = keep; return; }
+    try { const j = await get({ q: v }); if (n !== seq || !$('hits')) return; $('hits').innerHTML = j.results.length ? rows(j.results) : '<p class="msg plain">Nothing in Clover matches that. Try fewer words.</p>'; }
+    catch (e) { if (n === seq && $('hits')) $('hits').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; }
+  };
+  $('q').oninput = () => { clearTimeout(wait); wait = setTimeout(run, 280); };
+  $('find').onsubmit = (ev) => { ev.preventDefault(); const v = $('q').value.replace(/\s/g, ''); clearTimeout(wait); if (/^\d{7,14}$/.test(v)) open_({ code: v }); else { run(); $('q').blur(); } };
+  if (q) run();
+}
+
+/* dates are the store's days, as written on the order */
+const at = (d) => new Date(d + 'T12:00:00Z');
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: CFG.storeTz || 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const ymd = (d, y) => at(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: y || d.slice(0, 4) !== today().slice(0, 4) ? 'numeric' : undefined, timeZone: 'UTC' });
+function ago(d) {
+  const n = Math.round((at(today()) - at(d)) / 86400000);
+  return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 14 ? n + ' days ago' : n < 60 ? Math.round(n / 7) + ' weeks ago' : Math.round(n / 30.4) + ' months ago';
+}
+const UNIT = { EA: ['', ''], BAG: ['bag', 'bags'], CAS: ['case', 'cases'], BOX: ['box', 'boxes'], PAK: ['pack', 'packs'], DSP: ['display', 'displays'] };
+const qty = (n, b) => { const u = UNIT[b.uom] || [b.uom.toLowerCase(), b.uom.toLowerCase()]; return n + (u[0] ? ' ' + (n === 1 ? u[0] : u[1]) : '') + (b.units > 1 ? ' of ' + b.units : ''); };
+const SUP = { GoldCrest: 'Gold Crest', Tuesdays: "Tuesday's" };
+
+function table(buys, all) {
+  const list = all ? buys : buys.slice(0, 8);
+  return '<table><thead><tr><th>Ordered</th><th>Quantity</th><th>Price</th></tr></thead><tbody>' + list.map((b, i) => {
+    const old = buys.slice(i + 1).find((x) => x.price != null && x.uom === b.uom && x.state !== 'none'), diff = old && b.price != null ? b.price - old.price : 0;
+    const q = b.state === 'none' ? '0<small>' + b.ordered + ' ordered, none came</small>' : b.state === 'short' ? esc(qty(b.got, b)) + '<small>' + b.ordered + ' ordered</small>' : b.state === 'coming' ? esc(qty(b.ordered, b)) + '<small>on the way</small>' : esc(qty(b.got, b));
+    return '<tr' + (b.state === 'none' ? ' class="nope"' : '') + '><td>' + ymd(b.on, true) + '<small>' + esc(b.po || '') + (b.po ? ' · ' : '') + '<span class="nb">#' + esc(b.order_no) + '</span></small></td><td>' + q + '</td><td>' + (b.price == null ? '' : usd(b.price))
+      + (Math.abs(diff) > .004 && b.state !== 'none' ? '<small class="' + (diff > 0 ? 'up">up ' : 'down">down ') + usd(Math.abs(diff)) + '</small>' : '') + '</td></tr>';
+  }).join('') + '</tbody></table>' + (!all && buys.length > 8 ? '<button type="button" class="more" id="more">Show all ' + buys.length + '</button>' : '');
+}
+function card(d) {
+  const it = d.item, L = d.last, coming = d.buys.filter((b) => b.state === 'coming');
+  remember(it);
+  let h = '<div class="prod"><h1>' + esc(title(it)) + '</h1>' + (it.price == null ? '' : '<div class="shelfp">' + usd(it.price) + '<small>shelf price</small></div>') + '</div>'
+    + '<p class="sub">' + (it.full ? esc(it.name) : '') + (it.full && it.code ? ' · ' : '') + esc(it.code || '') + '</p>';
+  if (it.dropped) h += '<p class="msg">Marked !!! in Clover: Peak no longer carries this.</p>';
+  if (L) {
+    h += '<div class="last"><div class="k">Last bought</div><div class="d">' + ymd(L.on) + '</div><div class="a">' + ago(L.on) + ' from ' + esc(SUP[L.dist] || L.dist) + '</div>'
+      + '<div class="p"><b>' + esc(qty(L.got, L)) + '</b> at <b>' + usd(L.price) + '</b>' + (L.units > 1 ? ' (' + usd(L.each) + ' each)' : L.got > 1 ? ' each' : '') + '</div></div>';
+  } else {
+    h += '<div class="last none"><div class="d">No purchase on file</div><div class="a">' + (coming.length ? 'The first order is on the way.' : 'Nothing from PFX' + (d.file ? ' since ' + ymd(d.file.from, true) : '') + '.' + (d.others.length ? ' See the other supplier below.' : ' It may come from another supplier.')) + '</div></div>';
+  }
+  if (coming.length) h += '<p class="coming">On the way: ' + coming.map((b) => esc(qty(b.ordered, b)) + ', ordered ' + ymd(b.on)).join('; ') + '</p>';
+  const m = L && L.each && it.price ? Math.round((it.price - L.each) / it.price * 100) : null;
+  h += '<div class="stats"><div' + (it.stock != null && it.stock < 0 ? ' class="off"><b>Count off</b><span>Clover says ' + it.stock + '</span>' : '><b>' + (it.stock == null ? '?' : it.stock) + '</b><span>on the shelf</span>') + '</div>'
+    + '<div><b id="s1">…</b><span id="s1t">' + (L ? 'sold since then' : 'sold in 90 days') + '</span></div>'
+    + '<div><b' + (m == null || m < -99 || m > 99 ? '>?' : '>' + m + '%') + '</b><span>margin' + (m == null ? '' : ' at that cost') + '</span></div></div>';
+  const bb = '<div class="bb" id="bb"></div>'; if (LIST) h += bb;   // working down the dates list: the date comes first
+  if (d.others.length) h += '<h2>Other suppliers</h2><table><tbody>' + d.others.map((o) => '<tr><td>' + esc(SUP[o.dist] || o.dist) + '<small>last price on file' + (o.on ? ', ' + ymd(o.on, true) : '') + '</small></td><td>' + usd(o.price) + (o.units > 1 ? '<small>' + usd(o.each) + ' each, ' + esc(qty(1, o)) + '</small>' : '') + '</td></tr>').join('') + '</tbody></table>';
+  if (d.buys.length) h += '<h2>Every purchase' + (d.buys.length > 1 ? ' (' + d.buys.length + ')' : '') + '</h2><div id="tbl">' + table(d.buys) + '</div>';
+  if (!LIST) h += bb.replace('class="bb"', 'class="bb" style="margin-top:22px"');
+  if (d.file) h += '<p class="foot">PFX orders on file: ' + ymd(d.file.from, true) + ' to ' + ymd(d.file.to, true) + '. Returns and credits are not counted.</p>';
+  show(h, true); bestBy(it, d.checked);
+  if ($('more')) $('more').onclick = () => { $('tbl').innerHTML = table(d.buys, true); };
+  const n = seq;
+  get({ sales: it.id }).then((s) => {
+    if (n !== seq || !$('s1')) return;
+    if (s.since != null) $('s1').textContent = s.since; else { $('s1').textContent = s.n || 0; $('s1t').textContent = 'sold in 90 days'; }
+  }).catch(() => { if (n === seq && $('s1')) $('s1').textContent = '?'; });
+}
+/* the date on the package: typed once here, instead of in a spreadsheet */
+function bestBy(it, c, edit) {
+  const el = $('bb'); if (!el) return;
+  const who = c ? ' Checked ' + ymd(c.on) + '.' : '';
+  if (c && !edit) {
+    el.innerHTML = '<h2>' + (c.state === 'date' ? 'Best by ' + ymd(c.best_by, true) : c.state === 'nodate' ? 'No date on the package' : 'Not on the shelf') + '</h2><p>' + who + '</p><button type="button" class="link" id="bbe">Change it</button>';
+    $('bbe').onclick = () => bestBy(it, c, true); return;
+  }
+  el.innerHTML = '<h2>Best-by date</h2><p>Type the soonest date you see on the shelf.</p><div class="row"><input type="date" id="bbd" aria-label="Best-by date" value="' + (c && c.best_by || '') + '"><button type="button" class="save" id="bbs">Save</button></div><div class="alt"><button type="button" class="link" data-bb="nodate">No date on it</button><button type="button" class="link" data-bb="gone">It’s not here</button></div><p id="bbm" role="status"></p>';
+  const put = async (state) => {
+    const best_by = $('bbd').value; if (state === 'date' && !best_by) { $('bbm').textContent = 'Pick the date first.'; return $('bbd').focus(); }
+    el.querySelectorAll('button').forEach((b) => { b.disabled = true; }); $('bbm').textContent = 'Saving…';
+    try {
+      await get(null, { action: 'date', id: it.id, state, best_by: state === 'date' ? best_by : undefined });
+      if (LIST) { for (const k of ['check', 'unknown', 'soon']) LIST.d[k] = LIST.d[k].filter((x) => x.id !== it.id); }
+      bestBy(it, { state, best_by: state === 'date' ? best_by : null, on: today() });
+      if (LIST) { const b = document.createElement('button'); b.type = 'button'; b.className = 'second'; b.dataset.act = 'back'; b.textContent = 'Back to the list'; el.after(b); }
+    } catch (e) { if ($('bbm')) { el.querySelectorAll('button').forEach((b) => { b.disabled = false; }); $('bbm').textContent = oops(e); } }
+  };
+  $('bbs').onclick = () => put('date'); el.querySelectorAll('[data-bb]').forEach((b) => { b.onclick = () => put(b.dataset.bb); });
+}
+let LIST = null;   // the dates list stays as it was while someone works down it
+const month = (d) => at(d).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+async function dates(fresh) {
+  const n = ++seq;
+  if (!LIST || fresh || Date.now() - LIST.t > 1800000) {
+    spin('Working out which dates to check…');
+    try { const d = await get({ dates: 1 }); if (n !== seq) return; LIST = { d, tab: d.soon.length ? 'soon' : 'check', t: Date.now(), y: 0, max: {} }; }
+    catch (e) { if (n === seq && e.message !== 'signed out') home(oops(e)); return; }
+  }
+  const D = LIST.d, tab = LIST.tab, all = D[tab], max = LIST.max[tab] || 60;
+  const tabs = [['soon', 'Sell soon'], ['check', 'Check these'], ['unknown', 'Can’t tell']];
+  const why = { soon: 'Best-by dates in the next 4 months, soonest first. These are the ones to put on sale.',
+    check: 'Oldest first. Some of what is on the shelf could be from a delivery this old, so look at the date.',
+    unknown: 'No PFX delivery explains these: another supplier, or Clover’s count is off. Scan one when you are near it.' }[tab];
+  const line = (o) => tab === 'soon' ? '<span class="tag' + (o.left < 0 ? ' bad' : '') + '">' + (o.left < 0 ? 'Past: ' : '') + ymd(o.best_by, true) + '</span>' : tab === 'check' ? (o.cold ? '<span class="tag">Fridge</span>' : '') + 'could be from ' + month(o.old) : o.why === 'count' ? 'more on the shelf than PFX sent' : 'not from PFX';
+  show('<h1>Best-by dates</h1><p class="lede"><b>' + D.fresh + '</b> foods and treats came in recently, so nobody needs to look at those.' + (D.done + D.later ? ' <b>' + (D.done + D.later) + '</b> more are checked and fine.' : '') + '</p>'
+    + '<div class="tabs" role="group" aria-label="Lists">' + tabs.map(([k, l]) => '<button type="button" data-tab="' + k + '" aria-pressed="' + (k === tab) + '"><b>' + D[k].length + '</b>' + l + '</button>').join('') + '</div>'
+    + '<p class="lede" style="margin:10px 0 0">' + why + '</p>'
+    + (all.length ? '<ul class="list">' + all.slice(0, max).map((o) => '<li><button type="button" data-id="' + esc(o.id) + '"><span>' + esc(title(o)) + '<small>' + line(o) + '</small></span><em>' + o.stock + '</em></button></li>').join('') + '</ul>' : '<p class="msg plain">Nothing here.</p>')
+    + (all.length > max ? '<button type="button" class="more" id="mored">Show more (' + (all.length - max) + ' left)</button>' : '')
+    + '<p class="foot">The number on the right is Clover’s shelf count' + (D.as_of ? ' as of ' + new Date(D.as_of).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: CFG.storeTz || 'America/Denver' }) : '') + '. This works when older packages are kept in front so they sell first.</p>', true);
+  main.querySelectorAll('[data-tab]').forEach((b) => { b.onclick = () => { LIST.tab = b.dataset.tab; LIST.y = 0; dates(); }; });
+  if ($('mored')) $('mored').onclick = () => { LIST.max[tab] = max + 100; LIST.y = window.scrollY; dates(); };
+  if (LIST.y) { window.scrollTo(0, LIST.y); LIST.y = 0; }
+}
+async function open_(q) {
+  const n = ++seq; wanted = q; spin('Looking it up…');
+  try {
+    const j = await get(q); if (n !== seq) return; wanted = null;
+    if (j.pick) return show('<h1>Which one?</h1><p class="lede">This barcode is on more than one item in Clover.</p>' + rows(j.pick), true);
+    if (j.none) return home(q.code ? 'That barcode (' + q.code + ') is not in Clover. Try typing the name.' : 'That item is no longer in Clover.');
+    card(j);
+  } catch (e) { if (n === seq && e.message !== 'signed out') home(oops(e)); }
+}
+
+/* ---------- reading barcodes, on the phone ---------- */
+ZXingWASM.prepareZXingModule({ overrides: { locateFile: (p, pre) => p.endsWith('.wasm') ? new URL('lib/' + p, location.href).href : pre + p } });
+const FORMATS = ['UPCA', 'UPCE', 'EAN13', 'EAN8', 'ITF14'];
+const OPTS = { formats: FORMATS, tryHarder: true, tryRotate: true, tryInvert: false, tryDownscale: true, maxNumberOfSymbols: 1, eanAddOnSymbol: 'Ignore' };
+async function read(img, more) { const r = await ZXingWASM.readBarcodes(img, Object.assign({}, OPTS, more)); const x = r.find((b) => b.isValid && /^\d{8,14}$/.test(b.text)); return x ? x.text.replace(/^0(?=\d{12}$)/, '') : null; }   // the reader gives a UPC as an EAN with a 0 in front
+let stream = null, camOn = 0;
+function closeCam() { camOn++; if (stream) stream.getTracks().forEach((t) => t.stop()); stream = null; $('vid').srcObject = null; $('cam').hidden = true; $('cam').classList.remove('hit'); document.body.style.overflow = ''; }
+async function openCam() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return $('pic').click();
+  const me = ++camOn; $('cam').hidden = false; document.body.style.overflow = 'hidden'; $('camsay').textContent = 'Put the barcode in the box'; $('torch').hidden = true; $('torch').textContent = 'Light on';
+  let s;
+  try { s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } }); }
+  catch (e) { if (me !== camOn) return; closeCam(); return home(e.name === 'NotAllowedError' ? 'The camera is turned off for this page. Tap "Take a picture instead", or allow the camera when your phone asks.' : 'Fetch could not open the camera. Tap "Take a picture instead".'); }
+  if (me !== camOn) return s.getTracks().forEach((t) => t.stop());
+  stream = s; const v = $('vid'); v.srcObject = s; try { await v.play(); } catch (e) {}
+  const track = s.getVideoTracks()[0], can = track.getCapabilities ? track.getCapabilities() : {};
+  if (can.focusMode && can.focusMode.includes('continuous')) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+  if (can.torch) { let on = false; $('torch').hidden = false; $('torch').onclick = () => { on = !on; track.applyConstraints({ advanced: [{ torch: on }] }).catch(() => {}); $('torch').textContent = on ? 'Light off' : 'Light on'; }; }
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true }), t0 = Date.now(); let prev = null, k = 0;
+  while (me === camOn) {
+    if (v.videoWidth) {
+      // the part of the picture inside the box on screen, and every third time the whole middle, for a barcode held close
+      const box = $('cam').getBoundingClientRect(), f = $('cam').querySelector('.frame').getBoundingClientRect(), sc = Math.max(box.width / v.videoWidth, box.height / v.videoHeight), wide = ++k % 3 === 0;
+      const w = Math.min(v.videoWidth, (wide ? box.width : f.width * 1.08) / sc), hh = Math.min(v.videoHeight, (wide ? box.height * .7 : f.height * 1.25) / sc);
+      const cyy = wide ? v.videoHeight / 2 : v.videoHeight / 2 + ((f.top + f.height / 2) - (box.top + box.height / 2)) / sc;
+      const x = (v.videoWidth - w) / 2, y = Math.max(0, Math.min(v.videoHeight - hh, cyy - hh / 2)), r = Math.min(1, 1280 / w);
+      cv.width = Math.round(w * r); cv.height = Math.round(hh * r); cx.drawImage(v, x, y, w, hh, 0, 0, cv.width, cv.height);
+      let c = null; try { c = await read(cx.getImageData(0, 0, cv.width, cv.height)); } catch (e) { if (me === camOn) { closeCam(); home('The barcode reader did not load. Check the internet and try again, or type the name.'); } return; }
+      if (me !== camOn) return;
+      if (c && c === prev) { $('cam').classList.add('hit'); if (navigator.vibrate) navigator.vibrate(60); closeCam(); return open_({ code: c }); }   // read the same twice: sure
+      if (c) prev = c;
+    }
+    if (Date.now() - t0 > 9000) $('camsay').textContent = 'Hold it steady, a hand away. Or take a picture instead.';
+    await new Promise((ok) => setTimeout(ok, prev ? 30 : 110));
+  }
+}
+$('pic').onchange = async () => {
+  const f = $('pic').files[0]; $('pic').value = ''; if (!f) return;
+  ++seq; spin('Reading the barcode…');
+  try {
+    let bmp; try { bmp = await createImageBitmap(f, { imageOrientation: 'from-image' }); } catch (e) { bmp = await createImageBitmap(f); }
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    for (const side of [1600, 2600, 900]) {   // a barcode can be small in the picture or fill it
+      const r = Math.min(1, side / Math.max(bmp.width, bmp.height)); cv.width = Math.round(bmp.width * r); cv.height = Math.round(bmp.height * r); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+      const c = await read(cx.getImageData(0, 0, cv.width, cv.height), { minLineCount: 2 }); if (c) return open_({ code: c });
+    }
+    home('No barcode found in that picture. Get closer to the bars, or type the name.');
+  } catch (e) { home('Fetch could not read that picture. Try again, or type the name.'); }
+};
+$('camx').onclick = closeCam;
+$('start').onclick = () => { ++seq; LIST = null; home(); };
+$('snapInstead').onclick = () => { closeCam(); $('pic').click(); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('cam').hidden) closeCam(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && !$('cam').hidden) closeCam(); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act],[data-id]'); if (!b) return;
+  if (b.dataset.id) { if (LIST && main.querySelector('.tabs')) LIST.y = window.scrollY; return open_({ id: b.dataset.id }); }
+  const act = b.dataset.act; if (act === 'scan') openCam(); else if (act === 'dates') { LIST = null; dates(true); } else if (act === 'back') dates(); else $('pic').click();
+});
+window.addEventListener('storage', (e) => { if (e.key === SKEY && e.newValue && $('f1')) { const w = wanted; wanted = null; w ? open_(w) : home(); } });   // signed in from another Fetch tab
+load() ? home() : signIn();
+</script>
+</body>
+</html>
