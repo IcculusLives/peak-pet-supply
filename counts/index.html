@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/fetch/icons/fetch.svg" type="image/svg+xml">
+<link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
+<meta name="apple-mobile-web-app-title" content="Fetch Counts">
+<meta name="theme-color" content="#23302C">
+<title>Counts · Peak Pet Supply</title>
+<style>
+  @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-600.woff2") format("woff2");font-weight:600;font-display:swap}
+  :root{
+    --pine:#23302C; --pine-2:#33443E; --rust:#B9532E; --rust-2:#A2472A; --sand:#F4E7D1; --kraft:#C9A77A;
+    --paper:#F8F2E9; --panel:#fff; --wash:#FBF3E8; --ink:#1f2421; --muted:#5d5c55; --line:rgba(31,36,33,.14);
+    --good:#166534; --good-bg:#e9f5ec; --warn:#7a3e05; --warn-bg:#fff4e0; --bad:#b91c1c;
+    --display:"Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--text);font-size:17px;line-height:1.45;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;min-height:100dvh}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid #D0643C;outline-offset:2px}
+  .top{background:var(--pine);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .top img{display:block;height:27px;width:auto}
+  .top .sep{width:1px;height:26px;background:rgba(244,231,209,.28)}
+  .top b{font-family:var(--display);font-weight:600;font-size:19px;margin-right:auto}
+  .top a{color:#fff;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:7px 12px}
+  main{max-width:560px;margin:0 auto;padding:20px 16px calc(60px + env(safe-area-inset-bottom))}
+  h1{font-family:var(--display);font-weight:600;color:var(--pine);font-size:27px;line-height:1.15}
+  h2{font:600 19px/1.2 var(--display);color:var(--pine);margin:28px 0 8px}
+  .lede{color:var(--muted);margin:6px 0 6px}
+  .cat{font:600 14px/1.3 var(--text);color:var(--muted);letter-spacing:.03em;text-transform:uppercase;margin:22px 0 8px}
+  .it{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .it .nm{font-weight:600;font-size:17.5px;line-height:1.3;overflow-wrap:anywhere}
+  .it .says{color:var(--muted);font-size:15px;margin-top:2px}
+  .it .says b{color:var(--bad);font-weight:700}
+  .it .row{display:flex;gap:8px;margin-top:10px}
+  .it input{flex:1;min-width:0;height:54px;font-size:22px;font-weight:600;text-align:center;padding:0 12px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff;-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}
+  .it input::placeholder{font-size:16px;font-weight:400;color:#77766f}
+  .it .save{flex:none;border:0;border-radius:12px;background:var(--rust);color:#fff;font:600 19px/1 var(--display);padding:0 26px;height:54px}
+  .it .save:active{background:var(--rust-2)}
+  .it .save:disabled{opacity:.5}
+  .it.done{background:var(--good-bg);border-color:rgba(22,101,52,.28)}
+  .it.done .ok{color:var(--good);font-weight:600;margin-top:4px}
+  .it.gone{opacity:.6}
+  .link{background:none;border:0;color:var(--pine-2);text-decoration:underline;font-weight:600;font-size:15px;padding:8px 0 0}
+  .msg{margin-top:10px;padding:11px 13px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:15.5px}
+  .msg.bad{background:#fdecec;color:var(--bad)}
+  .msg .yes{display:block;width:100%;margin-top:10px;border:0;border-radius:11px;background:var(--pine);color:#fff;font-weight:600;padding:12px}
+  .none{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin-top:14px;text-align:center;color:var(--pine);font:600 20px/1.3 var(--display)}
+  .none small{display:block;font:400 15px/1.4 var(--text);color:var(--muted);margin-top:6px}
+  .find label{display:block;font-weight:600;margin-bottom:6px}
+  .find .row{display:flex;gap:8px}
+  .find input{flex:1;min-width:0;font-size:18px;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff}
+  .find button{flex:none;border:2px solid var(--pine);border-radius:12px;background:none;color:var(--pine);font-weight:600;padding:0 18px}
+  .list{list-style:none;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .list li+li{border-top:1px solid var(--line)}
+  .list button{display:flex;width:100%;gap:12px;align-items:baseline;text-align:left;background:none;border:0;padding:12px 14px}
+  .list button:active{background:var(--wash)}
+  .list span{flex:1;min-width:0;overflow-wrap:anywhere}
+  .list em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  details{margin-top:26px}
+  summary{font-weight:600;color:var(--pine-2);padding:6px 0;cursor:pointer}
+  .second{display:block;width:100%;border:2px solid var(--pine);border-radius:14px;background:none;color:var(--pine);font-weight:600;padding:13px;margin-top:26px;text-align:center}
+  .foot{color:var(--muted);font-size:14px;margin-top:16px}
+  .sign{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:8px}
+  .sign .lede{margin-bottom:14px}
+  .sign input{width:100%;font-size:18px;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff}
+  .sign .go{width:100%;border:0;border-radius:14px;background:var(--rust);color:#fff;font:600 20px/1 var(--display);padding:18px;margin-top:12px}
+  .sign .go:disabled{opacity:.6}
+  .sign label{display:block;font-weight:600;margin:10px 0 5px}
+  .sign .otp{position:relative}
+  .sign .cells{display:flex;gap:8px}
+  .sign .cells.many{gap:5px}
+  .sign .cells i{flex:1;min-width:0;height:62px;display:flex;align-items:center;justify-content:center;font:600 30px/1 var(--display);font-style:normal;font-variant-numeric:tabular-nums;color:var(--pine);background:#fff;border:1.5px solid rgba(31,36,33,.3);border-radius:12px}
+  .sign .cells i.mid{margin-left:10px}
+  .sign .cells i.on{border-color:var(--rust);box-shadow:0 0 0 3px rgba(185,83,46,.22)}
+  .sign #otp{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;padding:0;border:0;background:none;caret-color:transparent}
+  .spin{display:flex;align-items:center;gap:12px;color:var(--muted);padding:26px 0}
+  .spin i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(35,48,44,.2);border-top-color:var(--rust);animation:s .8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spin i{animation-duration:3s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/fetch/brand/fetch-wordmark-sand.svg" width="62" height="27" alt="Fetch"><span class="sep" aria-hidden="true"></span>
+  <b>Counts</b><a href="/fetch/">Fetch home</a>
+</header>
+<main id="main" aria-live="polite"></main>
+<script>
+/* Fetch Counts. Written by build-counts-page.py from Counts.src.html. The page holds no store data: it all comes from
+   the fetch-counts server after sign-in. The only thing it can change in Clover is one item's count, when Save is tapped. */
+const CFG = {"supabaseUrl": "https://vhxxplrppbwlyenlacdx.supabase.co", "anonKey": "sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa", "storeTz": "America/Denver"};
+const API = CFG.supabaseUrl.replace(/\/$/, ''), FN = API + '/functions/v1/fetch-counts', SKEY = 'astro-desk-session-v1', STORE = 'peakpetsupply@gmail.com';
+const $ = (id) => document.getElementById(id), main = $('main');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- signed in: the same sign-in, kept the same way, as the Order Desk and Scan ---------- */
+let mem = null;
+const load = () => { try { const s = localStorage.getItem(SKEY); return s ? JSON.parse(s) : mem; } catch (e) { return mem; } };
+const save = (s) => { mem = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} };
+class Refused extends Error {}
+const offline = () => Object.assign(new Error('offline'), { code: 'offline' });
+async function auth(path, body) {
+  let r; try { r = await fetch(API + '/auth/v1/' + path, { method: 'POST', headers: { apikey: CFG.anonKey, 'content-type': 'application/json' }, body: JSON.stringify(body) }); } catch (e) { throw offline(); }
+  const j = await r.json().catch(() => ({}));
+  if (r.ok && j.access_token) { const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email: j.user && j.user.email }; save(s); return s; }
+  if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) throw new Refused(j.error_description || j.msg || 'no');
+  throw offline();
+}
+const due = (s) => s.expires_at - Date.now() / 1000 < 300;
+async function renew() {
+  const run = async () => { const s = load(); if (!s || !due(s)) return s; return auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }); };
+  try { if (navigator.locks && navigator.locks.request) return await navigator.locks.request('fetch-desk-renew', run); } catch (e) { if (e instanceof Refused || e.code === 'offline') throw e; }
+  return run();
+}
+async function token() {
+  const s = load(); if (!s) return null; if (!due(s)) return s.access_token;
+  try { const n = await renew(); return n ? n.access_token : null; }
+  catch (e) {
+    if (e instanceof Refused) { const now = load(); if (now && now.refresh_token !== s.refresh_token && !due(now)) return now.access_token; save(null); return null; }
+    if (s.expires_at - Date.now() / 1000 > 5) return s.access_token; throw e;
+  }
+}
+async function call(q, body) {
+  for (let i = 0; ; i++) {
+    const t = await token(); if (!t) { signIn(); throw Object.assign(new Error('signed out'), { code: 'signed_out' }); }
+    let r; try { r = await fetch(FN + (q ? '?' + new URLSearchParams(q) : ''), { method: body ? 'POST' : 'GET', headers: Object.assign({ Authorization: 'Bearer ' + t, apikey: CFG.anonKey }, body ? { 'content-type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined }); } catch (e) { throw offline(); }
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { const s = load(); if (i === 0 && s) { if (s.access_token === t) { s.expires_at = 0; save(s); } continue; } save(null); signIn(); throw Object.assign(new Error('signed out'), { code: 'signed_out' }); }
+    if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), { code: j.error, email: j.email });
+    return j;
+  }
+}
+const oops = (e) => e.code === 'offline' ? 'No internet right now. Nothing was changed. Try again in a minute.'
+  : e.code === 'not_on_desk' ? 'This sign-in (' + (e.email || 'your email') + ') is not on the store list. Ask Casey to add it.'
+  : e.code === 'bad_count' ? 'Type a whole number, 0 or more.'
+  : e.code === 'gone' ? 'That item is no longer in Clover.'
+  : e.code === 'no_fix' ? 'That change was already put back.'
+  : e.code === 'clover_error' ? 'Clover did not answer just now. Wait a minute and try again.' : 'Something went wrong. Try again, and tell Casey if it keeps happening.';
+
+/* ---------- screens ---------- */
+function show(html) { main.innerHTML = html; window.scrollTo(0, 0); }
+const spin = (t) => show('<div class="spin"><i></i>' + esc(t) + '</div>');
+
+function signIn(note) {
+  show('<div class="sign"><h1>Sign in to Fetch</h1><p class="lede">No password. Fetch emails a code to the store inbox.</p>'
+    + '<form id="f1"><label for="em">Email</label><input id="em" type="email" autocomplete="username" value="' + STORE + '" required><button class="go" id="b1">Email me a code</button></form>'
+    + '<form id="f2" hidden><label for="otp" id="otpl">Type the code from the email</label><div class="otp"><div class="cells" id="cells" aria-hidden="true"></div><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="10" aria-describedby="m1"></div><button class="go" id="b2">Sign in</button></form>'
+    + '<div id="m1">' + (note ? '<p class="msg">' + esc(note) + '</p>' : '') + '</div><button type="button" class="link" id="again" hidden>Send a new code</button></div>');
+  const say = (t, bad) => { $('m1').innerHTML = t ? '<p class="msg' + (bad ? ' bad' : '') + '">' + esc(t) + '</p>' : ''; };
+  let digits = 6;
+  const cells = () => {   // one box per digit, filled from the real input that lies over them
+    const c = $('cells'), o = $('otp'); if (!c || !o) return;
+    const v = o.value.replace(/\D/g, '').slice(0, digits);
+    if (c.children.length !== digits) { c.className = 'cells' + (digits > 6 ? ' many' : ''); c.innerHTML = Array.from({ length: digits }, (_, i) => '<i' + (digits % 2 === 0 && i === digits / 2 ? ' class="mid"' : '') + '></i>').join(''); }
+    const at = document.activeElement === o ? Math.min(v.length, digits - 1) : -1;
+    [...c.children].forEach((el, i) => { el.textContent = v[i] || ''; el.classList.toggle('on', i === at); });
+  };
+  const sendCode = async () => {
+    const email = $('em').value.trim(); $('b1').disabled = $('again').disabled = true; say('Sending…');
+    try {
+      let r; try { r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'code', email }) }); } catch (e) { throw offline(); }
+      const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'That did not work. Try again in a minute.');
+      digits = j.digits || 6; $('f1').hidden = true; $('f2').hidden = false; $('again').hidden = false;
+      say('Sent to ' + email + '. Look for "Your Fetch code".'); $('otpl').textContent = 'Type the ' + digits + '-digit code from the email'; $('otp').value = ''; cells(); $('otp').focus(); cells();
+    } catch (e) { say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : e.message, true); }
+    finally { $('b1').disabled = $('again').disabled = false; }
+  };
+  $('f1').onsubmit = (ev) => { ev.preventDefault(); sendCode(); };
+  $('again').onclick = sendCode;
+  const check = async () => {
+    const t = $('otp').value.replace(/\D/g, ''); if (t.length < digits || $('b2').disabled) return; $('b2').disabled = true; say('Checking…');
+    try { await auth('verify', { type: 'email', email: $('em').value.trim(), token: t }); home(); }
+    catch (e) { if ($('b2')) { $('b2').disabled = false; say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : 'That code did not work. Check it, or send a new one.', true); $('otp').value = ''; cells(); $('otp').focus(); cells(); } }
+  };
+  $('f2').onsubmit = (ev) => { ev.preventDefault(); check(); };
+  $('otp').oninput = () => { cells(); if ($('otp').value.replace(/\D/g, '').length === digits) check(); };
+  $('otp').onfocus = $('otp').onblur = cells; cells();
+}
+
+/* ---------- one item's card ---------- */
+const IT = new Map();      // Clover item id -> { id, name, cat, code, stock, fix?, after?, gone? }
+const says = (n) => n === null || n === undefined ? 'Clover has no count for this yet' : 'Clover says <b>' + esc(n) + '</b>';
+function card(it, extra) {
+  if (it.gone) return '<div class="it gone" data-card="' + it.id + '"><div class="nm">' + esc(it.name) + '</div><p class="says">' + esc(it.gone) + '</p></div>';
+  if (it.fix !== undefined) return '<div class="it done" data-card="' + it.id + '"><div class="nm">' + esc(it.name) + '</div><p class="ok">' + (it.same ? 'Clover already said ' + esc(it.after) + '. Nothing to change.' : 'Set to ' + esc(it.after) + '. It was ' + esc(it.stock === null ? 'not counted' : it.stock) + '.') + '</p>'
+    + (it.fix ? '<button type="button" class="link" data-undo="' + it.fix + '" data-id="' + it.id + '">Undo</button>' : '') + (extra || '') + '</div>';
+  return '<div class="it" data-card="' + it.id + '"><div class="nm">' + esc(it.name) + '</div><p class="says">' + says(it.stock) + (it.code ? ' · ' + esc(it.code) : '') + '</p>'
+    + '<form class="row" data-set="' + it.id + '"><input inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="How many on the shelf?" aria-label="How many ' + esc(it.name) + ' are on the shelf"><button class="save">Save</button></form>'
+    + (extra || '') + (it.list ? '<button type="button" class="link" data-skip="' + it.id + '">We don’t count this one</button>' : '') + '</div>';
+}
+function redraw(id, extra) { const it = IT.get(id); document.querySelectorAll('[data-card="' + id + '"]').forEach((el) => { el.outerHTML = card(it, extra); }); }
+const note = (t, bad) => '<p class="msg' + (bad ? ' bad' : '') + '">' + t + '</p>';
+
+async function setCount(id, value, sure) {
+  const it = IT.get(id), form = document.querySelector('[data-set="' + id + '"]'); if (!it || !form) return;
+  const v = String(value).trim();
+  if (!/^\d{1,4}$/.test(v)) { redraw(id, note('Type a whole number, 0 or more.', true)); const i = document.querySelector('[data-set="' + id + '"] input'); if (i) { i.value = v; i.focus(); } return; }
+  form.querySelector('.save').disabled = true; form.querySelector('.save').textContent = 'Saving…';
+  try {
+    const j = await call(null, { action: 'set', id, count: Number(v), seen: it.stock, sure: !!sure });
+    if (j.moved) {
+      const was = it.stock; it.stock = j.now;
+      redraw(id, note('Clover’s count changed while you were counting: it was ' + esc(was === null ? 'not counted' : was) + ', now ' + esc(j.now === null ? 'not counted' : j.now) + '. Something sold or came in. Count again, or keep your number.'
+        + '<button type="button" class="yes" data-sure="' + id + '" data-n="' + esc(v) + '">Save ' + esc(v) + ' anyway</button>'));
+      const i = document.querySelector('[data-set="' + id + '"] input'); if (i) i.value = v; return;
+    }
+    it.fix = j.fix || 0; it.same = !!j.same; it.after = j.after; if (j.before !== undefined) it.stock = j.before;
+    redraw(id); tally();
+  } catch (e) {
+    if (e.code === 'signed_out') return;
+    if (e.code === 'gone') { it.gone = 'This item is no longer in Clover.'; return redraw(id); }
+    redraw(id, note(esc(oops(e)), true)); const i = document.querySelector('[data-set="' + id + '"] input'); if (i) i.value = v;
+  }
+}
+async function undo(fix, id, sure) {
+  const it = IT.get(id); if (!it) return;
+  try {
+    const j = await call(null, { action: 'undo', fix: Number(fix), sure: !!sure });
+    if (j.moved) return redraw(id, note('Clover’s count has moved since: it now says ' + esc(j.now === null ? 'not counted' : j.now) + '. Putting it back sets it to ' + esc(j.back) + '.'
+      + '<button type="button" class="yes" data-undo="' + fix + '" data-id="' + id + '" data-go="1">Put it back to ' + esc(j.back) + '</button>'));
+    it.stock = j.after; delete it.fix; delete it.after; delete it.same; redraw(id, note('Put back. Clover says ' + esc(j.after) + ' again.')); tally();
+  } catch (e) { if (e.code !== 'signed_out') { if (e.code === 'no_fix') { delete it.fix; delete it.after; } redraw(id, note(esc(oops(e)), true)); } }
+}
+
+/* ---------- the list ---------- */
+let LIST = null;
+function tally() { const el = $('left'); if (!el || !LIST) return; const left = LIST.items.filter((x) => IT.get(x.id).fix === undefined && !IT.get(x.id).gone).length; el.textContent = left ? left + (left === 1 ? ' item' : ' items') + ' to go' : 'All done. Every count on this list is fixed.'; }
+async function home(fresh) {
+  spin(fresh ? 'Asking Clover again…' : 'Asking Clover for its counts…');
+  let j; try { j = await call(); } catch (e) { if (e.code !== 'signed_out') show('<h1>Counts to fix</h1>' + note(esc(oops(e)), true) + '<button type="button" class="second" data-act="again">Try again</button>'); return; }
+  LIST = j; IT.clear();
+  for (const x of j.items) IT.set(x.id, Object.assign({ list: true }, x));
+  const n = j.items.length; let h = '<h1>Counts to fix</h1>';
+  if (!n) h += '<div class="none">Nothing to fix.<small>Clover doesn’t count fewer than none of anything right now.</small></div>';
+  else {
+    h += '<p class="lede">Clover thinks there are fewer than none of ' + (n === 1 ? 'this item' : 'these ' + n + ' items') + '. Count the shelf, type the number and tap Save.</p><p class="lede" id="left"></p>';
+    let cat = null;
+    for (const x of j.items) { if (x.cat !== cat) { cat = x.cat; h += '<p class="cat">' + esc(cat || 'No category') + '</p>'; } h += card(IT.get(x.id)); }
+  }
+  h += '<h2>Fix a different item</h2><form class="find" id="find"><label for="q">Name or barcode</label><div class="row"><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Find</button></div></form><div id="found"></div>';
+  if (j.skipped.length) h += '<details><summary>Not counted (' + j.skipped.length + ')</summary><ul class="list">' + j.skipped.map((x) => '<li><button type="button" data-unskip="' + x.id + '"><span>' + esc(x.name) + '</span><em>Count it again</em></button></li>').join('') + '</ul></details>';
+  h += '<button type="button" class="second" data-act="again">Check Clover again</button>'
+    + '<p class="foot">Saving changes that item’s count in Clover and nothing else. Every change is kept, so it can be put back.' + (j.dropped ? ' ' + j.dropped + (j.dropped === 1 ? ' item' : ' items') + ' marked !!! (no longer carried) ' + (j.dropped === 1 ? 'is' : 'are') + ' left out.' : '') + '</p>';
+  show(h); tally();
+  $('find').onsubmit = async (ev) => {
+    ev.preventDefault(); const q = $('q').value.trim(); if (q.length < 2) return; $('q').blur();
+    $('found').innerHTML = '<div class="spin"><i></i>Looking…</div>';
+    try {
+      const r = await call({ q });
+      if (r.off) return void ($('found').innerHTML = note('Search isn’t working right now. Tell Casey.', true));
+      if (!r.results.length) return void ($('found').innerHTML = note('Nothing in Clover matches “' + esc(q) + '”. Try fewer words.'));
+      $('found').innerHTML = '<ul class="list">' + r.results.map((x) => '<li><button type="button" data-pick="' + x.id + '"><span>' + esc(x.name) + '</span><em>' + (x.stock === null ? 'no count' : esc(x.stock)) + '</em></button></li>').join('') + '</ul>';
+    } catch (e) { if (e.code !== 'signed_out') $('found').innerHTML = note(esc(oops(e)), true); }
+  };
+}
+async function pick(id) {
+  $('found').innerHTML = '<div class="spin"><i></i>Asking Clover…</div>';
+  try { const it = await call({ id }); if (!IT.has(id) || IT.get(id).fix === undefined) IT.set(id, Object.assign({}, IT.get(id) || {}, it)); $('found').innerHTML = card(IT.get(id)); const i = $('found').querySelector('input'); if (i) i.focus(); }
+  catch (e) { if (e.code !== 'signed_out') $('found').innerHTML = note(esc(oops(e)), true); }
+}
+async function skip(id, on) {
+  try { await call(null, { action: 'skip', id, on }); home(true); }
+  catch (e) { if (e.code !== 'signed_out') redraw(id, note(esc(oops(e)), true)); }
+}
+
+document.addEventListener('submit', (e) => { const f = e.target.closest('[data-set]'); if (!f) return; e.preventDefault(); setCount(f.dataset.set, f.querySelector('input').value); });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.sure) setCount(d.sure, d.n, true);
+  else if (d.undo) undo(d.undo, d.id, !!d.go);
+  else if (d.skip) skip(d.skip, true);
+  else if (d.unskip) skip(d.unskip, false);
+  else if (d.pick) pick(d.pick);
+  else if (d.act === 'again') home(true);
+});
+window.addEventListener('storage', (e) => { if (e.key === SKEY && e.newValue && $('f1')) home(); });   // signed in from another Fetch tab
+load() ? home() : signIn();
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@
 <link rel="icon" href="/fetch/icons/fetch.svg" type="image/svg+xml">
 <link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
+<meta name="apple-mobile-web-app-title" content="Fetch Scan">
 <meta name="theme-color" content="#23302C">
 <title>Scan · Peak Pet Supply</title>
 <style>
@@ -117,7 +118,13 @@
   .sign .go{width:100%;border:0;border-radius:14px;background:var(--rust);color:#fff;font:600 20px/1 var(--display);padding:18px;margin-top:12px}
   .sign .go:disabled{opacity:.6}
   .sign label{display:block;font-weight:600;margin:10px 0 5px}
-  .sign #otp{font-size:32px;letter-spacing:8px;text-align:center;font-variant-numeric:tabular-nums}
+  .sign .otp{position:relative}
+  .sign .cells{display:flex;gap:8px}
+  .sign .cells.many{gap:5px}
+  .sign .cells i{flex:1;min-width:0;height:62px;display:flex;align-items:center;justify-content:center;font:600 30px/1 var(--display);font-style:normal;font-variant-numeric:tabular-nums;color:var(--pine);background:#fff;border:1.5px solid rgba(31,36,33,.3);border-radius:12px}
+  .sign .cells i.mid{margin-left:10px}
+  .sign .cells i.on{border-color:var(--rust);box-shadow:0 0 0 3px rgba(185,83,46,.22)}
+  .sign #otp{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;padding:0;border:0;background:none;caret-color:transparent}
   .link{background:none;border:0;color:var(--pine-2);text-decoration:underline;font-weight:600;margin-top:16px;font-size:15.5px;padding:4px 0}
   .spin{display:flex;align-items:center;gap:12px;color:var(--muted);padding:26px 0}
   .spin i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(35,48,44,.2);border-top-color:var(--rust);animation:s .8s linear infinite}
@@ -200,17 +207,24 @@ function signIn(note) {
   closeCam();
   show('<div class="sign"><h1>Sign in to Fetch</h1><p class="lede">No password. Fetch emails a code to the store inbox.</p>'
     + '<form id="f1"><label for="em">Email</label><input id="em" type="email" autocomplete="username" value="' + STORE + '" required><button class="go" id="b1">Email me a code</button></form>'
-    + '<form id="f2" hidden><label for="otp">Type the code from the email</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="10" aria-describedby="m1"><button class="go" id="b2">Sign in</button></form>'
+    + '<form id="f2" hidden><label for="otp" id="otpl">Type the code from the email</label><div class="otp"><div class="cells" id="cells" aria-hidden="true"></div><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="10" aria-describedby="m1"></div><button class="go" id="b2">Sign in</button></form>'
     + '<div id="m1">' + (note ? '<p class="msg">' + esc(note) + '</p>' : '') + '</div><button type="button" class="link" id="again" hidden>Send a new code</button></div>', false);
   const say = (t, bad) => { $('m1').innerHTML = t ? '<p class="msg' + (bad ? ' bad' : '') + '">' + esc(t) + '</p>' : ''; };
   let digits = 6;
+  const cells = () => {   // draw one box per digit and fill them from the real input
+    const c = $('cells'), o = $('otp'); if (!c || !o) return;
+    const v = o.value.replace(/\D/g, '').slice(0, digits);
+    if (c.children.length !== digits) { c.className = 'cells' + (digits > 6 ? ' many' : ''); c.innerHTML = Array.from({ length: digits }, (_, i) => '<i' + (digits % 2 === 0 && i === digits / 2 ? ' class="mid"' : '') + '></i>').join(''); }
+    const at = document.activeElement === o ? Math.min(v.length, digits - 1) : -1;
+    [...c.children].forEach((el, i) => { el.textContent = v[i] || ''; el.classList.toggle('on', i === at); });
+  };
   const sendCode = async () => {
     const email = $('em').value.trim(); $('b1').disabled = $('again').disabled = true; say('Sending…');
     try {
       let r; try { r = await fetch(FN, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'code', email }) }); } catch (e) { throw offline(); }
       const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'That did not work. Try again in a minute.');
       digits = j.digits || 6; $('f1').hidden = true; $('f2').hidden = false; $('again').hidden = false;
-      say('Sent to ' + email + '. Look for "Your Fetch code".'); $('otp').value = ''; $('otp').focus();
+      say('Sent to ' + email + '. Look for "Your Fetch code".'); $('otpl').textContent = 'Type the ' + digits + '-digit code from the email'; $('otp').value = ''; cells(); $('otp').focus(); cells();
     } catch (e) { say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : e.message, true); }
     finally { $('b1').disabled = $('again').disabled = false; }
   };
@@ -219,10 +233,11 @@ function signIn(note) {
   const check = async () => {
     const t = $('otp').value.replace(/\D/g, ''); if (t.length < digits || $('b2').disabled) return; $('b2').disabled = true; say('Checking…');
     try { await auth('verify', { type: 'email', email: $('em').value.trim(), token: t }); const w = wanted; wanted = null; w ? open_(w) : home(); }
-    catch (e) { if ($('b2')) { $('b2').disabled = false; say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : 'That code did not work. Check it, or send a new one.', true); $('otp').select(); } }
+    catch (e) { if ($('b2')) { $('b2').disabled = false; say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : 'That code did not work. Check it, or send a new one.', true); $('otp').value = ''; cells(); $('otp').focus(); cells(); } }
   };
   $('f2').onsubmit = (ev) => { ev.preventDefault(); check(); };
-  $('otp').oninput = () => { if ($('otp').value.replace(/\D/g, '').length === digits) check(); };
+  $('otp').oninput = () => { cells(); if ($('otp').value.replace(/\D/g, '').length === digits) check(); };
+  $('otp').onfocus = $('otp').onblur = cells; cells();
 }
 
 /* names: PFX's full name reads better than Clover's short one */
