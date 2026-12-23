@@ -165,7 +165,7 @@
 <script>
 /* Fetch Post: a few answers (or a Google Doc) in; the words, a picture and a sign to print out. Written by build-post-page.py from Post.src.html.
    Making a post needs no sign-in: the words and pictures are worked on in this browser. Signing in (the same sign-in as
-   the Order Desk) adds the saved list. Fetch never posts anything by itself: a person pastes it and presses Post. */
+   the Order Desk) adds the saved list and, once the Page is connected, "Post to Facebook". Nothing goes up until a person says yes to it. */
 const CFG = {"supabaseUrl": "https://vhxxplrppbwlyenlacdx.supabase.co", "anonKey": "sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa", "storeTz": "America/Denver"};
 const API = CFG.supabaseUrl.replace(/\/$/, ''), FN = API + '/functions/v1/fetch-post', CODES = API + '/functions/v1/fetch-scan', SKEY = 'astro-desk-session-v1', STORE = 'peakpetsupply@gmail.com';
 const FACEBOOK = 'https://www.facebook.com/profile.php?id=61583868833690', NEXTDOOR = 'https://nextdoor.com/pages/peak-pet-supply-black-hawk-co/';
@@ -209,7 +209,7 @@ async function call(q, opt = {}) {   // opt: {json} posts JSON, {file} posts a p
     try { r = await fetch(FN + (q ? '?' + new URLSearchParams(q) : ''), { method: post ? 'POST' : 'GET', headers: Object.assign({ Authorization: 'Bearer ' + t, apikey: CFG.anonKey }, post ? { 'content-type': opt.file ? opt.file.type : 'application/json' } : {}), body: opt.file || (opt.json && JSON.stringify(opt.json)) || undefined }); } catch (e) { throw offline(); }
     if (r.status === 401) { const s = load(); if (i === 0 && s) { if (s.access_token === t) { s.expires_at = 0; save(s); } continue; } save(null); throw Object.assign(new Error('signed out'), { code: 'signed_out' }); }
     if (r.ok && opt.raw) return r.blob();
-    const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), { code: j.error, email: j.email });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), { code: j.error, email: j.email, say: j.say });
     return j;
   }
 }
@@ -343,6 +343,11 @@ async function pagesOf(file, say) {
   const more = d.numPages - n; await job.destroy(); return { pics: out, more };
 }
 
+/* ---------- can Fetch put it on the Page itself? ---------- */
+const FKEY = 'fetch-post-fb'; let FBON = false; try { FBON = localStorage.getItem(FKEY) === '1'; } catch (e) {}
+const setFb = (on) => { FBON = !!on; try { on ? localStorage.setItem(FKEY, '1') : localStorage.removeItem(FKEY); } catch (e) {} };
+const askFb = fetch(FN + '?fb=1', { headers: { apikey: CFG.anonKey } }).then((r) => r.ok ? r.json() : null).then((j) => { if (!j) return; const was = FBON; setFb(j.on); if (was !== FBON && $('acts') && P) acts(); }).catch(() => {});
+
 /* ---------- the post being made ---------- */
 let P = null, seq = 0; const DKEY = 'fetch-post-draft';
 const fresh = (o) => Object.assign({ id: null, body: '', pics: [], source: 'blank', notes: [], whole: null, status: 'draft', kind: null, f: null, made: '', main: '', look: null, auto: null, photo: null }, o);
@@ -397,7 +402,7 @@ async function reopen(p) {
   spin('Opening it…'); const pics = [], F = p.form && KINDS[p.form.kind] ? p.form : null; let lost = 0, photo = null; const up = p.status === 'posted';
   for (const x of p.pics) { if (F && x.path === F.auto) continue; try { const r = await fetch(x.url); if (!r.ok) throw 0; const w = await clean(await r.blob()); w.path = x.path; if (F && x.path === F.photo) photo = w; else pics.push(w); } catch (e) { lost++; } }
   P = fresh({ id: up ? null : p.id, body: p.body, pics, photo, source: p.source, kind: F && F.kind, f: F && F.f, look: F && (F.look === 'photo' && !photo ? S.look : F.look) });
-  if (up) P.notes.push('You posted this on ' + day(p.posted_at) + '. This is a fresh copy.' + (F && F.kind !== 'words' ? ' <button type="button" class="link" data-act="answers">Change the dates and details</button>' : ''));
+  if (up) P.notes.push('You posted this on ' + day(p.posted_at) + '. This is a fresh copy.' + (p.fb_url ? ' <a href="' + esc(p.fb_url) + '" target="_blank" rel="noopener">See the one on Facebook</a> or <button type="button" class="link" data-down="' + esc(p.id) + '">take it down</button>.' : '') + (F && F.kind !== 'words' ? ' <button type="button" class="link" data-act="answers">Change the dates and details</button>' : ''));
   if (lost) P.notes.push(plural(lost, 'picture') + ' did not load. Add ' + (lost === 1 ? 'it' : 'them') + ' again below.');
   if (F) { const c = compose(P.kind, P.f); P.made = c.text; P.main = c.main; if (F.auto) await remake(); }
   editor();
@@ -685,12 +690,16 @@ function editor() {
     + '<div class="block"><p class="lab" id="picl">Pictures</p><div class="pics" id="pics" role="group" aria-labelledby="picl"></div><div id="picm"></div>' + (P.kind ? '<div class="looks" role="group" aria-label="Look of the picture" id="looks"></div>' : '') + '</div>' + (P.kind ? '<button type="button" class="second" id="ans">Change my answers</button>' : '') + mine() + '</div>'
     + '<div class="see"><p class="lab">About how it will look</p><div class="feed"><div class="who"><img src="img/peak.png" alt="" width="42" height="42"><span><b>Peak Pet Supply</b><small>Just now</small></span></div><div class="words" id="pv"></div><button type="button" class="seemore" id="sm" hidden>See more</button><div id="pg"></div></div>'
     + '<p class="note" id="cutn" hidden>People see the first few lines, then “See more”. Put the best part first.</p></div></div>'
-    + '<div class="acts"><button class="big" type="button" id="ready">Get it ready for Facebook</button><div class="row2">' + (P.kind ? '<button class="second" type="button" id="print">' + (P.kind === 'words' ? 'Print it' : 'Print a sign') + '</button>' : '') + '<button class="second" type="button" id="nd">Put it on Nextdoor</button><button class="second" type="button" id="later">Save for later</button></div><div id="am"></div>' + (P.id ? '<button type="button" class="link" id="del" style="justify-self:start;margin-top:10px">Delete this saved post</button>' : '') + '</div>', true, true);
+    + '<div class="acts" id="acts"></div>', true, true);
   $('words').value = P.body; let w;
   $('words').oninput = () => { P.body = $('words').value; clearTimeout(w); w = setTimeout(() => { if (P && $('words')) { keep(); preview(); } }, 120); }; $('words').onchange = hint;
-  $('ready').onclick = () => { P.body = $('words').value; ready(); }; $('later').onclick = later; $('nd').onclick = () => { P.body = $('words').value; nextdoor(); };
+  acts(); if (P.kind) $('ans').onclick = () => form(P.kind); wireMine(); drawPics(); preview(); hint(); tell('Your post is ready to check.');
+}
+function acts() {
+  const own = FBON ? '<button class="second" type="button" id="ready">Post it myself</button>' : '';
+  $('acts').innerHTML = '<button class="big" type="button" id="' + (FBON ? 'post">Post to Facebook' : 'ready">Get it ready for Facebook') + '</button><div class="row2">' + (P.kind ? '<button class="second" type="button" id="print">' + (P.kind === 'words' ? 'Print it' : 'Print a sign') + '</button>' : '') + '<button class="second" type="button" id="nd">Put it on Nextdoor</button><button class="second" type="button" id="later">Save for later</button>' + own + '</div><div id="am"></div>' + (P.id ? '<button type="button" class="link" id="del" style="justify-self:start;margin-top:10px">Delete this saved post</button>' : '');
+  $('ready').onclick = () => { P.body = $('words').value; ready(); }; $('later').onclick = later; $('nd').onclick = () => { P.body = $('words').value; nextdoor(); }; if ($('post')) $('post').onclick = () => { P.body = $('words').value; confirmPost(); }; if (P.kind) $('print').onclick = printIt;
   if ($('del')) { let sure = false; $('del').onclick = async () => { if (!sure) { sure = true; $('del').textContent = 'Press again to delete it'; return; } $('del').disabled = true; try { await call(null, { json: { action: 'delete', id: P.id } }); forget(); home('Deleted.'); } catch (e) { $('am').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; $('del').disabled = false; } }; }
-  if (P.kind) { $('ans').onclick = () => form(P.kind); $('print').onclick = printIt; } wireMine(); drawPics(); preview(); hint(); tell('Your post is ready to check.');
 }
 function drawPics() {
   const own = P.pics.map((p, i) => '<figure><img src="' + p.url + '" alt="Picture ' + (i + 1) + '"><button type="button" data-rm="' + i + '" aria-label="Remove picture ' + (i + 1) + '">Remove</button></figure>').join('');
@@ -710,8 +719,10 @@ function preview() {
   const t = P.body.trim(), pv = $('pv'); if (!pv) return; pv.className = 'words' + (t ? '' : ' empty'); pv.innerHTML = t ? linked(t) : 'Your words show up here.';
   pv.classList.add('cut'); const cut = t && pv.scrollHeight > pv.clientHeight + 2; if (!cut || opened) pv.classList.remove('cut');
   $('sm').hidden = !cut || opened; $('cutn').hidden = !cut; $('sm').onclick = () => { opened = true; preview(); };
-  const g = all(), n = g.length; $('pg').innerHTML = !n ? '' : '<div class="grid g' + Math.min(n, 3) + '">' + g.slice(0, 3).map((p, i) => n > 3 && i === 2 ? '<div class="more" data-n="+' + (n - 3) + '"><img src="' + p.url + '" alt=""></div>' : '<img src="' + p.url + '" alt="">').join('') + '</div>';
-  longOne(t);
+  $('pg').innerHTML = grid(); longOne(t);
+}
+function grid() {
+  const g = all(), n = g.length; return !n ? '' : '<div class="grid g' + Math.min(n, 3) + '">' + g.slice(0, 3).map((p, i) => n > 3 && i === 2 ? '<div class="more" data-n="+' + (n - 3) + '"><img src="' + p.url + '" alt=""></div>' : '<img src="' + p.url + '" alt="">').join('') + '</div>';
 }
 function longOne(t) {
   const el = $('long'); if (P.whole) { if (!$('undo')) { el.innerHTML = '<p class="msg good">Shortened, with a link to the doc. <button type="button" class="link" id="undo">Put the whole thing back</button></p>'; $('undo').onclick = () => { P.body = P.whole; P.whole = null; $('words').value = P.body; el.innerHTML = ''; keep(); preview(); }; } return; }
@@ -727,6 +738,50 @@ function longOne(t) {
     catch (e) { say(esc(oops(e)) + ' <button type="button" class="link" id="dlgo">Use the link anyway</button>'); $('dlgo').onclick = go; } finally { if ($('dlb')) $('dlb').disabled = false; }
   };
 }
+
+/* ---------- one button: Fetch puts it on the Page, after a yes ---------- */
+const PAGELINK = '<a href="' + FACEBOOK + '" target="_blank" rel="noopener">the store’s Page</a>';
+function confirmPost(note) {
+  const t = P.body.trim(); if (!t && !all().length) { if (!$('am')) editor(); $('am').innerHTML = '<p class="msg">There is nothing to post yet. Type a few words or add a picture.</p>'; return $('words').focus(); }
+  keep(); if (!load()) { after = 'post'; return signIn('Sign in once, so only the store can post on the Page.'); }
+  ++seq; show('<h1>Put this on Facebook?</h1><p class="lede">It goes up right away, as Peak Pet Supply, where everyone can see it.</p>' + (note ? '<p class="msg bad" role="alert" style="margin:0 0 16px">' + note + '</p>' : '')
+    + '<div><div class="feed"><div class="who"><img src="img/peak.png" alt="" width="42" height="42"><span><b>Peak Pet Supply</b><small>Just now</small></span></div><div class="words">' + linked(t) + '</div><div>' + grid() + '</div></div></div>'
+    + '<div class="acts"><button class="big" type="button" id="go">Yes, post it</button><button class="second" type="button" id="back">Not yet</button></div>', false, true);
+  $('back').onclick = editor; $('go').onclick = sendPost; tell('Check it, then press Yes, post it.');
+}
+async function sendPost() {
+  const mine = P; let sent = false; spin('Posting it…'); $('over').hidden = true;
+  try { await store('draft'); keep(); sent = true; const j = await call(null, { json: { action: 'publish', id: P.id } }); if (P !== mine) return; forget(); return isUp(j.url); }
+  catch (e) {
+    if (P !== mine) return; if (e.code === 'signed_out') { after = 'post'; return signIn(oops(e)); }
+    if (e.code === 'fb_reconnect') { setFb(false); P.notes = ['Facebook needs to be connected again. Tell Casey. You can still post this one yourself: press the button below.']; return editor(); }
+    confirmPost(e.code === 'fb_unsure' ? 'Facebook didn’t answer, so this one may already be up. Look at ' + PAGELINK + ' first. If it isn’t there, wait a minute and press Yes again.'
+      : e.code === 'fb_busy' ? 'Fetch is still putting this one up. Give it a minute, then look at ' + PAGELINK + '.'
+      : e.code === 'fb_no' ? 'Facebook said no' + (e.say ? ': ' + esc(e.say) : '.') + ' Nothing went up.'
+      : e.code === 'offline' && sent ? 'The internet dropped while it was posting. Press Yes again. It won’t go up twice.' : esc(oops(e)));
+  }
+}
+function isUp(url) {
+  const mine = P; ++seq;
+  show('<h1>It’s on Facebook</h1><p class="lede">Posted as Peak Pet Supply.</p><a class="big" id="see" href="' + esc(url) + '" target="_blank" rel="noopener">See it on Facebook</a><div class="row2" style="margin-top:12px"><button class="second" type="button" id="nd2">Put it on Nextdoor too</button><button class="second" type="button" id="new">Make another</button></div><div id="ym"></div><p style="margin-top:22px"><button type="button" class="link" id="down">Take it down</button></p>');
+  $('new').onclick = () => home(); $('nd2').onclick = () => { P = mine; nextdoor(() => isUp(url)); }; wireDown($('down'), mine.id, $('ym'), () => { P = mine; P.status = 'draft'; P.notes = ['Taken down. It is off Facebook.']; keep(); editor(); }); tell('It is on Facebook.');
+}
+function wireDown(b, id, say, then) {
+  let sure = false; b.onclick = async () => {
+    if (!sure) { sure = true; b.textContent = 'Press again to take it off Facebook'; return; } b.disabled = true; b.textContent = 'Taking it down…';
+    try { await call(null, { json: { action: 'takedown', id } }); then(); } catch (e) { b.disabled = false; sure = false; b.textContent = 'Take it down'; say.innerHTML = '<p class="msg bad">Fetch could not take it down. You can delete it on ' + PAGELINK + '.</p>'; }
+  };
+}
+/* the connection itself: peakpetsupply.com/post/#facebook, for whoever looks after Fetch */
+async function fbPage(note, bad) {
+  P = null; const n = ++seq; if (!load()) { after = 'fb'; return signIn('Sign in to connect Facebook.'); } spin('Checking Facebook…');
+  let f; try { f = (await call()).fb; } catch (e) { if (n !== seq) return; if (e.code === 'signed_out') { after = 'fb'; return signIn(oops(e)); } return home(esc(oops(e)), true); } if (n !== seq) return;
+  const on = f.page && !f.broken; setFb(on);
+  show('<h1>Facebook</h1><p class="lede">' + (!f.ready ? 'Fetch’s Facebook app isn’t set up yet.' : on ? 'Connected to <b>' + esc(f.page) + '</b> since ' + day(f.since) + '.' : f.broken ? 'Facebook needs to be connected again.' : 'Not connected yet.') + '</p>' + (note ? '<p class="msg' + (bad ? ' bad' : ' good') + '" role="status" style="margin:0 0 16px">' + note + '</p>' : '')
+    + (f.ready ? '<div class="card"><ol class="how"><li><span>Press the button and sign in on Facebook with the account that can post on the store’s Page</span></li><li><span>Pick <b>Peak Pet Supply</b> and leave everything switched on</span></li></ol><button class="big" type="button" id="con">' + (on ? 'Connect it again' : 'Connect Facebook') + '</button></div>' : '') + '<div id="ym"></div><button class="second" type="button" id="back">Make a post</button>');
+  $('back').onclick = () => home(); if ($('con')) $('con').onclick = async () => { $('con').disabled = true; try { location.href = (await call(null, { json: { action: 'connect' } })).url; } catch (e) { $('con').disabled = false; $('ym').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; } };
+}
+const CAME = { ok: ['Facebook is connected. “Post to Facebook” is ready to use.', false], no: ['Facebook was not connected, because the sign-in was closed.', true], old: ['That sign-in took too long. Press the button and try again.', true], setup: ['Fetch’s Facebook app isn’t set up yet.', true], nopage: ['That Facebook account can’t post on Peak Pet Supply’s Page, or the Page wasn’t picked. Try again and pick the Page.', true], noperm: ['Facebook didn’t give permission to post. Try again and leave everything switched on.', true], bad: ['Facebook didn’t finish connecting. Try again in a minute.', true] };
 
 /* ---------- hand it over ---------- */
 async function copy(t) {
@@ -751,20 +806,20 @@ async function ready() {
     + '<div class="card"><ol class="how"><li><span>Open Facebook with the button below<small>If it says <b>Switch Now</b>, press that first. It means you will post as the store.</small></span></li>'
     + '<li><span>' + tap + ' <b>What’s on your mind?</b>' + (words ? ' and ' + paste : '') + '</span></li>'
     + (n ? '<li><span>' + tap + ' <b>Photo/video</b> and pick ' + (n === 1 ? 'the picture' : 'the ' + n + ' pictures') + (byHand ? '' : '<small>In Downloads, named “Peak post ' + esc(stamp) + '”' + (n > 1 && !TOUCH ? '. Hold ' + (MAC ? '⌘' : 'Ctrl') + ' to pick more than one.' : '') + '</small>') + '</span></li>' : '')
-    + '<li><span>Press <b>Post</b></span></li></ol><a class="big" id="fb" href="' + FACEBOOK + '" target="_blank" rel="noopener">Open Facebook</a></div>'
+    + '<li><span>Look for <b>Peak Pet Supply</b> next to your words, then press <b>Post</b><small>If it shows your own name, it would go on your own page. Close it, press <b>Switch Now</b> and start again.</small></span></li></ol><a class="big" id="fb" href="' + FACEBOOK + '" target="_blank" rel="noopener">Open Facebook</a></div>'
     + '<div class="row2">' + (words ? '<button class="second" type="button" id="cw">Copy the words again</button>' : '') + (n && !byHand ? '<button class="second" type="button" id="sp">Save the pictures again</button>' : '') + '</div><div id="rm" role="status"></div>'
     + '<div class="card" style="margin-top:22px"><h2>Did it go up?</h2><div class="row2"><button class="second" type="button" id="yes">Yes, it’s up</button><button class="second" type="button" id="back">Back to the post</button></div><button class="second" type="button" id="nd2">Put it on Nextdoor too</button><div id="ym"></div></div>', false, true);
   if ($('cw')) $('cw').onclick = async () => { $('rm').innerHTML = await copy(words) ? '<p class="msg good">Copied.</p>' : '<p class="msg bad">The browser won’t let Fetch copy. Go back to the post, select the words and copy them yourself.</p>'; };
   if ($('sp')) $('sp').onclick = async () => { await savePics(); if (words && byHand) await copy(words); };
   $('back').onclick = editor; $('nd2').onclick = nextdoor; $('yes').onclick = posted; tell(copied ? 'The words are copied.' : '');
 }
-function nextdoor() {
+function nextdoor(from) {
   const words = P.body.trim(), n = all().length; if (!words) { const m = $('am') || $('ym'); m.innerHTML = '<p class="msg">Nextdoor needs a few words. Type some first.</p>'; return; }
   const u = 'https://nextdoor.com/sharekit/?source=peakpetsupply&body=' + encodeURIComponent(words), fits = encodeURIComponent(words).length <= 3500; newStamp(); const byHand = n > 0 && sheet();
   show('<h1>Ready for Nextdoor</h1><p class="lede">' + (fits ? 'The button opens Nextdoor with your words already in it.' : 'This one is too long for Nextdoor to fill in, so the button copies the words. Paste them there.') + '</p><div class="card"><ol class="how">'
     + (n ? '<li><span>' + (byHand ? 'Save the pictures to this phone' : 'Save the pictures') + '<small><button type="button" class="link" id="sp">Save ' + plural(n, 'picture') + '</button></small></span></li>' : '') + '<li><span>Open Nextdoor and make sure it is posting as <b>Peak Pet Supply</b></span></li>' + (n ? '<li><span>Add the pictures there. They don’t come along by themselves.</span></li>' : '') + '<li><span>Press <b>Post</b></span></li></ol>'
     + '<a class="big" id="ndgo" href="' + esc(fits ? u : NEXTDOOR) + '" target="_blank" rel="noopener">Open Nextdoor</a></div><button class="second" type="button" id="back">Back to the post</button>', false, true);
-  if ($('sp')) $('sp').onclick = savePics; if (!fits) $('ndgo').onclick = () => { copy(words); }; $('back').onclick = editor;
+  if ($('sp')) $('sp').onclick = savePics; if (!fits) $('ndgo').onclick = () => { copy(words); }; if (typeof from === 'function') { $('back').textContent = 'Back'; $('back').onclick = from; } else $('back').onclick = editor;
 }
 async function store(status) {
   const paths = []; for (const p of all().concat(P.photo || [])) { if (!p.path) p.path = (await call({ upload: 1 }, { file: p.blob })).path; paths.push(p.path); }
@@ -775,8 +830,8 @@ let after = null;
 async function later() {
   P.body = $('words').value; if (!P.body.trim() && !all().length) { $('am').innerHTML = '<p class="msg">There is nothing to save yet.</p>'; return; } keep();
   if (!load()) { after = 'later'; return signIn('Sign in once and Fetch saves this post for you.'); }
-  $('later').disabled = $('ready').disabled = true; $('later').textContent = 'Saving…';
-  try { await store('draft'); forget(); home('Saved. It is in the list below.'); } catch (e) { if (e.code === 'signed_out') { after = 'later'; return signIn(oops(e)); } if ($('later')) { $('later').disabled = $('ready').disabled = false; $('later').textContent = 'Save for later'; $('am').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; } }
+  $('later').disabled = $('ready').disabled = true; if ($('post')) $('post').disabled = true; $('later').textContent = 'Saving…';
+  try { await store('draft'); forget(); home('Saved. It is in the list below.'); } catch (e) { if (e.code === 'signed_out') { after = 'later'; return signIn(oops(e)); } if ($('later')) { $('later').disabled = $('ready').disabled = false; if ($('post')) $('post').disabled = false; $('later').textContent = 'Save for later'; $('am').innerHTML = '<p class="msg bad">' + esc(oops(e)) + '</p>'; } }
 }
 async function posted() {
   if (!load()) { forget(); return home('Nice work. That one is done.'); }
@@ -792,7 +847,7 @@ function signIn(note) {
     + '<form id="f2" hidden><label for="otp">Type the code from the email</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="10" aria-describedby="m1"><button class="go" id="b2">Sign in</button></form>'
     + '<div id="m1" role="status">' + (note ? '<p class="msg">' + esc(note) + '</p>' : '') + '</div><button type="button" class="link" id="again" hidden>Send a new code</button> <button type="button" class="link" id="nah" style="margin-left:14px">' + (mine ? 'Back to the post' : 'Not now') + '</button></div>');
   const say = (t, bad) => { $('m1').innerHTML = t ? '<p class="msg' + (bad ? ' bad' : '') + '">' + esc(t) + '</p>' : ''; };
-  const on = () => { P = mine; const a = after; after = null; if (!P) return home(); editor(); if (a === 'later') later(); };
+  const on = () => { P = mine; const a = after; after = null; if (!P) return a === 'fb' ? fbPage() : home(); editor(); if (a === 'later') later(); if (a === 'post') confirmPost(); if (a === 'fb') fbPage(); };
   $('nah').onclick = () => { after = null; P = mine; P ? editor() : home(); }; signIn.done = on;
   let digits = 6;
   const sendCode = async () => {
@@ -819,13 +874,14 @@ function signIn(note) {
 $('pick').onchange = () => { const f = [...$('pick').files]; $('pick').value = ''; if (!f.length) { wantPhoto = false; return; } if (wantPhoto) { wantPhoto = false; clean(f[0]).then((x) => { P.pics.unshift(x); return setLook('photo'); }).catch(() => { $('picm').innerHTML = '<p class="msg bad">That picture could not be opened. Try a JPG or PNG.</p>'; }); return; } addPics(f); };
 $('pickflyer').onchange = () => { const f = [...$('pickflyer').files]; $('pickflyer').value = ''; if (f.length) flyerFiles(f); };
 { let sure = 0; $('over').onclick = () => { if (P && (P.body.trim() || all().length) && Date.now() - sure > 4000) { sure = Date.now(); $('over').textContent = 'Press again to clear'; setTimeout(() => { $('over').textContent = 'Start over'; }, 4000); return; } sure = 0; $('over').textContent = 'Start over'; forget(); after = null; home(); }; }
-document.addEventListener('click', (e) => { if (e.target.closest('[data-act=flyer]')) flyer(); if (e.target.closest('[data-act=answers]')) form(P.kind); });
+document.addEventListener('click', (e) => { if (e.target.closest('[data-act=flyer]')) flyer(); if (e.target.closest('[data-act=answers]')) form(P.kind);
+  const d = e.target.closest('[data-down]'); if (d && !d.onclick) { wireDown(d, d.dataset.down, $('am'), () => { d.replaceWith('It is off Facebook now'); }); d.click(); } });
 const zone = () => $('zone') || $('pics');
 document.addEventListener('dragover', (e) => { if (zone() && e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); zone().classList.add('drop'); } });
 document.addEventListener('dragleave', (e) => { if (!e.relatedTarget && zone()) zone().classList.remove('drop'); });
 document.addEventListener('drop', (e) => { const f = e.dataTransfer ? [...e.dataTransfer.files] : []; if (!zone() || !f.length) return; e.preventDefault(); zone().classList.remove('drop'); $('words') ? addPics(f) : flyerFiles(f); });
 window.addEventListener('storage', (e) => { if (e.key === SKEY && e.newValue && $('f1') && signIn.done) signIn.done(); });   // signed in from another Fetch tab
-home();
+{ const u = new URL(location.href), c = CAME[u.searchParams.get('fb')]; if (c || u.hash === '#facebook') { u.searchParams.delete('fb'); u.hash = ''; history.replaceState(null, '', u.pathname + u.search); c ? fbPage(c[0], c[1]) : fbPage(); } else home(); }
 </script>
 </body>
 </html>

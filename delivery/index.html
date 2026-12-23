@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/fetch/icons/fetch.svg" type="image/svg+xml">
+<link rel="icon" href="/fetch/icons/fetch-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/fetch/icons/fetch-180.png">
+<meta name="theme-color" content="#23302C">
+<title>Check in a delivery · Peak Pet Supply</title>
+<style>
+  @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-500.woff2") format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Fredoka";src:url("/fetch/fonts/fredoka-600.woff2") format("woff2");font-weight:600;font-display:swap}
+  :root{
+    --pine:#23302C; --pine-2:#33443E; --rust:#B9532E; --rust-2:#A2472A; --sand:#F4E7D1; --kraft:#C9A77A;
+    --paper:#F8F2E9; --panel:#fff; --wash:#FBF3E8; --ink:#1f2421; --muted:#5d5c55; --line:rgba(31,36,33,.14);
+    --good:#166534; --warn:#7a3e05; --warn-bg:#fff4e0; --bad:#b91c1c; --blue:#1f5fa8;
+    --display:"Fredoka",ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--text);font-size:17px;line-height:1.45;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;min-height:100dvh}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  :focus-visible{outline:3px solid #D0643C;outline-offset:2px}
+  .top{background:var(--pine);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .top img{display:block;height:27px;width:auto}
+  .top .sep{width:1px;height:26px;background:rgba(244,231,209,.28)}
+  .top b{font-family:var(--display);font-weight:600;font-size:19px;margin-right:auto}
+  .top a,.top button{color:#fff;font-size:15px;text-decoration:none;background:none;border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:7px 12px}
+  main{max-width:620px;margin:0 auto;padding:24px 16px calc(48px + env(safe-area-inset-bottom))}
+  main.wide{max-width:1080px}
+  h1{font-family:var(--display);font-weight:600;color:var(--pine);font-size:30px;line-height:1.15}
+  h2{font:600 19px/1.25 var(--display);color:var(--pine)}
+  .lede{color:var(--muted);margin:6px 0 18px}
+  .big{display:flex;width:100%;align-items:center;justify-content:center;gap:14px;border:0;border-radius:18px;background:var(--rust);color:#fff;font:600 24px/1.1 var(--display);padding:26px 18px;text-decoration:none;text-align:center}
+  .big:hover,.big:active{background:var(--rust-2)}
+  .big:disabled{opacity:.55;cursor:default}
+  .big svg{width:32px;height:32px;flex:none}
+  .second{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border:2px solid var(--pine);border-radius:14px;background:none;color:var(--pine);font-weight:600;padding:13px;margin-top:12px;text-align:center;text-decoration:none}
+  .second:hover,.second:active{background:rgba(35,48,44,.07)}
+  .second:disabled{opacity:.5;cursor:default}
+  .link{background:none;border:0;color:var(--pine-2);text-decoration:underline;font-weight:600;font-size:15.5px;padding:6px 0}
+  .msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--warn-bg);color:var(--warn)}
+  .msg.bad{background:#fdecec;color:var(--bad)}
+  .msg.good{background:#e8f3ec;color:var(--good)}
+  .msg .link{color:inherit}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .how{list-style:none;display:grid;gap:14px;counter-reset:n;margin-bottom:16px}
+  .how li{counter-increment:n;display:flex;gap:13px;align-items:flex-start;font-size:18px}
+  .how li::before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--pine);color:var(--sand);font:600 17px/30px var(--display);text-align:center}
+  .how li>span{padding-top:2px;min-width:0}
+  .how small{display:block;color:var(--muted);font-size:15px}
+  .or{font-size:15.5px;color:var(--muted);text-align:center;margin-top:12px}
+  .h{font:600 16px/1.3 var(--text);color:var(--muted);margin:30px 0 0}
+  .list{list-style:none;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .list li+li{border-top:1px solid var(--line)}
+  .list button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:11px 14px}
+  .list button:hover,.list button:active{background:var(--wash)}
+  .list img,.list i{flex:none;width:46px;height:46px;border-radius:9px;object-fit:cover;background:var(--sand)}
+  .list span{flex:1;min-width:0}
+  .list span b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .list small{display:block;color:var(--muted);font-size:14px}
+  .field label,.lab{display:block;font-weight:600;margin-bottom:6px}
+  .note{color:var(--muted);font-size:14.5px;margin-top:9px}
+  .acts{display:grid;gap:0;margin-top:22px}
+  .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 10px} .row2>:only-child{grid-column:1/-1}
+  .ticks{list-style:none;display:grid;gap:8px;margin:14px 0 20px;font-size:18px;font-weight:600;color:var(--good)}
+  .ticks li::before{content:"✓ "}
+  .ticks li.no{color:var(--warn)} .ticks li.no::before{content:"! "}
+  .sign{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-top:8px}
+  .sign .lede{margin-bottom:14px}
+  .sign .go{width:100%;border:0;border-radius:14px;background:var(--rust);color:#fff;font:600 20px/1 var(--display);padding:18px;margin-top:12px}
+  .sign .go:disabled{opacity:.6}
+  .sign label{display:block;font-weight:600;margin:10px 0 5px}
+  .sign input{width:100%;font-size:18px;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff}
+  .sign #otp{font-size:32px;letter-spacing:8px;text-align:center;font-variant-numeric:tabular-nums}
+  .spin{display:flex;align-items:center;gap:12px;color:var(--muted);padding:26px 0}
+  .spin i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(35,48,44,.2);border-top-color:var(--rust);animation:s .8s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .top a,.top button{white-space:nowrap}
+  @media (max-width:480px){ .top:has(#over:not([hidden])) :is(b,.sep){display:none} .top:has(#over:not([hidden])) img{margin-right:auto} }
+  @media (prefers-reduced-motion:reduce){.spin i{animation-duration:3s}}
+
+  main{max-width:760px}
+  .orders{display:grid;gap:12px}
+  .orders button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:18px;background:var(--rust);color:#fff;padding:20px}
+  .orders button:hover,.orders button:active{background:var(--rust-2)}
+  .orders b{display:block;font:600 23px/1.15 var(--display)} .orders small{display:block;font-size:16px;margin-top:4px}
+  .orders span{flex:1} .orders svg{width:30px;height:30px;flex:none}
+  .orders .in{background:#fff;color:var(--ink);border:1px solid var(--line)} .orders .in b{color:var(--pine);font-size:19px} .orders .in small{color:var(--muted)} .orders .in:hover{background:var(--wash)}
+  .find{width:100%;font-size:18px;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff;color:var(--ink)}
+  .sec{font:600 19px/1.25 var(--display);color:var(--pine);margin:26px 0 4px}
+  .sub{color:var(--muted);font-size:15.5px}
+  .rows{list-style:none;background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:10px;overflow:hidden}
+  .rows>li{padding:13px 14px} .rows>li+li{border-top:1px solid var(--line)}
+  .r{display:flex;gap:12px;align-items:center}
+  .nm{flex:1;min-width:0;text-align:left;background:none;border:0;padding:0}
+  .nm b{display:block;font-weight:600;line-height:1.3} .nm small{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+  .tag{display:inline-block;margin-top:6px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-size:14.5px;font-weight:600;padding:3px 9px}
+  .off b{text-decoration:line-through;color:var(--muted)}
+  .step{display:flex;align-items:center;flex:none} .step button{width:46px;height:46px;border-radius:12px;border:2px solid rgba(35,48,44,.35);background:#fff;font:600 24px/1 var(--display);color:var(--pine)} .step button:hover{background:var(--wash)} .step button:disabled{opacity:.35;cursor:default}
+  .step output{min-width:46px;padding:0 5px;text-align:center;font:600 23px/1 var(--display);color:var(--pine)}
+  .step small{display:block;font:500 13px/1.1 var(--text);color:var(--muted);margin-top:3px}
+  .more{margin-top:12px;border-radius:12px;background:var(--wash);padding:12px 14px} .more p{font-size:15.5px} .more p+p,.more .un{margin-top:8px}
+  .un{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15.5px} .un input{width:84px;font-size:18px;padding:9px 10px;border:1.5px solid rgba(31,36,33,.3);border-radius:10px;background:#fff}
+  .opts{display:grid;gap:8px;margin-top:10px} .opts button{border:2px solid rgba(35,48,44,.35);border-radius:12px;background:#fff;color:var(--pine);font-weight:600;padding:11px 13px;text-align:left} .opts button:hover{background:var(--wash)} .opts small{display:block;font-weight:400;color:var(--muted);font-size:14.5px} .opts .no{border-style:dashed;font-weight:600}
+  .bar{position:sticky;bottom:0;margin:22px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(248,242,233,0),var(--paper) 22%)}
+  .bar .big{padding:21px 18px;font-size:22px}
+  .plain{list-style:none;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:14px} .plain li{padding:11px 14px} .plain li+li{border-top:1px solid var(--line)} .plain small{display:block;color:var(--muted);font-size:15px}
+  details.all{margin-top:26px} details.all summary{font-weight:600;color:var(--pine);cursor:pointer;padding:6px 0}
+  @media (max-width:480px){ .r{align-items:flex-start} .step button{width:42px;height:42px} .step output{min-width:36px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="/fetch/brand/fetch-wordmark-sand.svg" width="62" height="27" alt="Fetch"><span class="sep" aria-hidden="true"></span>
+  <b>Check in a delivery</b><button type="button" id="over" hidden>Deliveries</button><a href="/fetch/">Fetch home</a>
+</header>
+<main id="main"></main>
+<p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<script>
+/* Fetch Delivery: a supplier's delivery goes into Clover's counts without scanning each piece. Written by build-delivery-page.py
+   from Delivery.src.html. The counts change only after a person says yes, and pressing twice never adds twice (the server sees to it). */
+const CFG = {"supabaseUrl": "https://vhxxplrppbwlyenlacdx.supabase.co", "anonKey": "sb_publishable_VWg9nsJVC20is44Ne5olRA_WpDTw4Sa", "storeTz": "America/Denver"};
+const API = CFG.supabaseUrl.replace(/\/$/, ''), FN = API + '/functions/v1/fetch-delivery', CODES = API + '/functions/v1/fetch-scan', SKEY = 'astro-desk-session-v1', STORE = 'peakpetsupply@gmail.com';
+const $ = (id) => document.getElementById(id), main = $('main');
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TOUCH = matchMedia('(pointer:coarse)').matches && !matchMedia('(any-pointer:fine)').matches;
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+/* ---------- signed in: the same sign-in, kept the same way, as the Order Desk ---------- */
+let mem = null;
+const load = () => { try { const s = localStorage.getItem(SKEY); return s ? JSON.parse(s) : mem; } catch (e) { return mem; } };
+const save = (s) => { mem = s; try { s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY); } catch (e) {} };
+class Refused extends Error {}
+const offline = () => Object.assign(new Error('offline'), { code: 'offline' });
+async function auth(path, body) {
+  let r; try { r = await fetch(API + '/auth/v1/' + path, { method: 'POST', headers: { apikey: CFG.anonKey, 'content-type': 'application/json' }, body: JSON.stringify(body) }); } catch (e) { throw offline(); }
+  const j = await r.json().catch(() => ({}));
+  if (r.ok && j.access_token) { const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || (Math.floor(Date.now() / 1000) + (j.expires_in || 3600)), email: j.user && j.user.email }; save(s); return s; }
+  if (r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429) throw new Refused(j.error_description || j.msg || 'no');
+  throw offline();
+}
+const due = (s) => s.expires_at - Date.now() / 1000 < 300;
+async function renew() {
+  const run = async () => { const s = load(); if (!s || !due(s)) return s; return auth('token?grant_type=refresh_token', { refresh_token: s.refresh_token }); };
+  try { if (navigator.locks && navigator.locks.request) return await navigator.locks.request('fetch-desk-renew', run); } catch (e) { if (e instanceof Refused || e.code === 'offline') throw e; }
+  return run();
+}
+async function token() {
+  const s = load(); if (!s) return null; if (!due(s)) return s.access_token;
+  try { const n = await renew(); return n ? n.access_token : null; }
+  catch (e) {
+    if (e instanceof Refused) { const now = load(); if (now && now.refresh_token !== s.refresh_token && !due(now)) return now.access_token; save(null); return null; }
+    if (s.expires_at - Date.now() / 1000 > 5) return s.access_token; throw e;
+  }
+}
+async function call(q, opt = {}) {   // opt: {json} posts JSON, {file} posts a picture, {raw} hands back the answer's bytes
+  for (let i = 0; ; i++) {
+    const t = await token(); if (!t) throw Object.assign(new Error('signed out'), { code: 'signed_out' });
+    const post = opt.json || opt.file; let r;
+    try { r = await fetch(FN + (q ? '?' + new URLSearchParams(q) : ''), { method: post ? 'POST' : 'GET', headers: Object.assign({ Authorization: 'Bearer ' + t, apikey: CFG.anonKey }, post ? { 'content-type': opt.file ? opt.file.type : 'application/json' } : {}), body: opt.file || (opt.json && JSON.stringify(opt.json)) || undefined }); } catch (e) { throw offline(); }
+    if (r.status === 401) { const s = load(); if (i === 0 && s) { if (s.access_token === t) { s.expires_at = 0; save(s); } continue; } save(null); throw Object.assign(new Error('signed out'), { code: 'signed_out' }); }
+    if (r.ok && opt.raw) return r.blob();
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'HTTP ' + r.status), Object.assign({ code: j.error }, j));
+    return j;
+  }
+}
+const oops = (e) => e.code === 'offline' ? 'No internet right now. Nothing is lost. Try again in a minute.'
+  : e.code === 'signed_out' ? 'You got signed out. Nothing is lost.'
+  : e.code === 'not_on_desk' ? 'This sign-in (' + (e.email || 'your email') + ') is not on the store list. Ask Casey to add it.'
+  : 'That did not work. Nothing is lost. Try again, and tell Casey if it keeps happening.';
+
+
+const TZ = CFG.storeTz || 'America/Denver', num = (n) => Number(n).toLocaleString('en-US'), usd = (n) => '$' + Number(n).toFixed(2);
+const day = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }), when = (t) => new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: TZ });
+const SMALL = /^(of|the|with|and|in|for|a|to)$/i, KEEP = /^(cbd|cbda|oc|k9|gps|usa|nz|xl|xs|lg|md|sm)$/i;
+const nice = (s) => String(s || '').split(' ').map((w, i) => KEEP.test(w) ? w.toUpperCase() : i && SMALL.test(w) ? w.toLowerCase() : /^[\d.]+(LBS?|OZ|IN|MG|G|CT)$/i.test(w) ? w.toLowerCase().replace(/([\d.]+)/, '$1 ') : w.charAt(0) + w.slice(1).toLowerCase().replace(/([-/&][a-z])/g, (m) => m.toUpperCase())).join(' ');
+const UOM = { EA: 'piece', BAG: 'bag', CAS: 'case', CS: 'case', BOX: 'box', BX: 'box', PAK: 'pack', PK: 'pack', DSP: 'display' }, unit = (u) => UOM[String(u).toUpperCase()] || 'piece', many = (n, w) => num(n) + ' ' + (n === 1 ? w : w === 'box' ? 'boxes' : w + 's');
+function show(html, over) { main.innerHTML = html; $('over').hidden = !over; window.scrollTo(0, 0); }
+const spin = (t) => show('<div class="spin" role="status"><i></i><span id="spint">' + esc(t) + '</span></div>');
+const tell = (t) => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = t; }, 30); };
+const title = (o) => esc(o.dist + (o.po ? ', ' + o.po.replace(/^list/i, 'List') : ' ' + o.order_no));
+
+/* ---------- which delivery ---------- */
+let D = null, seq = 0, after = null;
+async function home(note, bad) {
+  D = null; const n = ++seq; if (!load()) { after = home; return signIn(); } spin('Getting your deliveries…'); let j;
+  try { j = await call(); } catch (e) { if (n !== seq) return; if (e.code === 'signed_out') { after = home; return signIn(); } show('<h1>Check in a delivery</h1><p class="msg bad">' + esc(oops(e)) + '</p><button class="second" type="button" id="re">Try again</button>'); $('re').onclick = () => home(); return; } if (n !== seq) return;
+  const btn = (o, i) => { const done = o.state === 'done', part = o.state === 'adding' || o.state === 'undoing'; return '<button type="button" data-o="' + i + '"' + (done ? ' class="in"' : '') + '><span><b>' + title(o) + '</b><small>' + (done ? 'In Clover since ' + when(o.done_at) : part ? 'Not finished. Open it to carry on.' : 'Ordered ' + day(o.on) + '. ' + many(o.products, 'product') + ', ' + many(o.shipped, 'piece') + '.') + '</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'; };
+  show('<h1>Which delivery came?</h1><p class="lede">Fetch adds it to Clover’s counts, so nobody has to scan it in.</p>' + (note ? '<p class="msg' + (bad ? ' bad' : ' good') + '" role="status" style="margin:0 0 16px">' + note + '</p>' : '') + (j.orders.length ? '<div class="orders">' + j.orders.map(btn).join('') + '</div>' : '<p class="msg">No new deliveries on file yet.</p>') + '<p class="sub" style="margin-top:22px">Orders from before December 21 were scanned in by hand, so they aren’t here.</p>');
+  main.querySelectorAll('[data-o]').forEach((b) => { b.onclick = () => openIt(j.orders[+b.dataset.o]); });
+}
+const DKEY = () => 'fetch-delivery-' + D.order.dist + '-' + D.order.order_no;
+function keep() { try { localStorage.setItem(DKEY(), JSON.stringify({ at: Date.now(), r: D.rows.map((r) => [r.item_no, r.uom, r.q, r.picked ? r.item : null, r.units, r.hand, r.unitset]) })); } catch (e) {} }
+function recall() { try { const s = JSON.parse(localStorage.getItem(DKEY())); if (!s || Date.now() - s.at > 7 * 864e5) return; for (const [no, uom, q, item, units, hand, unitset] of s.r) { const r = D.rows.find((x) => x.item_no === no && x.uom === uom); if (!r) continue; r.q = q; if (item) { r.item = Object.assign({}, item, r.item && r.item.id === item.id ? r.item : {}); r.picked = true; } if (unitset) { r.units = units; r.unitset = true; } r.hand = hand && !r.item; } } catch (e) {} }
+async function openIt(o) {
+  const n = ++seq; spin('Opening it…');
+  try { const j = await call({ dist: o.dist, order: o.order_no }); if (n !== seq) return; D = j; if (j.run) return j.run.state === 'done' ? done() : part(); D.rows.forEach((r) => { r.q = r.shipped; r.units = Math.max(1, r.units); }); recall(); check(); fresh(); }
+  catch (e) { if (n !== seq) return; if (e.code === 'signed_out') { after = () => openIt(o); return signIn(); } home(esc(oops(e)), true); }
+}
+
+async function fresh() {   // Clover's counts this minute, filled in while someone is already checking boxes. Adding asks Clover again anyway.
+  const d = D; d.old = true; try { const j = await call({ dist: d.order.dist, order: d.order.order_no, now: 1 }); if (D !== d || !d.rows || !j.rows) return; d.old = false; for (const r of d.rows) { const f = j.rows.find((x) => x.item_no === r.item_no && x.uom === r.uom); if (f && f.item && r.item && f.item.id === r.item.id) { r.item.stock = f.item.stock; r.item.price = f.item.price; r.item.code = f.item.code; if (f.look !== undefined) { r.look = f.look; r.price = f.price; } if ($('rows') && !r.open) redo(d.rows.indexOf(r)); } } } catch (e) {}
+}
+
+/* ---------- check it against the boxes ---------- */
+const adds = (r) => r.q * r.units, going = () => D.rows.filter((r) => r.item && r.q > 0), gone = () => D.rows.filter((r) => r.ordered > r.q), byHand = () => D.rows.filter((r) => !r.item && r.q > 0), pieces = () => going().reduce((n, r) => n + adds(r), 0);
+function check(note) {
+  ++seq; const pick = D.rows.filter((r) => !r.item && !r.hand);
+  show('<h1>' + title(D.order) + '</h1><p class="lede">Take off anything that didn’t come. Everything else is ready to go.</p>' + (note ? '<p class="msg bad" role="alert" style="margin:0 0 16px">' + note + '</p>' : '')
+    + (pick.length ? '<h2 class="sec">Pick these once</h2><p class="sub">Fetch isn’t sure which one each of these is in Clover. It remembers what you pick.</p><ul class="rows" id="picks"></ul>' : '')
+    + '<h2 class="sec">On the invoice</h2><input class="find" id="find" type="search" placeholder="Find a product" aria-label="Find a product" autocomplete="off" style="margin-top:8px"><ul class="rows" id="rows"></ul><p class="msg" id="nof" hidden>Nothing on this delivery matches that.</p><div class="bar"><button class="big" type="button" id="go"></button></div>', true);
+  draw(); $('find').oninput = sift; $('go').onclick = ask;
+}
+const shelf = (r) => { const s = r.item.stock, a = adds(r); return r.q === 0 ? 'Not adding any' : s == null ? 'No count in Clover yet, will be ' + num(a) : num(s) + ' in Clover, will be ' + num(Math.round((s + a) * 1000) / 1000); };
+function row(r, i) {
+  const u = unit(r.uom), pack = r.units > 1 || !/^(EA|BAG)$/.test(r.uom);
+  return '<li data-i="' + i + '"' + (r.q === 0 ? ' class="off"' : '') + '><div class="r"><button type="button" class="nm" data-a="open" aria-expanded="' + !!r.open + '"><b>' + esc(nice(r.name)) + '</b><small>' + (r.item ? esc(r.item.name) + '. ' + shelf(r) : r.hand ? 'Not in Clover. You’ll do this one by hand.' : 'Pick it above') + '</small>'
+    + (r.shipped < r.ordered ? '<span class="tag">' + (r.shipped ? 'You ordered ' + num(r.ordered) + ', ' + esc(D.order.dist) + ' sent ' + num(r.shipped) : esc(D.order.dist) + ' didn’t send it') + '</span> ' : '') + (pack && r.q > 0 && r.item ? '<span class="tag" style="background:var(--sand);color:var(--pine)">1 ' + u + ' adds ' + num(r.units) + '</span>' : '') + '</button>'
+    + '<div class="step"><button type="button" data-a="less" aria-label="One less"' + (r.q <= 0 ? ' disabled' : '') + '>−</button><output aria-live="polite">' + num(r.q) + '<small>' + (r.q === 1 ? u : u === 'box' ? 'boxes' : u + 's') + '</small></output><button type="button" data-a="plus" aria-label="One more">+</button></div></div>'
+    + (r.open ? '<div class="more">' + (r.item ? '<div class="un"><label for="u' + i + '">1 ' + u + ' adds this many in Clover</label><input id="u' + i + '" data-a="units" type="number" inputmode="numeric" min="1" max="2000" value="' + r.units + '"></div>' : '') + (r.price && r.price.cost ? '<p>You pay ' + usd(r.price.cost) + (r.price.last && Math.abs(r.price.last - r.price.cost) > .004 ? (r.price.last > r.price.cost ? ', down from ' : ', up from ') + usd(r.price.last) : '') + (r.item && r.item.price ? '. It sells for ' + usd(r.item.price / 100) : '') + '.</p>' : '') + '<p><button type="button" class="link" data-a="other">' + (r.item ? 'That’s not the right Clover item' : 'Find it in Clover') + '</button></p>' + (r.seek ? seeker(r, i) : '') + '</div>' : '') + '</li>';
+}
+const opt = (x) => '<button type="button" data-pick="' + esc(x.id) + '">' + esc(x.name) + '<small>' + [x.price != null ? usd(x.price / 100) : '', x.stock == null ? 'no count' : num(x.stock) + ' in Clover'].filter(Boolean).join(', ') + '</small></button>';
+const seeker = (r, i) => '<input class="find" data-a="seek" type="search" placeholder="Type a name or scan the barcode" aria-label="Find it in Clover" autocomplete="off" style="margin-top:10px" value="' + esc(r.seek === true ? '' : r.seek) + '"><div class="opts" data-found="' + i + '"></div>';
+const pickRow = (r, i) => '<li data-i="' + i + '"><b>' + esc(nice(r.name)) + '</b><span class="sub"> · ' + many(r.q, unit(r.uom)) + '</span>' + (r.options.length ? '<p class="sub" style="margin-top:6px">Is it one of these?</p>' : '') + '<div class="opts">' + r.options.map(opt).join('') + '<button type="button" class="no" data-a="seekon">' + (r.options.length ? 'It’s something else' : 'Find it in Clover') + '</button><button type="button" class="no" data-a="hand">It isn’t in Clover yet</button></div>' + (r.seek ? seeker(r, i) : '') + '</li>';
+function draw() {
+  if ($('picks')) { const l = D.rows.map((r, i) => !r.item && !r.hand ? pickRow(r, i) : '').join(''); if (!l) return check(); $('picks').innerHTML = l; }
+  $('rows').innerHTML = D.rows.map((r, i) => r.item || r.hand ? row(r, i) : '').join(''); total(); sift();
+}
+function total() { const n = pieces(); $('go').textContent = n ? 'Add ' + many(n, 'piece') + ' to Clover' : 'Nothing to add'; $('go').disabled = !n; }
+function sift() { const q = ($('find').value || '').trim().toUpperCase(), w = q.split(/\s+/).filter(Boolean), d = /^\d{8,14}$/.test(q) ? q.replace(/^0+/, '') : null; let n = 0; $('rows').querySelectorAll('li').forEach((li) => { const r = D.rows[+li.dataset.i], hit = d ? !!(r.item && r.item.code && String(r.item.code).replace(/^0+/, '') === d) : w.every((x) => (r.name + ' ' + (r.item ? r.item.name : '') + ' ' + (r.item_no || '')).toUpperCase().includes(x)); li.hidden = !hit; if (hit) n++; }); $('nof').hidden = n > 0; }
+function redo(i) { const li = $('rows').querySelector('[data-i="' + i + '"]'), r = D.rows[i]; if (li) { const at = document.activeElement && li.contains(document.activeElement) ? document.activeElement.dataset.a : null, t = document.createElement('ul'); t.innerHTML = row(r, i); const nu = t.firstChild; nu.hidden = li.hidden; li.replaceWith(nu); if (at) { const f = nu.querySelector('[data-a="' + at + '"]:not(:disabled)') || nu.querySelector('[data-a=plus]'); if (f) f.focus(); } } total(); keep(); }
+let stimer = 0;
+async function seek(i, q, box) { const r = D.rows[i]; r.seek = q || true; const n = ++stimer; if (q.trim().length < 2) { box.innerHTML = ''; return; } await new Promise((ok) => setTimeout(ok, 220)); if (n !== stimer) return; try { const j = await call({ q }); if (n !== stimer || !box.isConnected) return; r.found = j.items; box.innerHTML = j.items.length ? j.items.map(opt).join('') : '<p class="sub">Nothing in Clover matches that.</p>'; } catch (e) { if (box.isConnected) box.innerHTML = '<p class="sub">' + esc(oops(e)) + '</p>'; } }
+main.addEventListener('click', (e) => {
+  const li = e.target.closest('[data-i]'); if (!li || !D || !D.rows) return; const i = +li.dataset.i, r = D.rows[i], p = e.target.closest('[data-pick]'), b = e.target.closest('[data-a]');
+  if (p) { const x = r.options.concat(r.found || []).find((o) => o.id === p.dataset.pick); if (!x) return; r.item = x; r.picked = true; r.hand = r.seek = r.open = false; if (r.price) r.price.margin = null; if (!r.unitset && r.units > 1 && x.price && r.price && x.price / 100 >= r.price.cost * r.units) { r.units = 1; r.unitset = true; } keep(); return draw(); }
+  if (!b) return; const a = b.dataset.a;
+  if (a === 'less' && r.q > 0) { r.q--; redo(i); } if (a === 'plus' && r.q < 999) { r.q++; redo(i); } if (a === 'open') { r.open = !r.open; r.seek = false; redo(i); }
+  if (a === 'other') { r.seek = true; redo(i); const s = $('rows').querySelector('[data-i="' + i + '"] [data-a=seek]'); if (s) s.focus(); } if (a === 'seekon') { r.seek = true; draw(); const s = $('picks').querySelector('[data-i="' + i + '"] [data-a=seek]'); if (s) s.focus(); } if (a === 'hand') { r.hand = true; r.seek = false; keep(); draw(); }
+});
+main.addEventListener('input', (e) => { const li = e.target.closest('[data-i]'); if (li && e.target.dataset.a === 'seek') seek(+li.dataset.i, e.target.value, li.querySelector('[data-found]')); });
+main.addEventListener('change', (e) => { const li = e.target.closest('[data-i]'); if (li && e.target.dataset.a === 'units') { const r = D.rows[+li.dataset.i], v = Math.round(+e.target.value); if (v >= 1 && v <= 2000) { r.units = v; r.unitset = true; } redo(+li.dataset.i); } });
+
+/* ---------- yes or no, then do it ---------- */
+const names = (l, f) => '<ul class="plain">' + l.map((x) => '<li>' + f(x) + '</li>').join('') + '</ul>';
+function ask() {
+  const g = going(), miss = gone(), hand = byHand(); keep(); ++seq;
+  show('<h1>Add this to Clover?</h1><p class="lede"><b>' + many(pieces(), 'piece') + '</b> of ' + many(g.length, 'product') + ' go on top of the counts Clover has now.</p><p class="msg">Don’t scan this delivery in too, or Clover counts it twice.</p>'
+    + (miss.length ? '<h2 class="sec">Didn’t come</h2>' + names(miss, (r) => esc(nice(r.name)) + '<small>' + num(r.ordered - r.q) + ' of ' + many(r.ordered, unit(r.uom)) + '</small>') : '') + (hand.length ? '<h2 class="sec">Not going in</h2><p class="sub">These need a Clover item first. Do them by hand.</p>' + names(hand, (r) => esc(nice(r.name)) + '<small>' + many(r.q, unit(r.uom)) + '</small>') : '')
+    + '<div style="margin-top:24px"><button class="big" type="button" id="yes">Yes, add them</button><button class="second" type="button" id="no">Not yet</button></div>', true);
+  $('no').onclick = () => check(); $('yes').onclick = () => send();
+}
+const TROUBLE = { not_allowed: 'Clover won’t let Fetch change counts yet, so nothing went in. Scan this one in the old way and tell Casey.', no_change: 'Clover said yes but the count didn’t move, so Fetch stopped. Tell Casey before you try again.', busy: 'Fetch is still working on this one. Give it a minute, then press the button again.', undoing: 'This delivery is being taken back out. Open it again in a minute.' };
+async function send() {
+  const o = D.order, body = { action: 'add', dist: o.dist, order_no: o.order_no }; let sent = false;
+  if (D.rows) { const l = (list, f) => list.map((r) => ({ name: nice(r.name), item_no: r.item_no, n: f(r), uom: r.uom })); Object.assign(body, { items: going().map((r) => ({ item_id: r.item.id, item_no: r.item_no, qty: adds(r), units: r.units })), missing: l(gone(), (r) => r.ordered - r.q), by_hand: l(byHand(), (r) => r.q) }); }
+  const n = ++seq; spin('Adding it to Clover. This can take a minute…'); $('over').hidden = true;
+  try { sent = true; const j = await call(null, { json: body }); if (n !== seq) return; try { localStorage.removeItem(DKEY()); } catch (e) {} const looks = D.rows ? D.rows.filter((r) => r.look && r.item && r.q > 0) : D.looks; D = { order: o, typical: D.typical, run: j, looks }; return done(true); }
+  catch (e) {
+    if (n !== seq) return; if (e.code === 'signed_out') { after = () => openIt(o); return signIn(); }
+    if (e.of) { D = { order: o, typical: D.typical, run: e, looks: D.looks || [] }; return part(TROUBLE[e.code]); }
+    if (e.code === 'offline' || e.code === 'clover' || e.code === 'server_error' || /^HTTP/.test(e.message)) { D = { order: o, run: null }; return part(e.code === 'offline' ? 'The internet dropped while it was adding.' : null); }
+    D.rows ? check(TROUBLE[e.code] || esc(oops(e))) : part(TROUBLE[e.code] || esc(oops(e)));
+  }
+}
+function part(why) {
+  const r = D.run; ++seq; const back = r && r.state === 'undoing';
+  show('<h1>' + (back ? 'Not all the way out yet' : 'Not finished yet') + '</h1><p class="lede">' + (r && !back ? num(r.products) + ' of ' + num(r.of) + ' products are in Clover.' : 'Fetch keeps track of what is done.') + '</p>' + (why ? '<p class="msg bad" role="alert">' + why + '</p>' : '') + '<p class="msg">Press the button to finish. Nothing goes in twice.</p><div style="margin-top:20px"><button class="big" type="button" id="yes">' + (back ? 'Finish taking it out' : 'Finish it') + '</button></div>', true);
+  $('yes').onclick = async () => { if (back) return takeOut(); if (r) return send(); await openIt(D.order); };
+}
+async function takeOut() { const o = D.order, n = ++seq; spin('Taking it back out of Clover…'); $('over').hidden = true; try { await call(null, { json: { action: 'undo', dist: o.dist, order_no: o.order_no } }); if (n === seq) home('Taken back out. Clover’s counts are without that delivery again.'); } catch (e) { if (n !== seq) return; if (e.of) { D = { order: o, run: e, looks: [] }; return part(TROUBLE[e.code]); } if (e.code === 'signed_out') { after = () => openIt(o); return signIn(); } home(esc(oops(e)), true); } }
+function done(now) {
+  const r = D.run, L = D.looks || []; ++seq; const cost = (x) => x.price.last && x.price.cost > x.price.last * 1.005 ? 'You paid ' + usd(x.price.last) + ' last time, now ' + usd(x.price.cost) + '. ' : 'You pay ' + usd(x.price.cost) + '. ';
+  show('<h1>' + (now ? 'It’s in Clover' : title(D.order)) + '</h1><p class="lede">' + many(r.pieces, 'piece') + ' of ' + many(r.products, 'product') + (now ? ' added.' : ' added ' + when(r.done_at) + '.') + '</p>'
+    + (r.check.length ? '<h2 class="sec">Count these</h2><p class="sub">Something else changed these at the same moment, so Fetch isn’t sure of them. Count the shelf and fix them in Clover.</p>' + names(r.check, (x) => esc(x.name) + '<small>' + many(x.qty, 'piece') + ' came' + (x.before == null ? '' : ', Clover had ' + num(x.before) + ' before') + '</small>') : '')
+    + (r.missing.length ? '<h2 class="sec">Didn’t come</h2>' + names(r.missing, (x) => esc(x.name) + '<small>' + many(x.n, unit(x.uom)) + (x.item_no ? ', item ' + esc(x.item_no) : '') + '</small>') + '<button class="second" type="button" id="cp">Copy this list for ' + esc(D.order.dist) + '</button><div id="cpm" role="status"></div>' : '')
+    + (r.by_hand.length ? '<h2 class="sec">Do these by hand</h2><p class="sub">They aren’t in Clover yet, so Fetch couldn’t add them.</p>' + names(r.by_hand, (x) => esc(x.name) + '<small>' + many(x.n, unit(x.uom)) + '</small>') : '')
+    + (L.length ? '<h2 class="sec">Prices to look at</h2><p class="sub">Most things on this delivery make about ' + Math.round(D.typical) + '%. These make less. Nothing was changed.</p>' + names(L, (x) => esc(nice(x.name)) + '<small>' + cost(x) + 'It sells for ' + usd(x.item.price / 100) + ' and makes ' + Math.round(x.price.margin) + '%. ' + usd(x.look.suggest) + ' would make about ' + Math.round(D.typical) + '%.</small>') : '')
+    + '<details class="all"><summary>Everything that went in</summary>' + names(r.changed, (x) => esc(x.name) + '<small>' + num(x.before || 0) + ' and ' + num(x.qty) + ' more is ' + num(x.after) + '</small>') + '</details><div id="ym"></div><p style="margin-top:24px"><button type="button" class="link" id="undo">Take it all back out of Clover</button></p>', true);
+  if ($('cp')) $('cp').onclick = async () => { const t = D.order.dist + ' order ' + D.order.order_no + ' did not come:\n' + r.missing.map((x) => x.n + ' ' + (x.item_no ? '(' + x.item_no + ') ' : '') + x.name).join('\n'); let ok = false; try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {} $('cpm').innerHTML = ok ? '<p class="msg good">Copied.</p>' : '<p class="msg bad">The browser wouldn’t let Fetch copy it.</p>'; };
+  let sure = false; $('undo').onclick = () => { if (!sure) { sure = true; $('undo').textContent = 'Press again to take out ' + many(r.pieces, 'piece'); return; } takeOut(); }; tell(now ? 'It is in Clover.' : '');
+}
+
+/* ---------- sign in ---------- */
+function signIn(note) {
+  show('<div class="sign"><h1>Sign in to Fetch</h1><p class="lede">No password. Fetch emails a code to the store inbox.</p><form id="f1"><label for="em">Email</label><input id="em" type="email" autocomplete="username" value="' + STORE + '" required><button class="go" id="b1">Email me a code</button></form><form id="f2" hidden><label for="otp">Type the code from the email</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]*" maxlength="10" aria-describedby="m1"><button class="go" id="b2">Sign in</button></form><div id="m1" role="status">' + (note ? '<p class="msg">' + esc(note) + '</p>' : '') + '</div><button type="button" class="link" id="again" hidden>Send a new code</button></div>');
+  const say = (t, bad) => { $('m1').innerHTML = t ? '<p class="msg' + (bad ? ' bad' : '') + '">' + esc(t) + '</p>' : ''; }, on = () => { const a = after; after = null; a && a !== home ? a() : home(); }; signIn.done = on; let digits = 6;
+  const sendCode = async () => {
+    const email = $('em').value.trim(); $('b1').disabled = $('again').disabled = true; say('Sending…');
+    try { let r; try { r = await fetch(CODES, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'code', email }) }); } catch (e) { throw offline(); } const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'That did not work. Try again in a minute.'); digits = j.digits || 6; $('f1').hidden = true; $('f2').hidden = false; $('again').hidden = false; say('Sent to ' + email + '. Look for "Your Fetch code".'); $('otp').value = ''; $('otp').focus(); }
+    catch (e) { say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : e.message, true); } finally { if ($('b1')) $('b1').disabled = $('again').disabled = false; }
+  };
+  $('f1').onsubmit = (ev) => { ev.preventDefault(); sendCode(); }; $('again').onclick = sendCode;
+  const go = async () => { const t = $('otp').value.replace(/\D/g, ''); if (t.length < digits || $('b2').disabled) return; $('b2').disabled = true; say('Checking…'); try { await auth('verify', { type: 'email', email: $('em').value.trim(), token: t }); on(); } catch (e) { if ($('b2')) { $('b2').disabled = false; say(e.code === 'offline' ? 'No internet right now. Try again in a moment.' : 'That code did not work. Check it, or send a new one.', true); $('otp').select(); } } };
+  $('f2').onsubmit = (ev) => { ev.preventDefault(); go(); }; $('otp').oninput = () => { if ($('otp').value.replace(/\D/g, '').length === digits) go(); };
+}
+$('over').onclick = () => home();
+window.addEventListener('storage', (e) => { if (e.key === SKEY && e.newValue && $('f1') && signIn.done) signIn.done(); });
+home();
+</script>
+</body>
+</html>
