@@ -41,6 +41,8 @@
   .second{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;border:2px solid var(--pine);border-radius:14px;background:none;color:var(--pine);font-weight:600;padding:13px;margin-top:12px;text-align:center}
   .second:active{background:rgba(35,48,44,.07)}
   .find{margin-top:26px}
+  .find.first{margin-top:6px} .find.first input{font-size:22px;padding:18px 16px;border-width:2px;border-color:var(--rust)}
+  .camopt{margin-top:24px} .camopt summary{cursor:pointer;font-weight:600;color:var(--pine);padding:8px 0}
   .find label{display:block;font-weight:600;margin-bottom:6px}
   .find input,.sign input{width:100%;font-size:18px;padding:13px 14px;border:1.5px solid rgba(31,36,33,.3);border-radius:12px;background:#fff}
   .list{list-style:none;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -200,6 +202,9 @@ const oops = (e) => e.code === 'offline' ? 'No internet right now. You are still
 /* ---------- screens ---------- */
 let seq = 0, wanted = null;   // seq: only the newest request may draw; wanted: what to open once signed in
 const MARK = $('bar').querySelector('svg').outerHTML;
+/* A computer with a mouse or trackpad (the store Chromebook) gets the scanner box first: a corded scanner types the barcode like a keyboard.
+   The camera is one tap away under "Use the camera instead". A phone keeps the camera first. (Jaime, Dec 30, 2026.) */
+const DESK = matchMedia('(pointer: fine)').matches;
 function show(html, bar) { main.innerHTML = html; $('start').hidden = !bar; $('bar').hidden = !bar; window.scrollTo(0, 0); }
 const spin = (t) => show('<div class="spin"><i></i>' + esc(t) + '</div>', false);
 
@@ -251,12 +256,14 @@ const rows = (l) => '<ul class="list">' + l.map((o) => '<li><button type="button
 
 function home(note, q) {
   const r = recent();
+  const box = '<form class="find' + (DESK ? ' first' : '') + '" id="find"><label for="q">' + (DESK ? 'Scan it with your scanner, or type a name' : 'Or type a name') + '</label><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="taste of the wild salmon" value="' + esc(q || '') + '"></form>';
+  const say = note ? '<p class="msg">' + esc(note) + '</p>' : '';
   show('<h1>When did we last buy this?</h1><p class="lede">Scan a product to see every time the store bought it.</p>'
-    + '<button class="big" type="button" data-act="scan">' + MARK + 'Scan a barcode</button>'
-    + '<button class="second" type="button" data-act="pic">Take a picture instead</button>'
-    + (note ? '<p class="msg">' + esc(note) + '</p>' : '')
-    + '<form class="find" id="find"><label for="q">Or type a name</label><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="taste of the wild salmon" value="' + esc(q || '') + '"></form>'
+    + (DESK ? box + say
+      : '<button class="big" type="button" data-act="scan">' + MARK + 'Scan a barcode</button>'
+        + '<button class="second" type="button" data-act="pic">Take a picture instead</button>' + say + box)
     + '<div id="hits">' + (r.length ? '<p class="h">Looked up lately</p>' + rows(r) : '') + '</div>'
+    + (DESK ? '<details class="camopt"><summary>Use the camera instead</summary><button class="second" type="button" data-act="scan">Scan with the camera</button><button class="second" type="button" data-act="pic">Take a picture</button></details>' : '')
     + '<button class="second" type="button" data-act="dates" style="margin-top:26px">Best-by dates to check</button>', false);
   const keep = $('hits').innerHTML; let wait;
   const run = async () => {
@@ -269,6 +276,7 @@ function home(note, q) {
   $('q').oninput = () => { clearTimeout(wait); wait = setTimeout(run, 280); };
   $('find').onsubmit = (ev) => { ev.preventDefault(); const v = $('q').value.replace(/\s/g, ''); clearTimeout(wait); if (/^\d{7,14}$/.test(v)) open_({ code: v }); else { run(); $('q').blur(); } };
   if (q) run();
+  if (DESK) $('q').focus();   // ready for the scanner the moment the page opens
 }
 
 /* dates are the store's days, as written on the order */
@@ -431,11 +439,18 @@ $('camx').onclick = closeCam;
 $('start').onclick = () => { ++seq; LIST = null; home(); };
 $('snapInstead').onclick = () => { closeCam(); $('pic').click(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('cam').hidden) closeCam(); });
+/* On a computer a scan works wherever the page is: the first digit puts the cursor in the box (from a product's card it goes back to the box first). */
+if (DESK) document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || !/^\d$/.test(e.key) || !$('cam').hidden) return;
+  const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  if (!$('q')) { if ($('bar').hidden) return; home(); }
+  $('q').focus();
+});
 document.addEventListener('visibilitychange', () => { if (document.hidden && !$('cam').hidden) closeCam(); });
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-act],[data-id]'); if (!b) return;
   if (b.dataset.id) { if (LIST && main.querySelector('.tabs')) LIST.y = window.scrollY; return open_({ id: b.dataset.id }); }
-  const act = b.dataset.act; if (act === 'scan') openCam(); else if (act === 'dates') { LIST = null; dates(true); } else if (act === 'back') dates(); else $('pic').click();
+  const act = b.dataset.act; if (act === 'scan') { if (DESK && b.closest('#bar')) home(); else openCam(); } else if (act === 'dates') { LIST = null; dates(true); } else if (act === 'back') dates(); else $('pic').click();
 });
 window.addEventListener('storage', (e) => { if (e.key === SKEY && e.newValue && $('f1')) { const w = wanted; wanted = null; w ? open_(w) : home(); } });   // signed in from another Fetch tab
 load() ? home() : signIn();
