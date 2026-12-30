@@ -204,7 +204,8 @@ let seq = 0, wanted = null;   // seq: only the newest request may draw; wanted: 
 const MARK = $('bar').querySelector('svg').outerHTML;
 /* A computer with a mouse or trackpad (the store Chromebook) gets the scanner box first: a corded scanner types the barcode like a keyboard.
    The camera is one tap away under "Use the camera instead". A phone keeps the camera first. (Jaime, Dec 30, 2026.) */
-const DESK = matchMedia('(pointer: fine)').matches;
+/* A touchscreen Chromebook can call its main pointer a finger, so ask whether ANY mouse or trackpad is there, or the screen is laptop-wide. */
+const DESK = matchMedia('(any-pointer: fine)').matches || Math.min(innerWidth, screen.width || innerWidth) >= 900;
 function show(html, bar) { main.innerHTML = html; $('start').hidden = !bar; $('bar').hidden = !bar; window.scrollTo(0, 0); }
 const spin = (t) => show('<div class="spin"><i></i>' + esc(t) + '</div>', false);
 
@@ -440,7 +441,7 @@ $('start').onclick = () => { ++seq; LIST = null; home(); };
 $('snapInstead').onclick = () => { closeCam(); $('pic').click(); };
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('cam').hidden) closeCam(); });
 /* On a computer a scan works wherever the page is: the first digit puts the cursor in the box (from a product's card it goes back to the box first). */
-if (DESK) document.addEventListener('keydown', (e) => {
+document.addEventListener('keydown', (e) => {   // on every device: only something with real keys (a scanner, a keyboard) can send these
   if (e.ctrlKey || e.metaKey || e.altKey || !/^\d$/.test(e.key) || !$('cam').hidden) return;
   const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
   if (!$('q')) { if ($('bar').hidden) return; home(); }
